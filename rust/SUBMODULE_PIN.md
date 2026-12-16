@@ -2,19 +2,19 @@
 
 Authoritative record of the fork commit the native Mermaid renderer is built
 against. The submodule pin and the locally-built xcframework are two pointers to
-one logical "Rust version" and **must move together** (PRD §4.5.1). Update this
+one logical "Rust version" and **must move together**. Update this
 file in the same commit that advances the submodule pin.
 
 | Field | Value |
 | --- | --- |
 | Fork | `ChrisGVE/mermaid-rs-renderer` (parent `1jehuang/mermaid-rs-renderer`, MIT) |
-| Tracked branch | `dev` (our compile/aggregation branch — aggregates the per-PR feature/fix branches; PRD D2/D3) |
+| Tracked branch | `dev` (our compile/aggregation branch — aggregates the per-PR feature/fix branches) |
 | Pinned commit | `ef92bf2` (dev; embedded zero-fs font + flowchart self-label route fix + measurer mutex-poison recovery over the Phase 2 render-proof baseline) |
 | Upstream version at pin | `v0.2.2` |
 | Date pinned | 2026-06-01 |
 | Phase | 2b/3 (deterministic zero-filesystem embedded font; flowchart self-label route fix; NF-03 measurer poison recovery for the FFI thread-safety guarantee) |
 
-## Per-PR feature/fix branches on the fork (PRD §14.3)
+## Per-PR feature/fix branches on the fork
 
 Each Rust contribution lives on its own branch off `master`, becomes an
 independent upstream PR (Phase 10, gated), and is merged into `dev` so the
@@ -52,6 +52,6 @@ resolved here:
 
 ## How to advance the pin
 
-See `RELEASING.md` (§4.5.1 atomic protocol). In short: advance the submodule to
+See `RELEASING.md` (atomic protocol). In short: advance the submodule to
 the target `dev` commit, record the new SHA here, rebuild the xcframework, pass
 the header-drift + integrity gates, and commit the pin + artifact together.

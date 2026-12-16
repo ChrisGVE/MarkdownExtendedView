@@ -1,6 +1,6 @@
 # Releasing the native Mermaid renderer
 
-This documents the **atomic release protocol** (PRD §4.5.1) binding the Rust
+This documents the **atomic release protocol** binding the Rust
 fork submodule pin to the locally-built `MermaidFFI.xcframework`. A submodule
 pin and the built artifact are two pointers to one logical "Rust version" and
 **MUST move together** in a single commit — a pin advanced without a matching
@@ -11,7 +11,7 @@ the CI gates below.
 > xcframework via `binaryTarget(path:)`. There is **no `checksum:` field** for
 > the local-path form — that parameter exists only on the remote
 > `binaryTarget(url:checksum:)` form, which is a **Phase 11 / SPI-publish**
-> concern (PRD D2, §13-D3), NOT MVP. Local-path integrity is guaranteed by Git
+> concern, NOT MVP. Local-path integrity is guaranteed by Git
 > LFS SHA-256 content addressing.
 
 ## Components that move together
@@ -28,7 +28,7 @@ the CI gates below.
 
 1. **Advance (or revert) the submodule pin.** Move `rust/mermaid-rs-renderer`
    to the target fork-`dev` commit (which aggregates the accepted per-PR
-   feature/fix branches — PRD D3). Record the new SHA in `rust/SUBMODULE_PIN.md`.
+   feature/fix branches). Record the new SHA in `rust/SUBMODULE_PIN.md`.
 
    ```sh
    git -C rust/mermaid-rs-renderer fetch origin dev
@@ -54,15 +54,15 @@ the CI gates below.
 
    > Remote-asset path (upload zip as a GitHub release asset → `swift package
    > compute-checksum` → pin `url:`+`checksum:`) is **NOT MVP** — introduced in
-   > Phase 11 / §13-D3.
+   > Phase 11.
 
-5. **CI integrity gates** (subject to the §4.4 change-detection guard — the full
+5. **CI integrity gates** (subject to the change-detection guard — the full
    five-triple rebuild runs only when a Rust-adjacent path changed; a
    Swift/docs-only PR instead asserts the committed artifact's SHA-256 still
    matches the last build-tagged SHA-256). The MVP guarantee is **artifact
    integrity, not byte-for-byte reproducibility** (bit-identical rebuilds need
-   path-remap + `SOURCE_DATE_EPOCH` + deterministic `ar`/zip — deferred to
-   §13-D9). CI:
+   path-remap + `SOURCE_DATE_EPOCH` + deterministic `ar`/zip — deferred).
+   CI:
    - (i) **build-succeeds gate** — builds the xcframework from the pinned
      submodule with `--features png`; proves the pin compiles.
    - (ii) **cbindgen header-drift gate** — regenerated `mmdr.h` must match the
@@ -86,7 +86,7 @@ in `rust/SUBMODULE_PIN.md` history / prior release tags).
 ## Upstreaming contributions (Phase 10 — OUTWARD, gated)
 
 Each Rust feature/fix is upstreamed as its **own independent branch → PR**
-against `1jehuang/mermaid-rs-renderer` (PRD D3, §14.3). Accepted PRs merge into
+against `1jehuang/mermaid-rs-renderer`. Accepted PRs merge into
 the fork `dev`. Two hard constraints apply to every fork commit and every PR:
 
 - **A PR is opened only after Chris's explicit per-PR go-ahead.**
