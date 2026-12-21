@@ -21,6 +21,7 @@ import XCTest
 import MarkdownExtendedView
 @testable import MarkdownExtendedViewMermaidNative
 
+#if canImport(Cmmdr)
 /// Perceptual snapshots for the 7 MVP types × light/dark (PRD §10 T6 / D5),
 /// including the first `erDiagram` reference. Renders via the deterministic PNG
 /// path (tiny-skia + embedded font), so references are stable per host.
@@ -104,3 +105,4 @@ final class MVPSnapshotTests: XCTestCase {
         XCTAssertFalse(PerceptualComparison.compare(candidate: a, reference: b).passed)
     }
 }
+#endif

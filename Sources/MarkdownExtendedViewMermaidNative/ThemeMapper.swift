@@ -15,7 +15,6 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import Cmmdr
 import MarkdownExtendedView
 import SwiftUI
 
@@ -26,36 +25,28 @@ import UIKit
 import AppKit
 #endif
 
-/// Pure mapping from `MarkdownTheme` + `ColorScheme` to the C-ABI render options
-/// (PRD §4.6 theme mapping, T4; Arbitration B color-mask).
+/// Pure mapping from `MarkdownTheme` + `ColorScheme` to render options.
 ///
 /// Resolves the theme's three primary slots — background / foreground / accent —
-/// to concrete `0xRRGGBBAA` for the given scheme and fills the `#[repr(C)]`
-/// `MmdrOptions`. `base_theme = 0` (modern); the ~30 other fork `Theme` fields
-/// keep their base-theme value (accepted by design — RNIT1 / D5). Reserved mask
-/// bits 3–31 are zero (NEW-4). `Color.clear` (0x00000000) with its mask bit set
-/// is a LEGAL override, not an alpha sentinel (Arbitration B).
+/// to concrete `0xRRGGBBAA` for the given scheme. The base theme is `.modern`, and
+/// every other diagram colour keeps the value it has there. `Color.clear`
+/// (0x00000000) with its mask bit set is a legal override, not an alpha sentinel.
 public enum ThemeMapper {
 
-    /// Build `MmdrOptions` for `theme` resolved against `colorScheme`.
+    /// Build the render options for `theme` resolved against `colorScheme`.
     public static func options(
         for theme: MarkdownTheme,
         colorScheme: ColorScheme
-    ) -> MmdrOptions {
-        var options = MmdrOptions()
-        options.abi_version = UInt32(MMDR_ABI_VERSION)
-        options.struct_size = UInt32(MemoryLayout<MmdrOptions>.size)
-        options.base_theme = 0 // Theme::modern()
-
-        // All three primary slots are overridden (bits 0|1|2); high bits zero.
-        options.color_override_mask = UInt32(MASK_BACKGROUND | MASK_FOREGROUND | MASK_ACCENT)
-        options.background_rgba = rgba(theme.codeBackgroundColor, colorScheme)
-        options.foreground_rgba = rgba(theme.textColor, colorScheme)
-        options.accent_rgba = rgba(theme.linkColor, colorScheme)
-
-        // Everything else stays 0 → the FFI applies its defaults (spacing,
-        // aspect, 256 KB source cap, 5000-node cap, no timeout).
-        return options
+    ) -> MermaidRenderOptions {
+        // The fields left out stay 0, so the renderer applies its defaults
+        // (spacing, aspect, 256 KB source cap, 5000-node cap, no timeout).
+        MermaidRenderOptions(
+            baseTheme: .modern,
+            colorOverrideMask: [.background, .foreground, .accent],
+            backgroundRGBA: rgba(theme.codeBackgroundColor, colorScheme),
+            foregroundRGBA: rgba(theme.textColor, colorScheme),
+            accentRGBA: rgba(theme.linkColor, colorScheme)
+        )
     }
 
     /// Pack an 8-bit-per-channel color as `0xRRGGBBAA`.

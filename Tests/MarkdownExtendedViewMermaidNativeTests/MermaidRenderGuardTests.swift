@@ -42,6 +42,7 @@ final class MermaidRenderGuardTests: XCTestCase {
         }
     }
 
+    #if canImport(Cmmdr)
     // T7(b): a source exceeding the 5000-node cap returns ErrTooLarge →
     // .renderError (enforced FFI-side, pre-layout).
     func testNodeCapTrips() async {
@@ -55,6 +56,7 @@ final class MermaidRenderGuardTests: XCTestCase {
             return XCTFail("expected .renderError (ErrTooLarge) for >5000 nodes, got \(result)")
         }
     }
+    #endif
 
     // T7(c): the timeout mechanism abandons a slow operation.
     func testTimeoutAbandonsSlowOperation() async {
@@ -76,6 +78,7 @@ final class MermaidRenderGuardTests: XCTestCase {
         XCTAssertEqual(result, "fast")
     }
 
+    #if canImport(Cmmdr)
     // A normal MVP render still succeeds through the guard.
     func testNormalRenderSucceedsThroughGuard() async {
         let result = await MermaidRenderGuard.render(code: "flowchart LR\nA-->B", format: .vectorSVG)
@@ -83,4 +86,5 @@ final class MermaidRenderGuardTests: XCTestCase {
             return XCTFail("expected .success, got \(result)")
         }
     }
+    #endif
 }

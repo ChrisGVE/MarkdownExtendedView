@@ -19,6 +19,7 @@ import XCTest
 
 @testable import MarkdownExtendedViewMermaidNative
 
+#if canImport(Cmmdr)
 /// Both render paths produce valid output for all 7 MVP types (PRD D4 / Task 19).
 final class MVPRenderMatrixTests: XCTestCase {
 
@@ -50,3 +51,4 @@ final class MVPRenderMatrixTests: XCTestCase {
         }
     }
 }
+#endif

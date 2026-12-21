@@ -15,7 +15,6 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import Cmmdr
 import SwiftUI
 import XCTest
 
@@ -25,13 +24,11 @@ import MarkdownExtendedView
 /// Bounded LRU cache (PRD §4.7 / PR7 / T12).
 final class MermaidCacheTests: XCTestCase {
 
-    private func opts(bg: UInt32) -> MmdrOptions {
-        var o = MmdrOptions()
-        o.abi_version = UInt32(MMDR_ABI_VERSION)
-        o.struct_size = UInt32(MemoryLayout<MmdrOptions>.size)
-        o.color_override_mask = 0b111
-        o.background_rgba = bg
-        return o
+    private func opts(bg: UInt32) -> MermaidRenderOptions {
+        MermaidRenderOptions(
+            colorOverrideMask: [.background, .foreground, .accent],
+            backgroundRGBA: bg
+        )
     }
 
     private let payload = MermaidRenderResult.success(payload: .svg("<svg/>"), intrinsicSize: .zero)
@@ -92,6 +89,7 @@ final class MermaidCacheTests: XCTestCase {
         XCTAssertNil(cache.get(keys[1]), "key 1 is now the oldest and is evicted")
     }
 
+    #if canImport(Cmmdr)
     // T12: a render through the guard is cached; the synchronous lookup returns
     // it without re-running the renderer (no placeholder transition).
     func testGuardCachesAndSyncLookupReturnsIt() async {
@@ -104,4 +102,5 @@ final class MermaidCacheTests: XCTestCase {
         XCTAssertNotNil(cached, "the result must be cached for a synchronous hit (T12)")
         MermaidRenderCache.shared.removeAll()
     }
+    #endif
 }

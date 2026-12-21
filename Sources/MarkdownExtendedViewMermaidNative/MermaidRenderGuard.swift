@@ -15,7 +15,6 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import Cmmdr
 import Foundation
 
 /// DoS bounds for the native render path (PRD §4.3 / §5.6 / T7).
@@ -24,7 +23,7 @@ import Foundation
 ///   1. **Source-size cap (Swift, pre-FFI):** sources over 256 KB are rejected
 ///      immediately, before any FFI call or byte copy.
 ///   2. **Node cap (FFI):** the wrapper enforces a 5000-node bound pre-layout
-///      (`MmdrOptions.max_nodes` default) — the TRUE compute bound; an oversized
+///      (`MermaidRenderOptions.maxNodes` default) — the TRUE compute bound; an oversized
 ///      diagram returns `ErrTooLarge` → `.renderError`.
 ///   3. **Perceived-latency timeout (Swift):** a slow render is ABANDONED after
 ///      the deadline and mapped to `.renderError("render timed out")` WITHOUT
@@ -53,7 +52,7 @@ public enum MermaidRenderGuard {
     public static func render(
         code: String,
         format: MermaidDisplayFormat,
-        options: MmdrOptions? = nil,
+        options: MermaidRenderOptions? = nil,
         timeoutSeconds: Double = defaultTimeoutSeconds
     ) async -> MermaidRenderResult {
         // Layer 1: source-size cap (no FFI call when exceeded).
@@ -91,7 +90,7 @@ public enum MermaidRenderGuard {
     public static func cachedResult(
         code: String,
         format: MermaidDisplayFormat,
-        options: MmdrOptions?
+        options: MermaidRenderOptions?
     ) -> MermaidRenderResult? {
         MermaidRenderCache.shared.get(MermaidCacheKey(source: code, options: options, format: format))
     }

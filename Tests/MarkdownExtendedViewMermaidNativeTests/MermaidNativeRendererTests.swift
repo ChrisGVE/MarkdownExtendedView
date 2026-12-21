@@ -26,6 +26,7 @@ final class MermaidNativeRendererTests: XCTestCase {
     /// A minimal MVP-allowlisted flowchart (matches the fork's own FFI tests).
     private let mvpFlowchart = "flowchart LR\nA-->B"
 
+    #if canImport(Cmmdr)
     // MARK: - Round-trip (T9 acceptance: BOTH formats → .success)
 
     func testRoundTripVectorSVGSucceeds() {
@@ -53,6 +54,7 @@ final class MermaidNativeRendererTests: XCTestCase {
         let signature: [UInt8] = [0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A]
         XCTAssertEqual(Array(data.prefix(8)), signature, "payload should be a PNG")
     }
+    #endif
 
     // MARK: - Status mapping
 

@@ -70,6 +70,7 @@ final class SVGSizingTests: XCTestCase {
         XCTAssertEqual(SVGSizing.displayHeight(for: tall, availableWidth: 200), 400, accuracy: 0.0001)
     }
 
+    #if canImport(Cmmdr)
     /// T13: a real ≥20-element diagram in a narrow container keeps a height at
     /// or above the 80-pt floor (legible), and the view's aspect-fit sizing
     /// (`aspectRatio(_:.fit)` + `maxWidth: .infinity`) bounds width to the
@@ -88,8 +89,10 @@ final class SVGSizingTests: XCTestCase {
         let height = SVGSizing.displayHeight(for: size, availableWidth: narrow)
         XCTAssertGreaterThanOrEqual(height, SVGSizing.minimumHeight, "narrow container must not collapse height below 80pt")
     }
+    #endif
 }
 
+#if canImport(Cmmdr)
 /// End-to-end egress: a REAL mmdr render of an MVP diagram, run through the
 /// sanitizer, carries no external reference (defense-in-depth over the already
 /// clean fork-side baseline — PRD F1-AC5) and yields a usable intrinsic size.
@@ -111,3 +114,4 @@ final class NativeRenderEgressTests: XCTestCase {
         XCTAssertNotNil(SVGSizing.intrinsicSize(fromSVG: sanitized), "rendered SVG should carry a viewBox/size")
     }
 }
+#endif

@@ -15,7 +15,6 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import Cmmdr
 import Foundation
 import os
 
@@ -35,15 +34,15 @@ public struct MermaidCacheKey: Hashable, Sendable {
     public let format: MermaidDisplayFormat
 
     /// Build a key from the source, the resolved options, and the format.
-    public init(source: String, options: MmdrOptions?, format: MermaidDisplayFormat) {
+    public init(source: String, options: MermaidRenderOptions?, format: MermaidDisplayFormat) {
         self.source = source
-        self.backgroundRGBA = options?.background_rgba ?? 0
-        self.foregroundRGBA = options?.foreground_rgba ?? 0
-        self.accentRGBA = options?.accent_rgba ?? 0
-        self.colorOverrideMask = options?.color_override_mask ?? 0
-        self.baseTheme = options?.base_theme ?? 0
-        self.nodeSpacing = options?.node_spacing ?? 0
-        self.rankSpacing = options?.rank_spacing ?? 0
+        self.backgroundRGBA = options?.backgroundRGBA ?? 0
+        self.foregroundRGBA = options?.foregroundRGBA ?? 0
+        self.accentRGBA = options?.accentRGBA ?? 0
+        self.colorOverrideMask = options?.colorOverrideMask.rawValue ?? 0
+        self.baseTheme = options?.baseTheme.rawValue ?? 0
+        self.nodeSpacing = options?.nodeSpacing ?? 0
+        self.rankSpacing = options?.rankSpacing ?? 0
         self.format = format
     }
 }

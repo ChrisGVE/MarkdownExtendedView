@@ -15,7 +15,9 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#if canImport(Cmmdr)
 import Cmmdr
+#endif
 import SwiftUI
 import XCTest
 
@@ -48,7 +50,7 @@ private func adaptiveColor(light: (CGFloat, CGFloat, CGFloat), dark: (CGFloat, C
     #endif
 }
 
-/// Theme → MmdrOptions mapping (PRD §4.6 / T4 / Arbitration B).
+/// Theme → MermaidRenderOptions mapping (PRD §4.6 / T4 / Arbitration B).
 final class ThemeMapperTests: XCTestCase {
 
     func testPackOrderIsRRGGBBAA() {
@@ -71,15 +73,18 @@ final class ThemeMapperTests: XCTestCase {
 
     func testOptionsGuardFieldsAndMask() {
         let opts = ThemeMapper.options(for: MarkdownTheme(), colorScheme: .light)
-        XCTAssertEqual(opts.abi_version, UInt32(MMDR_ABI_VERSION))
-        XCTAssertEqual(opts.struct_size, UInt32(MemoryLayout<MmdrOptions>.size))
-        XCTAssertEqual(opts.base_theme, 0, "default base theme = modern")
+        #if canImport(Cmmdr)
+        let cOptions = FFIRenderBackend.mmdrOptions(from: opts)
+        XCTAssertEqual(cOptions.abi_version, UInt32(MMDR_ABI_VERSION))
+        XCTAssertEqual(cOptions.struct_size, UInt32(MemoryLayout<MmdrOptions>.size))
+        #endif
+        XCTAssertEqual(opts.baseTheme.rawValue, 0, "default base theme = modern")
         // All three primary slots set; reserved high bits zero (NEW-4).
-        XCTAssertEqual(opts.color_override_mask, 0b111)
+        XCTAssertEqual(opts.colorOverrideMask.rawValue, 0b111)
         // Untouched fields default to 0 → FFI applies its own defaults.
-        XCTAssertEqual(opts.node_spacing, 0)
-        XCTAssertEqual(opts.max_source_bytes, 0)
-        XCTAssertEqual(opts.timeout_ms, 0)
+        XCTAssertEqual(opts.nodeSpacing, 0)
+        XCTAssertEqual(opts.maxSourceBytes, 0)
+        XCTAssertEqual(opts.timeoutMilliseconds, 0)
     }
 
     func testAdaptiveColorDivergesByScheme() throws {
@@ -108,6 +113,6 @@ final class ThemeMapperTests: XCTestCase {
         let theme = MarkdownTheme() // codeBackgroundColor is adaptive (light/dark)
         let light = ThemeMapper.options(for: theme, colorScheme: .light)
         let dark = ThemeMapper.options(for: theme, colorScheme: .dark)
-        XCTAssertNotEqual(light.background_rgba, dark.background_rgba)
+        XCTAssertNotEqual(light.backgroundRGBA, dark.backgroundRGBA)
     }
 }
