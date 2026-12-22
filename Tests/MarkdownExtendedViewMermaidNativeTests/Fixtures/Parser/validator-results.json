@@ -1,0 +1,1602 @@
+[
+ {
+  "source": "SequenceDiagram\nAlice -->>A\nParticipant Alice\n  participant Alas X\nend\nAl-->>+ Bob\nparticipant  alice as \n%%{init: {a:}}%%\n",
+  "result": "invalid directive 'init' at 8:1: JSON parse error: expected value at line 1 column 4"
+ },
+ {
+  "source": "sequenceDiagram\nB--Carol D: hi\nAl--\u00e9: hi\nBob->>A",
+  "result": "ok"
+ },
+ {
+  "source": "sequenceDiagramX\nA--x\u00e9: hi\nAl-x B\nCarol D--\u00e9",
+  "result": "ok"
+ },
+ {
+  "source": "sequenceDiagram\nendx\r\n%%{init:}%%\r\nparticipant\tAlice",
+  "result": "invalid directive 'init' at 3:1: empty body"
+ },
+ {
+  "source": "SequenceDiagram\n  participant Alice as B\r\n\u00e9 ->> B: hi\r\nA-> alice:\n",
+  "result": "unknown participant '\u00e9' at line 3 candidates=[]"
+ },
+ {
+  "source": "flowchart LR\nBob--)Alice\nParticipant Al as \nAlice -xx\n\u00e9=>Al: hi",
+  "result": "ok"
+ },
+ {
+  "source": "sequenceDiagramX\nCarol D--) Alice: a->>b\nCarol D--> alice:\n\nParticipant Al\n  participant x\n%%{ init :{a:1\nsubgraphx",
+  "result": "invalid directive 'unknown' at 7:1: missing closing '}%%' fence"
+ },
+ {
+  "source": "sequenceDiagram\nAlice-> alice:\nparticipant Aas X\n..>\nloop x\nB --> x\r",
+  "result": "unexpected token '..>' at 4:1; expected node identifier"
+ },
+ {
+  "source": "flowchart LR\nAl-)x:\nparticipant Alice as \n",
+  "result": "ok"
+ },
+ {
+  "source": "%% c\n\nsequenceDiagram\n  participant Alice as \n",
+  "result": "ok"
+ },
+ {
+  "source": "sequenceDiagramX\nactor B as \nA-xBob:\nBob => \u00e9: hi\nx=>Alice:\nBob --xA\n~~~> B\r",
+  "result": "unexpected token '~~~>' at 7:1; expected node identifier"
+ },
+ {
+  "source": "flowchart LR\n  participant B as Carol D\n  %%{init:{a:1,'b':[}}%%\n  participant Bob AS x\nParticipant \u00e9as X\n\u00e9 --> <\r",
+  "result": "invalid directive 'init' at 3:3: JSON parse error: expected value at line 1 column 11"
+ },
+ {
+  "source": "SequenceDiagram\nactor Al AS Bob\r\nAl -) \u00e9\r\nparticipant  alice as Al\r\nx -->>+ A\r\nx--) A\r\nsubgraph\n",
+  "result": "unclosed subgraph opened at line 7"
+ },
+ {
+  "source": "sequenceDiagram\nCarol D--xB\r\n  participant \u00e9as X\r\n===\r\nparticipant Carol D",
+  "result": "unknown participant 'B' at line 2 candidates=[]"
+ },
+ {
+  "source": "---\na: b\n---\nsequenceDiagram\nparticipant \u00e9 AS Al",
+  "result": "ok"
+ },
+ {
+  "source": "sequenceDiagramX\n  participant Aas X\nx --) \u00e9\nParticipant \u00e9as X\n\u00e9 --)Carol D\n",
+  "result": "unknown participant 'x' at line 3 candidates=[]"
+ },
+ {
+  "source": "sequenceDiagramX\nparticipant \u00e9\n",
+  "result": "ok"
+ },
+ {
+  "source": "%% c\n\nsequenceDiagram\nAl-xx: a->>b\r\nalice-->> Alice:\n",
+  "result": "ok"
+ },
+ {
+  "source": "---\na: b\n---\nsequenceDiagram\n  participant Bob as Carol D\nx-)alice: hi\n\u00e9-->>B: a->>b\n\u00e9 => Carol D:\nsubgraph\nnote over Alice: x-->y\n\r",
+  "result": "unclosed subgraph opened at line 9"
+ },
+ {
+  "source": "sequenceDiagram\n\u00e9->> Bob: hi\r\nAl-) A\r\nparticipant aliceas X\r",
+  "result": "unknown participant '\u00e9' at line 2 candidates=[]"
+ },
+ {
+  "source": "sequenceDiagramX\nParticipant Bob\r\nB--> A\r\nparticipant  Alice AS x",
+  "result": "unknown participant 'B' at line 3 candidates=[]"
+ },
+ {
+  "source": "sequenceDiagramX\nparticipant\tBobas X\nA-->>+B\n\u00e9=> Bob\n\u00e9 -xAlice:",
+  "result": "ok"
+ },
+ {
+  "source": "SequenceDiagram\nalice->>Al: hi\n",
+  "result": "ok"
+ },
+ {
+  "source": "sequenceDiagram\nAl --)x\r\nparticipant x as x\r\nParticipant Carol D\r\nparticipant Bobas X\r\nParticipant A AS Alice\r\nA -->>+ Al: hi\r\nparticipant Bas X",
+  "result": "unknown participant 'Al' at line 2 candidates=[]"
+ },
+ {
+  "source": "SequenceDiagram\nloop x\nloop x",
+  "result": "ok"
+ },
+ {
+  "source": "SequenceDiagram\nsubgraph x\nParticipant Alice as ",
+  "result": "unclosed subgraph opened at line 2"
+ },
+ {
+  "source": "sequenceDiagramX\nparticipant  Bob AS Bob\nCarol D --) \u00e9: a->>b\n",
+  "result": "unknown participant 'Carol D' at line 3 candidates=[]"
+ },
+ {
+  "source": "sequenceDiagramX\nparticipant \u00e9 as Bob\nAl => B\nAlice -) x:\n\u00e9 --xAlice: hi\n  click \u00e9 \"\r",
+  "result": "unexpected token '\"' at 6:11; expected matching double quote"
+ },
+ {
+  "source": "%% c\n\nsequenceDiagram\n===\nA ->>Carol D: a->>b",
+  "result": "ok"
+ },
+ {
+  "source": "%% c\n\nsequenceDiagram\nB-->> Bob: a->>b\r",
+  "result": "ok"
+ },
+ {
+  "source": "---\na: b\n---\nsequenceDiagram\nalice -> \u00e9: a->>b",
+  "result": "ok"
+ },
+ {
+  "source": "SequenceDiagram\n\u00e9 --> Alice\r\nBob-)B\r\nactor Bob\r\nactor \u00e9 AS alice\r\n  participant Carol D AS B",
+  "result": "unknown participant '\u00e9' at line 2 candidates=[\"\\u{e9} AS alice\"]"
+ },
+ {
+  "source": "flowchart LR\nactor x\r",
+  "result": "ok"
+ },
+ {
+  "source": "%% c\n\nsequenceDiagram\nBob-->> alice: a->>b\nA -->Al: hi\nparticipant  Alice as ",
+  "result": "unknown participant 'Bob' at line 4 candidates=[]"
+ },
+ {
+  "source": "flowchart LR\nalice->>alice: a->>b\n",
+  "result": "ok"
+ },
+ {
+  "source": "sequenceDiagram\nAl--) Al: hi\nparticipant  alice\nalice --x alice: hi\nCarol D -->>+alice: a->>b\nBob --)Carol D\nBob ->>Carol D:\r",
+  "result": "unknown participant 'Al' at line 2 candidates=[\"alice\"]"
+ },
+ {
+  "source": "flowchart LR\nparticipant \u00e9 as A\n\u00e9-) alice:\r",
+  "result": "ok"
+ },
+ {
+  "source": "sequenceDiagramX\nAl -xAlice: hi\nB -)Al: a->>b\nendx\n\u00e9 --)Carol D:\nx ->> \u00e9: a->>b",
+  "result": "ok"
+ },
+ {
+  "source": "sequenceDiagram\nAl --Carol D: hi\r\nBob -->>Al:",
+  "result": "ok"
+ },
+ {
+  "source": "sequenceDiagram\nCarol D-xAlice:\n\u00e9-->> B: a->>b\n",
+  "result": "ok"
+ },
+ {
+  "source": "SequenceDiagram\nparticipant  Bob\nactor Carol D AS Alice\nalice --) Alice\nAlice-->>+Carol D: hi",
+  "result": "unknown participant 'alice' at line 4 candidates=[]"
+ },
+ {
+  "source": "flowchart LR\n-----------------------> A",
+  "result": "ok"
+ },
+ {
+  "source": "SequenceDiagram\nparticipant \u00e9 as Al\r\n\r\nalice--)Carol D\r\n  participant Carol D AS x\r\nBob--\u00e9: hi",
+  "result": "unknown participant 'alice' at line 4 candidates=[\"Al\"]"
+ },
+ {
+  "source": "flowchart LR\nB--Carol D\r\nBob --Carol D\r",
+  "result": "ok"
+ },
+ {
+  "source": "SequenceDiagram\nCarol D ->alice:\nx -- B: a->>b\nAl-->B: a->>b\nBob->alice\nAlice->>B\nparticipant A as B\nparticipant  Carol D as ",
+  "result": "unknown participant 'Carol D' at line 2 candidates=[\"Carol D as\"]"
+ },
+ {
+  "source": "---\na: b\n---\nsequenceDiagram\nparticipant  aliceas X\nAl -- A:\n",
+  "result": "ok"
+ },
+ {
+  "source": "%% c\n\nsequenceDiagram\nCarol D-->>+ B\nB-->>+B: hi\nactor x as \n  participant Al as B\r",
+  "result": "unknown participant 'Carol D' at line 4 candidates=[]"
+ },
+ {
+  "source": "sequenceDiagramX\n  click \u00e9 \"\n~~~> B\nBob-- Bob:\n\u00e9-x\u00e9: hi\nParticipant Al as Al",
+  "result": "unexpected token '~~~>' at 3:1; expected node identifier"
+ },
+ {
+  "source": "---\na: b\n---\nsequenceDiagram\n\u00e9 -) \u00e9: hi\nactor alice\nx--x Bob: hi\nx => alice:\nparticipant  Alice as Al",
+  "result": "ok"
+ },
+ {
+  "source": "SequenceDiagram\nAl--Al\r\nparticipant  Alice\r\nAl-> alice: a->>b\r\nalice--x Carol D:\r\nCarol D --> \u00e9\r\nA =>Al: hi",
+  "result": "unknown participant 'Al' at line 4 candidates=[\"Alice\"]"
+ },
+ {
+  "source": "sequenceDiagram\nParticipant B\nB --)alice\nAl-->B\nParticipant Alice as \nAl-> \u00e9\nB-> A: a->>b\n  %%{init:{a:1,'b':[}}%%\r",
+  "result": "invalid directive 'init' at 8:3: JSON parse error: expected value at line 1 column 11"
+ },
+ {
+  "source": "sequenceDiagram\nCarol D ->>Bob\nparticipant  \u00e9 AS \u00e9\nAlice--x\u00e9:\n",
+  "result": "unknown participant 'Carol D' at line 2 candidates=[]"
+ },
+ {
+  "source": "flowchart LR\nsubgraphx\nAl--alice: a->>b\r",
+  "result": "ok"
+ },
+ {
+  "source": "sequenceDiagram\nparticipant\tB AS \u00e9\nB--) B:\nParticipant Bob as \n",
+  "result": "ok"
+ },
+ {
+  "source": "---\na: b\n---\nsequenceDiagram\nparticipant\tx as Carol D",
+  "result": "ok"
+ },
+ {
+  "source": "sequenceDiagram\nEND\r\n%%{foo}%%",
+  "result": "invalid directive 'unknown' at 3:1: missing ':' between directive name and body"
+ },
+ {
+  "source": "---\na: b\n---\nsequenceDiagram\n\u00e9--Alice\nparticipant\tB AS \u00e9\nsubgraph\n  participant x as x\nParticipant A AS alice\nParticipant Carol D\n",
+  "result": "unclosed subgraph opened at line 7"
+ },
+ {
+  "source": "SequenceDiagram\nparticipant\tCarol D as Bob\nclick A \"x\nsubgraph x\nactor Bob\n%%{x:y}%%\nclicky \"\n%% x->>y",
+  "result": "unclosed subgraph opened at line 4"
+ },
+ {
+  "source": "flowchart LR\nloop x\r\n\u00e9=> Bob\r\nparticipant\tCarol D as A\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart LR\nBob--) alice: a->>b\nparticipant  \u00e9 as Carol D\nCarol D -->Al: a->>b\n\u00e9--) Al: hi\n",
+  "result": "ok"
+ },
+ {
+  "source": "%% c\n\nsequenceDiagram\nparticipant\tBob\nB-xAlice\n\u00e9 ->> \u00e9:\n===\n",
+  "result": "ok"
+ },
+ {
+  "source": "%% c\n\nsequenceDiagram\nBob--B: hi\nCarol D --) B: a->>b",
+  "result": "ok"
+ },
+ {
+  "source": "---\na: b\n---\nsequenceDiagram\nA ->A\r\nAlice --)x:\r\nAl-->> \u00e9\r\nBob--xB\r\nCarol D -> Bob: hi\n",
+  "result": "ok"
+ },
+ {
+  "source": "SequenceDiagram\nx-x alice:\r",
+  "result": "ok"
+ },
+ {
+  "source": "SequenceDiagram\nactor B AS A\n  click \u00e9 \"\nAl -->>\u00e9: hi\nparticipant\tBob\n\u00e9->\u00e9:\r",
+  "result": "unexpected token '\"' at 3:11; expected matching double quote"
+ },
+ {
+  "source": "sequenceDiagramX\nparticipant\tBob\nendx\nB--xA:\nparticipant\tBas X\nparticipant Al AS alice\nA -> Bob: a->>b\nCarol D-->>+B:\r",
+  "result": "unknown participant 'B' at line 4 candidates=[]"
+ },
+ {
+  "source": "SequenceDiagram\nAlice -xAl\r\nalice-> \u00e9:\r\nparticipant  \u00e9\r\n\u00e9->> A: a->>b\r",
+  "result": "unknown participant 'Alice' at line 2 candidates=[]"
+ },
+ {
+  "source": "sequenceDiagramX\nalt a->b\r\nx ->>Bob: hi\r\n%%{x:y}%%",
+  "result": "ok"
+ },
+ {
+  "source": "---\na: b\n---\nsequenceDiagram\nB -xB:\n  participant Carol Das X\nParticipant B as \nCarol D --) A:",
+  "result": "ok"
+ },
+ {
+  "source": "%% c\n\nsequenceDiagram\nAl=> \u00e9: a->>b\r\n  participant x as \r\nparticipant  Al",
+  "result": "ok"
+ },
+ {
+  "source": "---\na: b\n---\nsequenceDiagram\nactor B as Alice\r\nclick A \"x\r",
+  "result": "unexpected token '\"' at 6:9; expected matching double quote"
+ },
+ {
+  "source": "sequenceDiagramX\nCarol D -> A:\r\nAlice--> B: a->>b\r\nend%%x\r\nParticipant alice AS alice\r\nactor A as Bob",
+  "result": "unexpected token 'end' at 4:1; expected matching subgraph"
+ },
+ {
+  "source": "---\na: b\n---\nsequenceDiagram\nAl=>Al:\nA --x Bob\nParticipant \u00e9\n\u00e9->>\u00e9:\nCarol D => Al\nAlice => B: a->>b\nendx\r",
+  "result": "ok"
+ },
+ {
+  "source": "SequenceDiagram\nB--x \u00e9:\r\nCarol D --> x:\r\n  participant A AS alice\r\n<-- A\r\nparticipant  B AS Bob\r\nparticipant\tBob\r\nx--\u00e9:\r",
+  "result": "unexpected token '<--' at 5:1; expected node identifier"
+ },
+ {
+  "source": "---\na: b\n---\nsequenceDiagram\nparticipant  x\r\n  participant Alice AS Al\r\nparticipant  Bobas X\r\nx-->> \u00e9:\r\nAl-->>+Al: hi\r\nactor alice AS alice\r\nParticipant A as Al\n",
+  "result": "ok"
+ },
+ {
+  "source": "%% c\n\nsequenceDiagram\nclick A \"x\r\nparticipant  \u00e9 as Al\r\nEND",
+  "result": "unexpected token 'end' at 6:1; expected matching subgraph"
+ },
+ {
+  "source": "flowchart LR\n\u00e9 ->>x\nx -->>x: hi\nparticipant\tx as x\nend\nactor Carol Das X\n%%{foo}%%",
+  "result": "invalid directive 'unknown' at 7:1: missing ':' between directive name and body"
+ },
+ {
+  "source": "sequenceDiagramX\nBob -) Al:\r\nalice-xx\r\nparticipant\t\u00e9as X\r\nparticipant\tx as A\r\nx--)Alice\n",
+  "result": "ok"
+ },
+ {
+  "source": "---\na: b\n---\nsequenceDiagram\nalice-- x\nB --x B\n",
+  "result": "ok"
+ },
+ {
+  "source": "---\na: b\n---\nsequenceDiagram\nparticipant  Al as B\r\n  participant A AS A\r\n  participant x\r\nsubgraph x\r",
+  "result": "unclosed subgraph opened at line 8"
+ },
+ {
+  "source": "flowchart LR\n%%{init:}%%",
+  "result": "invalid directive 'init' at 2:1: empty body"
+ },
+ {
+  "source": "sequenceDiagram\nactor Bob\r\nAlice -->> B: hi\r\n\u00e9->> Bob\r\nalice --) Carol D: hi\r\nAlice-- A:\r\nalice-> \u00e9: a->>b",
+  "result": "unknown participant 'Alice' at line 3 candidates=[]"
+ },
+ {
+  "source": "sequenceDiagramX\n\u00e9 --> <\n%%{foo}%%\nendx\nB => Al\n%%{ init :{a:1\n",
+  "result": "invalid directive 'unknown' at 3:1: missing ':' between directive name and body"
+ },
+ {
+  "source": "SequenceDiagram\nParticipant B AS A\r\nend %% x\r\nParticipant Alice as Bob\r\nalice --x\r",
+  "result": "unexpected token 'end' at 3:1; expected matching subgraph"
+ },
+ {
+  "source": "flowchart LR\nCarol D--x Alice: hi\n\u00e9-> x:\nB-->>+ x: hi\nx-xCarol D\n%%{x:y}%%\n%%{init: {a:1}}%%\r",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart LR\nB-)Al:\r",
+  "result": "ok"
+ },
+ {
+  "source": "sequenceDiagram\nAl--x x:\r\n-\u00e9\u00e9>\r\nSubGraph\ty\r\nBob -- \u00e9: a->>b\r\n  participant Carol D AS Carol D",
+  "result": "unclosed subgraph opened at line 4"
+ },
+ {
+  "source": "flowchart LR\nA -->alice\nalice-x Bob: hi",
+  "result": "ok"
+ },
+ {
+  "source": "SequenceDiagram\n  participant B as \nB-) Alice\nparticipant  A",
+  "result": "unknown participant 'B' at line 3 candidates=[\"B as\"]"
+ },
+ {
+  "source": "sequenceDiagramX\nparticipant \u00e9 as alice\r",
+  "result": "ok"
+ },
+ {
+  "source": "%% c\n\nsequenceDiagram\nsubgraphx\r\nalice -->> alice: a->>b\r\nCarol D-xx: hi\r\nAl-x B:\n",
+  "result": "ok"
+ },
+ {
+  "source": "%% c\n\nsequenceDiagram\nEND\r\nCarol D-->>+B\r\nBob-->x: hi",
+  "result": "unexpected token 'end' at 4:1; expected matching subgraph"
+ },
+ {
+  "source": "---\na: b\n---\nsequenceDiagram\nparticipant\tB\nactor aliceas X\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart LR\nalice -x Al:\n%% x->>y\n",
+  "result": "ok"
+ },
+ {
+  "source": "SequenceDiagram\nalice -->>+\u00e9: hi",
+  "result": "ok"
+ },
+ {
+  "source": "%% c\n\nsequenceDiagram\n  participant Alas X\r\nB--) alice\r\nBob -->>+A: hi\r\nAl --\u00e9\r\nparticipant xas X\r\nParticipant Bob\r\nnote over Alice: x-->y\r",
+  "result": "unknown participant 'B' at line 5 candidates=[]"
+ },
+ {
+  "source": "SequenceDiagram\nalice -->Alice:\nparticipant Alice as alice\nx-xBob: hi\n%%{init:}%%\nBob=>A:\nalice --x Carol D: a->>b\r",
+  "result": "invalid directive 'init' at 5:1: empty body"
+ },
+ {
+  "source": "sequenceDiagramX\nparticipant alice as \r\nAl-xalice:\r\nparticipant  Carol Das X",
+  "result": "unknown participant 'Al' at line 3 candidates=[\"alice as\"]"
+ },
+ {
+  "source": "SequenceDiagram\nA-> x: hi\nactor A\n\u00e9-->> A: hi\r",
+  "result": "unknown participant 'x' at line 2 candidates=[]"
+ },
+ {
+  "source": "sequenceDiagram\nCarol D -)alice: hi\r\nactor Bob as \u00e9\r\nnote over Alice: x-->y\r",
+  "result": "unknown participant 'Carol D' at line 2 candidates=[]"
+ },
+ {
+  "source": "%% c\n\nsequenceDiagram\n\u00e9=> x:\r\nCarol D->\u00e9: hi\r\nx-- x:\r\nBob -xA: a->>b\r\nparticipant  alice AS Alice\r\nx -)Bob:\r",
+  "result": "unknown participant 'Carol D' at line 5 candidates=[]"
+ },
+ {
+  "source": "flowchart LR\nclicky \"\nCarol D -->>+ Al:\nAl-) A: hi\n%%{init:}%%\nx--)\u00e9: hi\r",
+  "result": "invalid directive 'init' at 5:1: empty body"
+ },
+ {
+  "source": "sequenceDiagram\nAlice --)x:\r\n  participant B AS alice\r\n-\u00e9\u00e9>\r\nalice-xBob:\r",
+  "result": "unexpected token '-\u00e9\u00e9>' at 4:1; expected node identifier"
+ },
+ {
+  "source": "%% c\n\nsequenceDiagram\nparticipant aliceas X\nclick\tA \"x\" \"\n\u00e9 --) A\nactor \u00e9 as B\nx -->>Carol D: a->>b\nB -->x:\nBob -->> alice: a->>b\n",
+  "result": "unexpected token '\"' at 5:9; expected matching double quote"
+ },
+ {
+  "source": "SequenceDiagram\nAl --x alice\nBob -xAlice:\nAl-->>+ alice: hi",
+  "result": "ok"
+ },
+ {
+  "source": "sequenceDiagram\nSubGraph\ty\nactor A as B\nAlice--x \u00e9:",
+  "result": "unclosed subgraph opened at line 2"
+ },
+ {
+  "source": "%% c\n\nsequenceDiagram\nB--x:",
+  "result": "ok"
+ },
+ {
+  "source": "%% c\n\nsequenceDiagram\n%%{init:}%%\nactor \u00e9as X\n\u00e9 -xB: a->>b\nparticipant Alice AS \u00e9\n \n",
+  "result": "invalid directive 'init' at 4:1: empty body"
+ },
+ {
+  "source": "flowchart LR\n  participant x\n\u00e9 --> <\nB -)Al: a->>b\nactor Carol D as \nParticipant \u00e9 as alice\nnote over Alice: x-->y",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart LR\n  participant Aliceas X\r\n-\u00e9\u00e9>\r\nBob => Al:\r\n\u00e9--x alice:\r",
+  "result": "unexpected token '-\u00e9\u00e9>' at 3:1; expected node identifier"
+ },
+ {
+  "source": "sequenceDiagram\n\u00e9 -->>+ A\nx -->A: hi\n  participant Bas X\n\nparticipant B as Carol D\nAlice -) B: hi\nx->>Carol D:\r",
+  "result": "unknown participant '\u00e9' at line 2 candidates=[]"
+ },
+ {
+  "source": "flowchart LR\nparticipant alice as \r\n \r\nalice -)A: hi\r\nCarol D --x\u00e9: a->>b\r\nCarol D --A\r\nA->> A: hi\r\nParticipant Aas X\r",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart LR\nA --)B: hi\nCarol D --xB\nparticipant alice AS Alice\nParticipant x as \nCarol D->Carol D: a->>b\nx->>Alice:\nparticipant\tBob as \r",
+  "result": "ok"
+ },
+ {
+  "source": "sequenceDiagram\nparticipant  Bob AS Carol D\nBob-->>+x: a->>b\nParticipant Carol D as \n%%{ init :{a:1\nalice -- A: hi\n",
+  "result": "invalid directive 'unknown' at 5:1: missing closing '}%%' fence"
+ },
+ {
+  "source": "SequenceDiagram\nParticipant x as Carol D\r\nend\r",
+  "result": "unexpected token 'end' at 3:1; expected matching subgraph"
+ },
+ {
+  "source": "%% c\n\nsequenceDiagram\n<-- A\n\u00e9 -)x\nAlice-->>+ alice: hi\r",
+  "result": "unexpected token '<--' at 4:1; expected node identifier"
+ },
+ {
+  "source": "sequenceDiagram\nx-->>\u00e9:\r\nAl-->> \u00e9\r\n%%{foo}%%\r",
+  "result": "invalid directive 'unknown' at 4:1: missing ':' between directive name and body"
+ },
+ {
+  "source": "SequenceDiagram\nclick A \"x",
+  "result": "unexpected token '\"' at 2:9; expected matching double quote"
+ },
+ {
+  "source": "SequenceDiagram\nAlice-->>+ Carol D: hi\r",
+  "result": "ok"
+ },
+ {
+  "source": "sequenceDiagram\nBob -x Alice: a->>b\r\n\r\nAlice -->> Alice: hi\r\nactor Al as \r\nAlice--x A\r\nparticipant Bob AS x\r\nAl -)alice\r",
+  "result": "unknown participant 'Bob' at line 2 candidates=[\"Bob AS x\"]"
+ },
+ {
+  "source": "---\na: b\n---\nsequenceDiagram\nParticipant \u00e9 AS Carol D\nCarol D=>B: hi\nBob->B: hi\n",
+  "result": "ok"
+ },
+ {
+  "source": "SequenceDiagram\nAlice -->x: hi\r",
+  "result": "ok"
+ },
+ {
+  "source": "sequenceDiagram\nAlice ->\u00e9: a->>b\r\nclicky \"\r\nalice-->B: hi\r\nactor Carol D as Alice\r\nx->Al\r",
+  "result": "unknown participant '\u00e9' at line 2 candidates=[]"
+ },
+ {
+  "source": "sequenceDiagramX\n~~~> B\nendx\nparticipant\tAlas X\nAlice-->> B: hi\n<-- A\n",
+  "result": "unexpected token '~~~>' at 2:1; expected node identifier"
+ },
+ {
+  "source": "sequenceDiagram\nloop x\nB-> Carol D: a->>b",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart LR\nparticipant \u00e9as X\nAl ->> Alice: a->>b\nAl->> x: hi\nAlice-->> alice: hi\nAl -->>Alice: hi\nB-x\u00e9",
+  "result": "ok"
+ },
+ {
+  "source": "---\na: b\n---\nsequenceDiagram\nparticipant\tAl as Alice\nAl--x Bob:\nA->>A: hi\nCarol D=> x: a->>b\r",
+  "result": "ok"
+ },
+ {
+  "source": "---\na: b\n---\nsequenceDiagram\nAl -> Al\n<-- A\n--> A\n  click \u00e9 \"\nAl-->>+Al: hi\nactor \u00e9 AS x\r",
+  "result": "unexpected token '<--' at 6:1; expected node identifier"
+ },
+ {
+  "source": "---\na: b\n---\nsequenceDiagram\n\u00e9 ->Alice\r\nparticipant  A as B\r\nparticipant aliceas X\r\nparticipant  B as Al\r\n  participant Carol D\r\nalice-->> Alice:\r\n  participant Alas X\r",
+  "result": "ok"
+ },
+ {
+  "source": "%% c\n\nsequenceDiagram\nCarol D -- x\r\nBob=> Bob:",
+  "result": "ok"
+ },
+ {
+  "source": "sequenceDiagram\nparticipant  Bob\r\nAl-->>alice: hi\r\nparticipant  Al AS alice\r\nCarol D-->Al:\r\n\u00e9 =>Al: hi\r",
+  "result": "unknown participant 'Al' at line 3 candidates=[\"Al AS alice\"]"
+ },
+ {
+  "source": "SequenceDiagram\n===\r",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart LR\n-----------------------> A\nparticipant Aliceas X\nparticipant  A AS Alice\nA ->>B:\r",
+  "result": "ok"
+ },
+ {
+  "source": "SequenceDiagram\nparticipant\tA as \n%%{ init :{a:1\n  participant Bas X\nactor Al\nA --x\u00e9\n",
+  "result": "invalid directive 'unknown' at 3:1: missing closing '}%%' fence"
+ },
+ {
+  "source": "flowchart LR\nparticipant  B as Carol D\r\n%%{ init :{a:1\r\nCarol D --xalice",
+  "result": "invalid directive 'unknown' at 3:1: missing closing '}%%' fence"
+ },
+ {
+  "source": "---\na: b\n---\nsequenceDiagram\nparticipant  B\nAlice --xAlice:\n\u00e9--xalice: a->>b\nparticipant\tBob AS Alice\nAlice--Al",
+  "result": "ok"
+ },
+ {
+  "source": "SequenceDiagram\nparticipant  Alice\nx-->>+ x: hi\nx -->> Carol D:\n\u00e9 --> <\nactor \u00e9 AS A\r",
+  "result": "unknown participant 'x' at line 3 candidates=[]"
+ },
+ {
+  "source": "---\na: b\n---\nsequenceDiagram\nBob--) alice:\n\u00e9 ->Carol D: hi\nactor xas X\nnote over Alice: x-->y\n \nparticipant\tAl\n\u00e9 --x alice: hi",
+  "result": "ok"
+ },
+ {
+  "source": "---\na: b\n---\nsequenceDiagram\n\r",
+  "result": "ok"
+ },
+ {
+  "source": "---\na: b\n---\nsequenceDiagram\nCarol D -)Carol D: a->>b\r\nA -x A\r\nparticipant\tx\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart LR\nAl -x Carol D\n~~~> B\n~~~> B",
+  "result": "unexpected token '~~~>' at 3:1; expected node identifier"
+ },
+ {
+  "source": "sequenceDiagramX\nBob-->x:\nBob-)A: hi\n",
+  "result": "ok"
+ },
+ {
+  "source": "---\na: b\n---\nsequenceDiagram\nparticipant\talice as \r",
+  "result": "ok"
+ },
+ {
+  "source": "sequenceDiagramX\nsubgraph\r",
+  "result": "unclosed subgraph opened at line 2"
+ },
+ {
+  "source": "sequenceDiagram\nB -> \u00e9:\nA => B:\nAlice->B:\nclicky \"\nparticipant\tB as \n\u00e9 --> <\nparticipant \u00e9 AS alice\n",
+  "result": "unknown participant 'B' at line 2 candidates=[]"
+ },
+ {
+  "source": "sequenceDiagramX\nA-->>+B\nparticipant  Aliceas X\nparticipant alice\n\u00e9--) B\n  participant Carol D\nx -->>+Alice: a->>b\n",
+  "result": "unknown participant 'A' at line 2 candidates=[\"Aliceas X\",\"alice\"]"
+ },
+ {
+  "source": "sequenceDiagramX\nA-->>x\n",
+  "result": "ok"
+ },
+ {
+  "source": "---\na: b\n---\nsequenceDiagram\nB--) x\r\n  click \u00e9 \"\r\nCarol D -->\u00e9:\r\nCarol D -xx\r\nB-->>alice\r",
+  "result": "unexpected token '\"' at 6:11; expected matching double quote"
+ },
+ {
+  "source": "sequenceDiagramX\n%% x->>y\n%%{foo}%%\n%% x->>y\n..>\nA -xAlice: hi\nAlice --> Bob:",
+  "result": "invalid directive 'unknown' at 3:1: missing ':' between directive name and body"
+ },
+ {
+  "source": "sequenceDiagram\n  participant Bob as \u00e9\n  %%{init:{a:1,'b':[}}%%\n",
+  "result": "invalid directive 'init' at 3:3: JSON parse error: expected value at line 1 column 11"
+ },
+ {
+  "source": "sequenceDiagram\nparticipant  Bobas X\r\nAl--xBob",
+  "result": "unknown participant 'Al' at line 3 candidates=[]"
+ },
+ {
+  "source": "%% c\n\nsequenceDiagram\n%%{init: {a:}}%%",
+  "result": "invalid directive 'init' at 4:1: JSON parse error: expected value at line 1 column 4"
+ },
+ {
+  "source": "sequenceDiagramX\nA -- Carol D:\nAl --> \u00e9: a->>b\nparticipant  Al AS Al\nB --alice: hi",
+  "result": "unknown participant 'Al' at line 3 candidates=[\"Al AS Al\"]"
+ },
+ {
+  "source": "SequenceDiagram\n  participant Bobas X\r\n  participant \u00e9 AS Alice\n",
+  "result": "ok"
+ },
+ {
+  "source": "sequenceDiagram\nx --xA: hi\n  participant Alas X\n\nBob-x Bob: hi\n",
+  "result": "unknown participant 'x' at line 2 candidates=[]"
+ },
+ {
+  "source": "sequenceDiagramX\n\u00e9=>alice: hi\nCarol D -- Carol D\nParticipant \u00e9\nAl -) \u00e9: a->>b\nBob --x Carol D\nx--)Alice\nA-xAlice:\r",
+  "result": "ok"
+ },
+ {
+  "source": "sequenceDiagramX\nactor Alice as A\nAl -) \u00e9\n",
+  "result": "unknown participant 'Al' at line 3 candidates=[\"Alice\",\"A\"]"
+ },
+ {
+  "source": "SequenceDiagram\nParticipant B AS Alice\nparticipant\taliceas X\nAlice--)Bob: hi\nalice->Alice: hi\nparticipant Alas X\r",
+  "result": "unknown participant 'Alice' at line 4 candidates=[]"
+ },
+ {
+  "source": "sequenceDiagram\nParticipant alice as alice\r\nparticipant Alice",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart LR\n-\u00e9\u00e9>\r\nactor Carol D\n",
+  "result": "unexpected token '-\u00e9\u00e9>' at 2:1; expected node identifier"
+ },
+ {
+  "source": "SequenceDiagram\nCarol D -->>+ A\r\n%%{init:}%%\r\nactor A AS Al\r\n \r\nA--)Alice: hi\r\nalice -> A\r\nparticipant  B as \n",
+  "result": "invalid directive 'init' at 3:1: empty body"
+ },
+ {
+  "source": "sequenceDiagram\nnote over Alice: x-->y\nparticipant  alice as \nAl --Bob: hi\nAlice-x\u00e9: hi\nalt a->b\nx --)alice\r",
+  "result": "unknown participant 'Alice' at line 5 candidates=[\"alice as\"]"
+ },
+ {
+  "source": "SequenceDiagram\nCarol D--A\r\nclicky \"\r\nactor Al as \n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart LR\n\nAl-->Bob:\nParticipant A AS Alice\nactor B as \nBob --x \u00e9:\n<-- A\n  participant x\r",
+  "result": "unexpected token '<--' at 7:1; expected node identifier"
+ },
+ {
+  "source": "sequenceDiagram\nAl => Carol D:\nx -> A\n-----------------------> A\r",
+  "result": "ok"
+ },
+ {
+  "source": "%% c\n\nsequenceDiagram\n\u00e9 --)B\nparticipant\t\u00e9as X\nA=>Al\nParticipant \u00e9",
+  "result": "ok"
+ },
+ {
+  "source": "sequenceDiagramX\nparticipant\tCarol D as Alice",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart LR\nA=>A: hi\n\u00e9 --> <\nAl-->>x:\nx-->Alice: hi\nB-->>x\n",
+  "result": "ok"
+ },
+ {
+  "source": "---\na: b\n---\nsequenceDiagram\nalice->Bob:\r\n\r\n  participant B as Al\r\nAl-> A: hi\r\nx--> Carol D: hi\r",
+  "result": "ok"
+ },
+ {
+  "source": "SequenceDiagram\n\nAlice -> A:\n\u00e9->Bob:\n%%{init:}%%\nalice -- Alice: a->>b\n%%{foo}%%\n===",
+  "result": "invalid directive 'init' at 5:1: empty body"
+ },
+ {
+  "source": "---\na: b\n---\nsequenceDiagram\nA=>x: hi\r\nalice -- B\r\nBob --> alice: a->>b\r\nBob -)B: hi\r\n..>\r\nend%%x\n",
+  "result": "unexpected token 'end' at 10:1; expected matching subgraph"
+ },
+ {
+  "source": "flowchart LR\n\u00e9 -->>Alice:\r\nx ->>A:\r\nalice => x: a->>b\r\nparticipant Alice\r\nalt a->b",
+  "result": "ok"
+ },
+ {
+  "source": "sequenceDiagramX\nsubgraph x\nparticipant\t\u00e9 as Alice\nalice=> Al: hi\nparticipant Alice",
+  "result": "unclosed subgraph opened at line 2"
+ },
+ {
+  "source": "sequenceDiagramX\nBob-)B: a->>b\nAl -) Al: hi\nAlice -) \u00e9: a->>b\nB ->Carol D: hi\nparticipant  Bob as \u00e9\nparticipant\tx as ",
+  "result": "unknown participant 'B' at line 2 candidates=[\"Bob\"]"
+ },
+ {
+  "source": "---\na: b\n---\nsequenceDiagram\nAlice=>Alice\nsubgraph x\nEND\nend %% x\nA-->>+Carol D: a->>b\nBob--> B\n",
+  "result": "unexpected token 'end' at 8:1; expected matching subgraph"
+ },
+ {
+  "source": "flowchart LR\nparticipant Bobas X\nBob--> Bob:\nSubGraph\ty\nParticipant Alice as Carol D\r",
+  "result": "unclosed subgraph opened at line 4"
+ },
+ {
+  "source": "SequenceDiagram\n..>\nAl-)Alice: hi\nalice -> Carol D:\nB -->>+A: hi\n",
+  "result": "unexpected token '..>' at 2:1; expected node identifier"
+ },
+ {
+  "source": "---\na: b\n---\nsequenceDiagram\n%%{ init :{a:1\nx -->Bob: hi\n\nBob-xA:\n",
+  "result": "invalid directive 'unknown' at 5:1: missing closing '}%%' fence"
+ },
+ {
+  "source": "---\na: b\n---\nsequenceDiagram\nparticipant  aliceas X\n-----------------------> A\n \nParticipant Carol D as \nx =>Al: a->>b\r",
+  "result": "ok"
+ },
+ {
+  "source": "SequenceDiagram\n\u00e9 ->alice",
+  "result": "ok"
+ },
+ {
+  "source": "sequenceDiagramX\nAl =>Bob\n\u00e9--)alice: a->>b\n \r",
+  "result": "ok"
+ },
+ {
+  "source": "%% c\n\nsequenceDiagram\nAlice --x Carol D: a->>b\nAl--xB: hi\n\u00e9=>Bob\nx-x Al: hi\nendx\nCarol D-->alice: a->>b",
+  "result": "ok"
+ },
+ {
+  "source": "sequenceDiagramX\nB -) Bob: a->>b\r\nParticipant x as \r\nParticipant xas X\r\nparticipant  \u00e9\r\nAl--xCarol D: hi\r\nx --> Carol D: hi\r\nParticipant Bob as Bob",
+  "result": "unknown participant 'B' at line 2 candidates=[]"
+ },
+ {
+  "source": "sequenceDiagramX\nBob-) B:",
+  "result": "ok"
+ },
+ {
+  "source": "sequenceDiagramX\nAl -->B: a->>b\n-----------------------> A\nCarol D->Al: hi\nAlice -->A: hi\nparticipant Alice as Alice\r",
+  "result": "unknown participant 'Al' at line 2 candidates=[\"Alice\",\"Alice\"]"
+ },
+ {
+  "source": "sequenceDiagram\nAl ->> Al:\nalice -xB\n",
+  "result": "ok"
+ },
+ {
+  "source": "sequenceDiagramX\n\u00e9-->>+A:\r\nx --)Carol D: hi\r\nCarol D-x Bob: hi\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart LR\n%%{x:y}%%\r\nalice-->>+ alice:\r\nparticipant Bob as \r\nAlice-) A\r\nAl--) B: a->>b\r\n  click \u00e9 \"\r\nend%%x",
+  "result": "unexpected token 'end' at 8:1; expected matching subgraph"
+ },
+ {
+  "source": "SequenceDiagram\nparticipant  B AS Al\nA-) Al\n  participant Bob as x\n-----------------------> A\r",
+  "result": "unknown participant 'A' at line 3 candidates=[]"
+ },
+ {
+  "source": "%% c\n\nsequenceDiagram\nAl-x Alice: hi\nAlice -xCarol D: hi",
+  "result": "ok"
+ },
+ {
+  "source": "sequenceDiagramX\nCarol D->> A\nx--> A: a->>b\nalice->> x\nCarol D=> Carol D: hi\nBob ->Al: hi\nBob -- A:\n\u00e9-) Bob:\r",
+  "result": "ok"
+ },
+ {
+  "source": "SequenceDiagram\nx-xx: a->>b\n  participant Alice as \u00e9\nAl -> alice:\nparticipant\tAl\nA-> x\n  participant Carol D as B\nparticipant x as Al\r",
+  "result": "unknown participant 'alice' at line 4 candidates=[\"Alice\",\"Al\"]"
+ },
+ {
+  "source": "SequenceDiagram\nA--x alice: a->>b\nalice=> B: a->>b\n%% x->>y",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart LR\nactor B as Carol D\nAl ->>alice:\nCarol D-) Bob: hi\n  participant x as \nA --x alice: a->>b\n",
+  "result": "ok"
+ },
+ {
+  "source": "SequenceDiagram\n\u00e9 -)Al: a->>b\n",
+  "result": "ok"
+ },
+ {
+  "source": "---\na: b\n---\nsequenceDiagram\nB --) B:\r\nA -->x:\r\nx--)B: hi\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart LR\nA ->>\u00e9:\n",
+  "result": "ok"
+ },
+ {
+  "source": "sequenceDiagram\nparticipant Carol D AS Bob\r\nparticipant  alice AS alice",
+  "result": "ok"
+ },
+ {
+  "source": "%% c\n\nsequenceDiagram\nparticipant  A as B\r\n  click \u00e9 \"\n",
+  "result": "unexpected token '\"' at 5:11; expected matching double quote"
+ },
+ {
+  "source": "%% c\n\nsequenceDiagram\nx -xx: hi\nparticipant A AS \u00e9\nalice -->>+ Alice\r",
+  "result": "unknown participant 'x' at line 4 candidates=[]"
+ },
+ {
+  "source": "---\na: b\n---\nsequenceDiagram\nactor Aas X\nParticipant Aliceas X\nAlice--)B: a->>b\nx => Bob: a->>b\nactor Al as Alice\nparticipant\tCarol D",
+  "result": "ok"
+ },
+ {
+  "source": "sequenceDiagram\nactor Carol Das X\r\nBob=>Alice\r\nactor \u00e9 AS B\r\nalice --x A\r\nalice->alice: hi\n",
+  "result": "unknown participant 'alice' at line 5 candidates=[]"
+ },
+ {
+  "source": "sequenceDiagramX\nA ->alice: hi\r\nParticipant B AS x\r\n\u00e9-->> B\n",
+  "result": "ok"
+ },
+ {
+  "source": "sequenceDiagramX\n\u00e9 ->Bob\r\nB -) Al\r\nCarol D ->\u00e9: hi\r",
+  "result": "ok"
+ },
+ {
+  "source": "sequenceDiagram\nsubgraphx\nAlice -) Alice: hi\n  participant x as \nparticipant\tCarol D as \nBob --> Al: a->>b\n",
+  "result": "unknown participant 'Alice' at line 3 candidates=[]"
+ },
+ {
+  "source": "%% c\n\nsequenceDiagram\n  participant Carol D\n",
+  "result": "ok"
+ },
+ {
+  "source": "---\na: b\n---\nsequenceDiagram\nAl => Carol D: hi\nalice ->> alice:\nparticipant\tAlice AS Al\nParticipant B\r",
+  "result": "ok"
+ },
+ {
+  "source": "SequenceDiagram\nParticipant B\nParticipant Alice AS x\nalice ->>A: a->>b\nparticipant\tAas X\n",
+  "result": "ok"
+ },
+ {
+  "source": "sequenceDiagram\nx -->Alice: hi\nAl--xAl:\nx --> x: a->>b",
+  "result": "ok"
+ },
+ {
+  "source": "sequenceDiagramX\n\u00e9-->B: hi\r\nSubGraph\ty\r\nParticipant x as Alice",
+  "result": "unclosed subgraph opened at line 3"
+ },
+ {
+  "source": "flowchart LR\nx -- Alice\nx --> Al\nx-) A: a->>b\n",
+  "result": "ok"
+ },
+ {
+  "source": "---\na: b\n---\nsequenceDiagram\nA -->>x: a->>b\nParticipant \u00e9 AS x\nAl--> Alice:\nA -) A\n\nAlice--alice:\r",
+  "result": "ok"
+ },
+ {
+  "source": "sequenceDiagramX\nparticipant\tBob\nactor B as \n \n..>",
+  "result": "unexpected token '..>' at 5:1; expected node identifier"
+ },
+ {
+  "source": "---\na: b\n---\nsequenceDiagram\nAl--) Bob: hi\nParticipant Al as \nA-)B: hi\nB=> x:",
+  "result": "ok"
+ },
+ {
+  "source": "sequenceDiagramX\n  participant alice\nx->Alice\nBob-->Alice: hi\n",
+  "result": "unknown participant 'x' at line 3 candidates=[]"
+ },
+ {
+  "source": "SequenceDiagram\nAlice --Carol D: hi\r",
+  "result": "ok"
+ },
+ {
+  "source": "---\na: b\n---\nsequenceDiagram\nactor Bob as \r\nB -->>+x: a->>b",
+  "result": "ok"
+ },
+ {
+  "source": "sequenceDiagram\n-\u00e9\u00e9>\nactor Al AS Bob\n\u00e9 -->>x\nAlice-x \u00e9:\n  participant Alice",
+  "result": "unexpected token '-\u00e9\u00e9>' at 2:1; expected node identifier"
+ },
+ {
+  "source": "SequenceDiagram\nparticipant  x\n  participant x\nsubgraph\n",
+  "result": "unclosed subgraph opened at line 4"
+ },
+ {
+  "source": "%% c\n\nsequenceDiagram\nAlice-) A:\nx ->>alice\nparticipant \u00e9\nparticipant  Al AS x\nAlice -x Alice\nx -x Alice",
+  "result": "unknown participant 'Alice' at line 4 candidates=[]"
+ },
+ {
+  "source": "flowchart LR\n~~~> B\nBob --B: a->>b\r",
+  "result": "unexpected token '~~~>' at 2:1; expected node identifier"
+ },
+ {
+  "source": "%% c\n\nsequenceDiagram\nBob ->Al: a->>b\r\nAlice ->>Bob: hi\r\nParticipant Bob as Carol D\r\nalice--)\u00e9:",
+  "result": "ok"
+ },
+ {
+  "source": "SequenceDiagram\nparticipant  B as ",
+  "result": "ok"
+ },
+ {
+  "source": "---\na: b\n---\nsequenceDiagram\n  participant Carol D as \nparticipant  A AS alice\n--> A\nparticipant\talice\nCarol D --)A:\nB ->>B: hi\nBob -->>+ Alice\n",
+  "result": "unexpected token '-->' at 7:1; expected node identifier"
+ },
+ {
+  "source": "%% c\n\nsequenceDiagram\n\u00e9->> alice: a->>b\r\nBob-->> x:\r\nx --)Al: a->>b\r\nA--x Bob: hi\r\nclick\tA \"x\" \"\r\nSubGraph\ty\n",
+  "result": "unclosed subgraph opened at line 9"
+ },
+ {
+  "source": "SequenceDiagram\n%%{foo}%%\n~~~> B\nnote over Alice: x-->y\nBob=>A:\nBob->>x\nB--xBob: hi\n",
+  "result": "invalid directive 'unknown' at 2:1: missing ':' between directive name and body"
+ },
+ {
+  "source": "flowchart LR\nclick\tA \"x\" \"\nclicky \"\nactor Carol Das X\n",
+  "result": "unexpected token '\"' at 2:9; expected matching double quote"
+ },
+ {
+  "source": "sequenceDiagramX\nalice-->>+ alice:",
+  "result": "ok"
+ },
+ {
+  "source": "SequenceDiagram\nclicky \"\nAlice->> alice: a->>b\nB-x Bob:\nparticipant alice as Bob",
+  "result": "unknown participant 'Alice' at line 3 candidates=[\"alice\"]"
+ },
+ {
+  "source": "sequenceDiagramX\nparticipant  alice\r\nx-->>+ B\r\nB -xA: a->>b\r\n-\u00e9\u00e9>\r\nCarol D -->>Al: a->>b\r\nAl--xalice: a->>b\r\nAlice-->> Al:",
+  "result": "unexpected token '-\u00e9\u00e9>' at 5:1; expected node identifier"
+ },
+ {
+  "source": "sequenceDiagramX\nactor x AS Carol D\nBob -- \u00e9: hi\nactor Carol D as \n%%{init:}%%\n",
+  "result": "invalid directive 'init' at 5:1: empty body"
+ },
+ {
+  "source": "SequenceDiagram\nactor A AS Al\n  participant Carol Das X\n  participant \u00e9 AS Carol D\r",
+  "result": "ok"
+ },
+ {
+  "source": "sequenceDiagram\nAl-xBob: a->>b\n\u00e9 ->>Al: a->>b\nparticipant\tB as \nA --x Carol D: a->>b\nx --x\n",
+  "result": "ok"
+ },
+ {
+  "source": "---\na: b\n---\nsequenceDiagram\nAl->> Bob: a->>b\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart LR\n\u00e9-->Alice: hi\r\n\u00e9->>Al: hi\r\nCarol D=> Bob: a->>b\r\n  participant Alas X",
+  "result": "ok"
+ },
+ {
+  "source": "sequenceDiagramX\nB->> Carol D\r\nx-->>+ Carol D:\r\nAl =>A: hi\r\nparticipant  Aas X",
+  "result": "unknown participant 'B' at line 2 candidates=[]"
+ },
+ {
+  "source": "flowchart LR\n\u00e9--xA\n\u00e9--)Bob: a->>b\nend\nBob--A: a->>b\nparticipant\tAlice AS Carol D\n",
+  "result": "unexpected token 'end' at 4:1; expected matching subgraph"
+ },
+ {
+  "source": "%% c\n\nsequenceDiagram\n\u00e9-->>Bob\r\nparticipant  Al as \r\nCarol D-->>\u00e9: hi\r\nB-->> x:\r\nA-)Bob: a->>b\r\n\u00e9 -->> alice:\r\nAlice->> Alice\r",
+  "result": "unknown participant '\u00e9' at line 4 candidates=[]"
+ },
+ {
+  "source": "sequenceDiagram\nparticipant\tAl as \nBob -->> alice: hi\nBob --alice: a->>b",
+  "result": "ok"
+ },
+ {
+  "source": "sequenceDiagram\nalice --x:",
+  "result": "ok"
+ },
+ {
+  "source": "---\na: b\n---\nsequenceDiagram\nalice-- Al\nBob-->>+alice:\n%%{ init :{a:1\n%%{ init :{a:1\nactor alice\nBob => Alice\r",
+  "result": "invalid directive 'unknown' at 7:1: missing closing '}%%' fence"
+ },
+ {
+  "source": "%% c\n\nsequenceDiagram\nsubgraph x\r\nx -xalice\r\nsubgraph x\r\n  participant Al as \r\nCarol D-->>B:",
+  "result": "unclosed subgraph opened at line 4"
+ },
+ {
+  "source": "---\na: b\n---\nsequenceDiagram\nclick\tA \"x\" \"\r\nparticipant\tCarol D as \r",
+  "result": "unexpected token '\"' at 5:9; expected matching double quote"
+ },
+ {
+  "source": "%% c\n\nsequenceDiagram\nclicky \"\r\nEND",
+  "result": "unexpected token 'end' at 5:1; expected matching subgraph"
+ },
+ {
+  "source": "%% c\n\nsequenceDiagram\nalice-->>+Alice\nAl -xAlice\nAlice-- Carol D: a->>b\nSubGraph\ty\nsubgraphx",
+  "result": "unclosed subgraph opened at line 7"
+ },
+ {
+  "source": "%% c\n\nsequenceDiagram\nparticipant\t\u00e9",
+  "result": "ok"
+ },
+ {
+  "source": "SequenceDiagram\n  participant \u00e9\r\nnote over Alice: x-->y\r\nparticipant alice as Alice\r\nalice --> Al:\r\nCarol D->> B: hi\r",
+  "result": "unknown participant 'Al' at line 5 candidates=[\"alice\",\"Alice\"]"
+ },
+ {
+  "source": "%% c\n\nsequenceDiagram\nactor Aliceas X\r",
+  "result": "ok"
+ },
+ {
+  "source": "%% c\n\nsequenceDiagram\nA--x Carol D: a->>b\nactor B\nCarol D -- x:\n",
+  "result": "unknown participant 'A' at line 4 candidates=[]"
+ },
+ {
+  "source": "---\na: b\n---\nsequenceDiagram\nBob -xalice\nAl -xA:\nA --A\nparticipant\talice as B\nalice ->>Bob:\n  click \u00e9 \"\n",
+  "result": "unexpected token '\"' at 10:11; expected matching double quote"
+ },
+ {
+  "source": "---\na: b\n---\nsequenceDiagram\n%% x->>y\nloop x\nB--\u00e9: hi\r",
+  "result": "ok"
+ },
+ {
+  "source": "%% c\n\nsequenceDiagram\nparticipant Bob AS Bob\r\n\u00e9-->>+Carol D: a->>b\r\nAl=>B: a->>b\r\nactor Carol D as \r",
+  "result": "unknown participant '\u00e9' at line 5 candidates=[]"
+ },
+ {
+  "source": "---\na: b\n---\nsequenceDiagram\n\u00e9 -->>+ B: a->>b\nBob--)B: a->>b\nA=>Alice\nparticipant  Aliceas X\n--> A",
+  "result": "unexpected token '-->' at 9:1; expected node identifier"
+ },
+ {
+  "source": "SequenceDiagram\nend\nA -x\u00e9:\nalice -x x: hi\nAlice--Bob: a->>b\nAlice --) A: hi\nAl-- alice: hi\nactor Bobas X\r",
+  "result": "unexpected token 'end' at 2:1; expected matching subgraph"
+ },
+ {
+  "source": "flowchart LR\nCarol D --Bob\n  participant A\nparticipant\tAl as \nsubgraph x\nParticipant aliceas X\n",
+  "result": "unclosed subgraph opened at line 5"
+ },
+ {
+  "source": "%% c\n\nsequenceDiagram\nalice-)\u00e9:\nparticipant  alice as \r",
+  "result": "unknown participant 'alice' at line 4 candidates=[\"alice as\"]"
+ },
+ {
+  "source": "%% c\n\nsequenceDiagram\nclick\tA \"x\" \"\r\nB--x Carol D: hi\r\n\u00e9 --x alice\n",
+  "result": "unexpected token '\"' at 4:9; expected matching double quote"
+ },
+ {
+  "source": "sequenceDiagramX\n\u00e9 =>\u00e9\n",
+  "result": "ok"
+ },
+ {
+  "source": "sequenceDiagramX\n  participant Al AS x",
+  "result": "ok"
+ },
+ {
+  "source": "sequenceDiagram\nCarol D -> Al: hi\nB --) Alice",
+  "result": "ok"
+ },
+ {
+  "source": "sequenceDiagramX\nAl -->> A:\nparticipant  alice\nCarol D -)x\nalice -)B: hi\nAl -xalice: hi\nparticipant B as \n  participant alice as x",
+  "result": "unknown participant 'Al' at line 2 candidates=[\"alice\",\"alice\"]"
+ },
+ {
+  "source": "%% c\n\nsequenceDiagram\nA--> Al: a->>b",
+  "result": "ok"
+ },
+ {
+  "source": "---\na: b\n---\nsequenceDiagram\nclick\tA \"x\" \"",
+  "result": "unexpected token '\"' at 5:9; expected matching double quote"
+ },
+ {
+  "source": "sequenceDiagramX\nParticipant Carol D as x\nB --xalice:\nAl --) Bob: hi\nCarol D=> A\n  participant Carol D as Carol D\n",
+  "result": "unknown participant 'B' at line 3 candidates=[]"
+ },
+ {
+  "source": "sequenceDiagramX\n\u00e9-) \u00e9\r\nParticipant x\r\nB --x B: hi\r\nCarol D-> alice: hi\r\nAl -) \u00e9: hi\r\nA--)Alice:\r\nalice -->>\u00e9:\r",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart LR\nalice ->Al: a->>b\nAlice-) A\nAl-xA: hi\nCarol D -->x: a->>b\nloop x\nParticipant B as \u00e9\n",
+  "result": "ok"
+ },
+ {
+  "source": "SequenceDiagram\nCarol D --> x: hi\nB-->> x\nA --Carol D: a->>b\r",
+  "result": "ok"
+ },
+ {
+  "source": "SequenceDiagram\nBob-> \u00e9: hi\r\n%%{init:}%%",
+  "result": "invalid directive 'init' at 3:1: empty body"
+ },
+ {
+  "source": "flowchart LR\nx--)\u00e9: hi\nparticipant  xas X",
+  "result": "ok"
+ },
+ {
+  "source": "---\na: b\n---\nsequenceDiagram\nsubgraph\r\n  %%{init:{a:1,'b':[}}%%\r\nCarol D-->>+ B:\r\nactor Alice as \r\nAl ->>A: a->>b\r\n\r",
+  "result": "invalid directive 'init' at 6:3: JSON parse error: expected value at line 1 column 11"
+ },
+ {
+  "source": "sequenceDiagram\nalice-->>+Bob:\r\nparticipant  Alice as Alice\r\nparticipant  A AS Carol D\r\nalice=>Al: a->>b\r\n  participant \u00e9 as \r\nalice-xB:\r\nB ->>\u00e9: a->>b\n",
+  "result": "unknown participant 'alice' at line 2 candidates=[\"Alice\",\"Alice\"]"
+ },
+ {
+  "source": "%% c\n\nsequenceDiagram\nB --)Al: a->>b\r\nEND\r\nB -) \u00e9: hi\r\nparticipant  Alas X\r",
+  "result": "unexpected token 'end' at 5:1; expected matching subgraph"
+ },
+ {
+  "source": "flowchart LR\nParticipant Carol D AS Carol D\n%%{x:y}%%\nBob -x Bob\nparticipant Alice",
+  "result": "ok"
+ },
+ {
+  "source": "SequenceDiagram\n\u00e9 --) Alice: hi\nx -->Alice: a->>b\nParticipant \u00e9\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart LR\nclick A \"x\r\nParticipant Bob\r\nparticipant  x\r\nCarol D --xBob:\r\nB-xAl: a->>b\r\nparticipant \u00e9\r\nparticipant  alice as \n",
+  "result": "unexpected token '\"' at 2:9; expected matching double quote"
+ },
+ {
+  "source": "flowchart LR\nclick\tA \"x\" \"\nparticipant  x AS Bob\nactor \u00e9 AS B\n",
+  "result": "unexpected token '\"' at 2:9; expected matching double quote"
+ },
+ {
+  "source": "flowchart LR\n\r\nParticipant B as alice\r",
+  "result": "ok"
+ },
+ {
+  "source": "SequenceDiagram\nx --) \u00e9\nParticipant B AS x\n",
+  "result": "ok"
+ },
+ {
+  "source": "sequenceDiagram\nAl ->>\u00e9: hi\nB-->B:\nparticipant  Bob as \nparticipant\tAliceas X\n--> A",
+  "result": "unexpected token '-->' at 6:1; expected node identifier"
+ },
+ {
+  "source": "sequenceDiagramX\nparticipant B as \n\u00e9-->> \u00e9\nparticipant  Bob\nA ->> A: a->>b\nsubgraph\n  click \u00e9 \"\nA -->> x: a->>b",
+  "result": "unclosed subgraph opened at line 6"
+ },
+ {
+  "source": "---\na: b\n---\nsequenceDiagram\n  click \u00e9 \"\nB--xB: a->>b\nAlice -->>B:\nx -x A: hi\nBob-- A:\n%%{init: {a:}}%%",
+  "result": "invalid directive 'init' at 10:1: JSON parse error: expected value at line 1 column 4"
+ },
+ {
+  "source": "sequenceDiagram\nalice -> B: hi\r\nx -x \u00e9: hi\r\nparticipant\tB as Bob\r",
+  "result": "ok"
+ },
+ {
+  "source": "SequenceDiagram\nA-xalice: a->>b\r\nBob--) A: a->>b\r\nparticipant\tCarol Das X\r\nAl -->>+ x:\r\nx--) A: hi\n",
+  "result": "ok"
+ },
+ {
+  "source": "---\na: b\n---\nsequenceDiagram\n  %%{init:{a:1,'b':[}}%%\r\nx=> Alice:\r\nparticipant\tAl as \r",
+  "result": "invalid directive 'init' at 5:3: JSON parse error: expected value at line 1 column 11"
+ },
+ {
+  "source": "flowchart LR\nalice-)A: a->>b\r\n  participant Carol D AS Carol D\r\nBob-x A:\r\nA --x alice: a->>b\r\nalice--x \u00e9: hi\r\nend\r",
+  "result": "unexpected token 'end' at 7:1; expected matching subgraph"
+ },
+ {
+  "source": "sequenceDiagram\nCarol D => alice: hi\r\nparticipant  alice AS x\r\nAl->Carol D: a->>b\r\nCarol D --x Bob: a->>b\r\nBob -> Alice: hi\r\nB -)x:",
+  "result": "unknown participant 'Al' at line 4 candidates=[\"alice AS x\"]"
+ },
+ {
+  "source": "sequenceDiagram\nAl =>B\n\u00e9 -)alice:\nBob-) x\nB --) x: hi\n",
+  "result": "ok"
+ },
+ {
+  "source": "%% c\n\nsequenceDiagram\nparticipant\tAl AS Carol D\r\nactor Bob AS Al\r\nactor x\r\nBob--xCarol D: hi",
+  "result": "unknown participant 'Bob' at line 7 candidates=[\"Bob AS Al\"]"
+ },
+ {
+  "source": "%% c\n\nsequenceDiagram\n  participant A as \nAl--xBob: hi\r",
+  "result": "unknown participant 'Al' at line 5 candidates=[]"
+ },
+ {
+  "source": "flowchart LR\nparticipant\tCarol D as \n%%{init:}%%\nparticipant \u00e9as X\nParticipant aliceas X\r",
+  "result": "invalid directive 'init' at 3:1: empty body"
+ },
+ {
+  "source": "sequenceDiagram\nAl -) B: a->>b\r",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart LR\nparticipant\talice as \r\nAl-xB\n",
+  "result": "ok"
+ },
+ {
+  "source": "sequenceDiagram\nBob -->>B\nAl -> Alice:\r",
+  "result": "ok"
+ },
+ {
+  "source": "SequenceDiagram\nAlice ->> alice: a->>b\n\u00e9->Bob: a->>b\nalice->alice: a->>b\n-\u00e9\u00e9>\n\u00e9 --Carol D\nalice--)Bob: a->>b",
+  "result": "unexpected token '-\u00e9\u00e9>' at 5:1; expected node identifier"
+ },
+ {
+  "source": "%% c\n\nsequenceDiagram\nparticipant\tB\nsubgraphx\nparticipant xas X\nBob--xAlice: a->>b\nCarol D -x\u00e9: a->>b\n",
+  "result": "unknown participant 'Bob' at line 7 candidates=[]"
+ },
+ {
+  "source": "%% c\n\nsequenceDiagram\nBob --)x: a->>b\nB--)Al: a->>b\n",
+  "result": "ok"
+ },
+ {
+  "source": "sequenceDiagram\nA ->Bob\r",
+  "result": "ok"
+ },
+ {
+  "source": "SequenceDiagram\nactor Alice as \r\nBob-->Alice:\r\nalice -->>+ Alice:\r\n  participant xas X\r\nparticipant  Bobas X\r\nBob=> x:\r\nparticipant Carol D AS B",
+  "result": "unknown participant 'Bob' at line 3 candidates=[\"Bobas X\"]"
+ },
+ {
+  "source": "flowchart LR\nParticipant aliceas X\nx -x\u00e9\nCarol D-->>+A:\nAl -- Carol D\nsubgraphx",
+  "result": "ok"
+ },
+ {
+  "source": "SequenceDiagram\nCarol D-x B:\nloop x\nalice -->alice: a->>b\nalice=> Al:\nsubgraph x\nBob -) Alice: a->>b\n%%{x:y}%%\n",
+  "result": "unclosed subgraph opened at line 6"
+ },
+ {
+  "source": "SequenceDiagram\nx --> B:\r\nactor \u00e9 as \r\n\r\nparticipant Bob as Bob\r\n\u00e9 => Carol D: hi\n",
+  "result": "unknown participant 'x' at line 2 candidates=[]"
+ },
+ {
+  "source": "sequenceDiagramX\n~~~> B",
+  "result": "unexpected token '~~~>' at 2:1; expected node identifier"
+ },
+ {
+  "source": "sequenceDiagram\nB-> Al:\nBob --x Al:",
+  "result": "ok"
+ },
+ {
+  "source": "sequenceDiagramX\nendx\nAl--xAlice:\nAlice -> Alice\nparticipant\tA AS Al\nactor B AS alice\nB -x B:\nSubGraph\ty\n",
+  "result": "unclosed subgraph opened at line 8"
+ },
+ {
+  "source": "sequenceDiagramX\n\u00e9 --> <\n%% x->>y\nparticipant Bas X\n  participant Carol Das X\nparticipant\tAl\nEND\r",
+  "result": "unexpected token 'end' at 7:1; expected matching subgraph"
+ },
+ {
+  "source": "sequenceDiagramX\n\u00e9--Carol D\r\nalice-->>+Bob: a->>b\r\nactor Bob as \r\nalice --x alice: hi\r\nsubgraph x\r",
+  "result": "unclosed subgraph opened at line 6"
+ },
+ {
+  "source": "flowchart LR\n  click \u00e9 \"",
+  "result": "unexpected token '\"' at 2:11; expected matching double quote"
+ },
+ {
+  "source": "SequenceDiagram\nparticipant Al\r\nx ->>alice: a->>b\r\n\r\nalt a->b\r\nCarol D-->>+Al:\r\nsubgraphx",
+  "result": "unknown participant 'x' at line 3 candidates=[]"
+ },
+ {
+  "source": "---\na: b\n---\nsequenceDiagram\nBob-->> \u00e9: a->>b\n  participant \u00e9 as Carol D\nB--xBob:\r",
+  "result": "ok"
+ },
+ {
+  "source": "%% c\n\nsequenceDiagram\nsubgraphx\nAl-> \u00e9\n\u00e9=>Alice: a->>b\nend %% x\nAlice ->> B:\n",
+  "result": "unexpected token 'end' at 7:1; expected matching subgraph"
+ },
+ {
+  "source": "flowchart LR\nx-xB: a->>b\nx => Al\nparticipant B AS \u00e9\nend\nparticipant\tAlas X\n%%{init:}%%\nBob--x Bob",
+  "result": "invalid directive 'init' at 7:1: empty body"
+ },
+ {
+  "source": "---\na: b\n---\nsequenceDiagram\nAl -->Alice:",
+  "result": "ok"
+ },
+ {
+  "source": "%% c\n\nsequenceDiagram\nAlice->Carol D: a->>b\nalice -x Alice: a->>b\nalice-x Carol D\nParticipant \u00e9 as \n  participant x\nparticipant\tBob as \nparticipant  Aliceas X",
+  "result": "unknown participant 'Alice' at line 4 candidates=[\"Aliceas X\"]"
+ },
+ {
+  "source": "sequenceDiagram\nCarol D -)Bob\nA->> x: hi\nA=>Alice\n\u00e9 -->>alice: hi\nalice --xAl: hi\n..>\r",
+  "result": "unexpected token '..>' at 7:1; expected node identifier"
+ },
+ {
+  "source": "---\na: b\n---\nsequenceDiagram\nactor Bob as \nAlice-->> \u00e9: a->>b\n%%{init: {a:}}%%\nParticipant x\n%%{init: {a:1}}%%\nA--)alice: hi\n",
+  "result": "invalid directive 'init' at 7:1: JSON parse error: expected value at line 1 column 4"
+ },
+ {
+  "source": "sequenceDiagramX\nparticipant  Alice AS alice\n",
+  "result": "ok"
+ },
+ {
+  "source": "sequenceDiagramX\nactor Alice as x\r\n  participant Aas X\r\n%%{x:y}%%\r\nend\r\nA--x \u00e9",
+  "result": "unexpected token 'end' at 5:1; expected matching subgraph"
+ },
+ {
+  "source": "flowchart LR\nparticipant  Alas X\nCarol D=> A\n\u00e9-> A: hi\r",
+  "result": "ok"
+ },
+ {
+  "source": "sequenceDiagram\nA-- Al: hi\r\n\u00e9=> B",
+  "result": "ok"
+ },
+ {
+  "source": "%% c\n\nsequenceDiagram\nactor Bob AS B\r\nactor Carol D AS Alice\r\nParticipant Carol D\r\nparticipant  \u00e9 as \r\nend%%x\r\nparticipant  B\r\nparticipant  \u00e9as X",
+  "result": "unexpected token 'end' at 8:1; expected matching subgraph"
+ },
+ {
+  "source": "flowchart LR\nCarol D --> Bob: hi\r",
+  "result": "ok"
+ },
+ {
+  "source": "%% c\n\nsequenceDiagram\nactor xas X\nparticipant Carol D as \n\u00e9 => A\nparticipant\tAas X\nB --x Al: a->>b\nB -) alice",
+  "result": "unknown participant 'B' at line 8 candidates=[]"
+ },
+ {
+  "source": "%% c\n\nsequenceDiagram\nparticipant  B as \r\n  participant Bob AS Carol D\n",
+  "result": "ok"
+ },
+ {
+  "source": "sequenceDiagramX\n..>\nparticipant Al as A\nCarol D --xAl: a->>b\nB--xA: a->>b\nx ->B: hi\nAlice => x\nBob--)Bob: a->>b\n",
+  "result": "unexpected token '..>' at 2:1; expected node identifier"
+ },
+ {
+  "source": "---\na: b\n---\nsequenceDiagram\nB --) A:\r\nB ->Al: a->>b\r\nAl ->>alice: a->>b\r\n\u00e9-) \u00e9: a->>b\r\n%%{init: {a:1}}%%\r\nx--> alice: a->>b\n",
+  "result": "ok"
+ },
+ {
+  "source": "%% c\n\nsequenceDiagram\nAl --x Bob\r\nAl--x:\r\nB -->> alice\r\nBob->Carol D: hi\r\nparticipant alice as Carol D\n",
+  "result": "unknown participant 'Al' at line 4 candidates=[\"alice\"]"
+ },
+ {
+  "source": "sequenceDiagram\nCarol D -->>+Bob: hi\r\nparticipant B as \r\nalice --x Alice: hi\r\nAl -xx\r\nx--) Al:\r\nParticipant A\r",
+  "result": "unknown participant 'Carol D' at line 2 candidates=[]"
+ },
+ {
+  "source": "sequenceDiagram\nsubgraphx\n",
+  "result": "ok"
+ },
+ {
+  "source": "sequenceDiagramX\nParticipant \u00e9 as \nCarol D-->>+B: a->>b\nB -->>+x: a->>b\nparticipant  \u00e9 as B\nAl ->Bob: a->>b",
+  "result": "unknown participant 'Carol D' at line 3 candidates=[]"
+ },
+ {
+  "source": "sequenceDiagramX\n<-- A\n",
+  "result": "unexpected token '<--' at 2:1; expected node identifier"
+ },
+ {
+  "source": "sequenceDiagram\n\u00e9 --xB: a->>b\r\nAlice -x \u00e9: a->>b\r\n\u00e9 -x Al\r\nAl -->>+Alice\r\nAl -->>A: hi\r\nBob-)\u00e9: hi\r",
+  "result": "ok"
+ },
+ {
+  "source": "%% c\n\nsequenceDiagram\nA-->Al\nnote over Alice: x-->y\nx -->x:\nactor x as Bob\nCarol D--xBob\nA --> Bob: hi\n\u00e9-)\u00e9: a->>b\n",
+  "result": "unknown participant 'A' at line 4 candidates=[]"
+ },
+ {
+  "source": "sequenceDiagramX\nB-->>A: hi\nparticipant B\nAl--)Alice:\nA ->>Al: a->>b\n\u00e9 -) x: hi\nAl -x Al: a->>b\nnote over Alice: x-->y",
+  "result": "unknown participant 'A' at line 2 candidates=[]"
+ },
+ {
+  "source": "sequenceDiagram\nx -) alice: a->>b\r\n  participant Carol D as \r\nBob -x A: a->>b\r\nCarol D->Carol D:\r\n \r\nalice-->>+Al: hi\r\nx--> B:\n",
+  "result": "unknown participant 'x' at line 2 candidates=[]"
+ },
+ {
+  "source": "sequenceDiagramX\n\u00e9--> Bob:",
+  "result": "ok"
+ },
+ {
+  "source": "---\na: b\n---\nsequenceDiagram\nAlice->>Alice\nParticipant B\nCarol D -)alice: hi\nAl--> Alice: a->>b\r",
+  "result": "ok"
+ },
+ {
+  "source": "SequenceDiagram\n%%{init:}%%\nparticipant aliceas X\nSubGraph\ty\nalice-->alice: a->>b\nBob-xB\n",
+  "result": "invalid directive 'init' at 2:1: empty body"
+ },
+ {
+  "source": "sequenceDiagramX\nparticipant\tAlice\nparticipant  Carol D as \u00e9\nparticipant alice as x\r",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart LR\n%%{init: {a:1}}%%\r\nparticipant Bob\r\nBob-) x:\r\nclick\tA \"x\" \"\r",
+  "result": "unexpected token '\"' at 5:9; expected matching double quote"
+ },
+ {
+  "source": "sequenceDiagramX\nCarol D--)Al:\r\nAl -->B: hi\r\n~~~> B\r\nBob -->> \u00e9: a->>b\r\nalice -xx: hi\r\nParticipant Al",
+  "result": "unexpected token '~~~>' at 4:1; expected node identifier"
+ },
+ {
+  "source": "---\na: b\n---\nsequenceDiagram\nParticipant Aas X\r",
+  "result": "ok"
+ },
+ {
+  "source": "---\na: b\n---\nsequenceDiagram\nclicky \"\r\n~~~> B\r\nalice =>\u00e9: hi\r\nalice -->> Carol D: hi",
+  "result": "unexpected token '~~~>' at 6:1; expected node identifier"
+ },
+ {
+  "source": "%% c\n\nsequenceDiagram\n..>\r\nparticipant alice\r\nactor Bas X\r\nactor Carol D AS Al\n",
+  "result": "unexpected token '..>' at 4:1; expected node identifier"
+ },
+ {
+  "source": "sequenceDiagram\nparticipant\tx as Al\n%%{init: {a:}}%%\nparticipant\taliceas X\r",
+  "result": "invalid directive 'init' at 3:1: JSON parse error: expected value at line 1 column 4"
+ },
+ {
+  "source": "%% c\n\nsequenceDiagram\nCarol D -->\u00e9:\r",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart LR\nparticipant\talice as \r\n\u00e9 --x \u00e9\r\n\u00e9 ->>Bob: a->>b\r\nAl ->>Carol D:\r\nSubGraph\ty\n",
+  "result": "unclosed subgraph opened at line 6"
+ },
+ {
+  "source": "sequenceDiagramX\nAl --) Al: a->>b\n",
+  "result": "ok"
+ },
+ {
+  "source": "%% c\n\nsequenceDiagram\nParticipant Alice AS A\r\nCarol D -) A: a->>b\r\n--> A\r\nParticipant Carol D\r\nnote over Alice: x-->y\r\nAlice-)Bob\r\nalice-> Bob: a->>b",
+  "result": "unexpected token '-->' at 6:1; expected node identifier"
+ },
+ {
+  "source": "sequenceDiagram\nParticipant alice as \r\nA--xA: a->>b\r",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart LR\n  %%{init:{a:1,'b':[}}%%\r\n \r\n%%{init: {a:}}%%\r\nclick A \"x",
+  "result": "invalid directive 'init' at 2:3: JSON parse error: expected value at line 1 column 11"
+ },
+ {
+  "source": "sequenceDiagramX\nB ->\u00e9\n%%{init: {a:1}}%%\n===\nBob->>alice:\n\u00e9 -->Al: a->>b\n\u00e9 -->>+ x: hi",
+  "result": "ok"
+ },
+ {
+  "source": "%% c\n\nsequenceDiagram\nAlice-x A: hi\nparticipant  Alice as Bob\nBob-xA\nparticipant  Carol D as \n\u00e9 --> <\nA=>Carol D\n  participant Alice as \n",
+  "result": "unknown participant 'A' at line 4 candidates=[\"Alice\",\"Alice as\"]"
+ },
+ {
+  "source": "flowchart LR\n  participant Al as \nSubGraph\ty\nA ->> \u00e9: hi\nBob ->Bob: a->>b\n  participant Carol D AS Carol D\nparticipant  x\nx -->>+ A: a->>b",
+  "result": "unclosed subgraph opened at line 3"
+ },
+ {
+  "source": "---\na: b\n---\nsequenceDiagram\nAlice -->>+Alice:\nA--)A:\n\n  %%{init:{a:1,'b':[}}%%\nsubgraph\nCarol D =>Alice: a->>b\nCarol D =>Carol D: hi\r",
+  "result": "invalid directive 'init' at 8:3: JSON parse error: expected value at line 1 column 11"
+ },
+ {
+  "source": "sequenceDiagram\nA -->>+ \u00e9:\r\n\u00e9 --> <\r\nsubgraph x\r\nCarol D->B\r\nalice-->>Carol D: a->>b\r",
+  "result": "unclosed subgraph opened at line 4"
+ },
+ {
+  "source": "%% c\n\nsequenceDiagram\nAlice-) Al: a->>b\r\n  participant Alice\r\n%%{ init :{a:1\r\nBob ->>Carol D: hi\r\nB-->Al\n",
+  "result": "invalid directive 'unknown' at 6:1: missing closing '}%%' fence"
+ },
+ {
+  "source": "sequenceDiagram\nparticipant\txas X\nparticipant \u00e9as X\n",
+  "result": "ok"
+ },
+ {
+  "source": "---\na: b\n---\nsequenceDiagram\n\u00e9-->>Alice\r\nCarol D->>\u00e9:\r\nparticipant\t\u00e9as X\r",
+  "result": "ok"
+ },
+ {
+  "source": "SequenceDiagram\n===\nA-->>+Al\nParticipant \u00e9as X\nendx\nB->>B:\nalice->>Alice\n",
+  "result": "ok"
+ },
+ {
+  "source": "---\na: b\n---\nsequenceDiagram\nB -x Alice: hi\nParticipant \u00e9 AS \u00e9",
+  "result": "ok"
+ },
+ {
+  "source": "---\na: b\n---\nsequenceDiagram\nparticipant\t\u00e9 as Alice\nCarol D=>\u00e9: a->>b\nparticipant\tCarol D\nA-->> x",
+  "result": "ok"
+ },
+ {
+  "source": "---\na: b\n---\nsequenceDiagram\nparticipant\tCarol Das X\nAl -- Bob",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart LR\nalice -->x: a->>b\r",
+  "result": "ok"
+ },
+ {
+  "source": "SequenceDiagram\nclicky \"\r\nCarol D --x Carol D: hi\r\nBob --x A\r\nparticipant  xas X\r\nclicky \"\r\nCarol D -->>Bob:\r\nA--xAl:",
+  "result": "unknown participant 'Carol D' at line 3 candidates=[]"
+ },
+ {
+  "source": "%% c\n\nsequenceDiagram\n-----------------------> A\nCarol D -) Alice: hi\nparticipant Bob\nBob-->>+ B: hi\nx--> \u00e9: hi\nend %% x\n",
+  "result": "unexpected token 'end' at 9:1; expected matching subgraph"
+ },
+ {
+  "source": "flowchart LR\nAl-->>\u00e9: hi\nAl =>Bob:",
+  "result": "ok"
+ },
+ {
+  "source": "SequenceDiagram\nparticipant\tBob AS B",
+  "result": "ok"
+ },
+ {
+  "source": "sequenceDiagramX\nAl --)\u00e9:\nsubgraphx\nParticipant A AS \u00e9\nAlice -->Carol D:",
+  "result": "ok"
+ },
+ {
+  "source": "sequenceDiagram\n~~~> B\nsubgraphx\n\u00e9->> Alice:\nparticipant\tBob\nAlice -->>Al:\nParticipant Al as Alice\nparticipant  Alice\r",
+  "result": "unexpected token '~~~>' at 2:1; expected node identifier"
+ },
+ {
+  "source": "sequenceDiagram\nParticipant Carol D as \nparticipant x as A\nAlice ->alice: hi\nBob -->Carol D: a->>b\n-\u00e9\u00e9>\nx--xalice: a->>b\n%%{init: {a:1}}%%\r",
+  "result": "unexpected token '-\u00e9\u00e9>' at 6:1; expected node identifier"
+ },
+ {
+  "source": "SequenceDiagram\n  participant Alice as alice\r",
+  "result": "ok"
+ },
+ {
+  "source": "%% c\n\nsequenceDiagram\n  click \u00e9 \"\nBob-->Carol D:",
+  "result": "unexpected token '\"' at 4:11; expected matching double quote"
+ },
+ {
+  "source": "SequenceDiagram\nparticipant A as Alice\n%%{foo}%%\nAlice-- alice: a->>b",
+  "result": "invalid directive 'unknown' at 3:1: missing ':' between directive name and body"
+ },
+ {
+  "source": "sequenceDiagram\nAl ->>Carol D:",
+  "result": "ok"
+ },
+ {
+  "source": "SequenceDiagram\n..>\r\n\u00e9-x \u00e9: a->>b\r\n\r\nloop x\r\nParticipant \u00e9 as alice\r\n%%{init: {a:1}}%%\r\nparticipant Bas X\n",
+  "result": "unexpected token '..>' at 2:1; expected node identifier"
+ },
+ {
+  "source": "sequenceDiagramX\nBob --x B:\nendx\n  participant A as x\nx-->>+Al\nclicky \"\nBob -- Bob: hi\nx-> Bob\n",
+  "result": "unknown participant 'Bob' at line 2 candidates=[]"
+ },
+ {
+  "source": "sequenceDiagram\nparticipant x\n",
+  "result": "ok"
+ },
+ {
+  "source": "SequenceDiagram\nAlice -->> Alice:\r\nparticipant  A AS x\r\nalice-x\u00e9: a->>b\r\nB --x alice: a->>b\r\nalice -->>Al:\r\nend%%x\r\nB-->>+ \u00e9: a->>b\n",
+  "result": "unexpected token 'end' at 7:1; expected matching subgraph"
+ },
+ {
+  "source": "sequenceDiagram\n  participant \u00e9as X\r\nCarol D -x Al: a->>b\r\nend",
+  "result": "unexpected token 'end' at 4:1; expected matching subgraph"
+ },
+ {
+  "source": "sequenceDiagram\n%%{x:y}%%\n",
+  "result": "ok"
+ },
+ {
+  "source": "sequenceDiagram\nA -->> Alice: a->>b\n\u00e9 -->B:\nend%%x\r",
+  "result": "unexpected token 'end' at 4:1; expected matching subgraph"
+ },
+ {
+  "source": "flowchart LR\nnote over Alice: x-->y\nA--) A:\n  participant x as B\n",
+  "result": "ok"
+ },
+ {
+  "source": "sequenceDiagram\n  participant Aas X\r\nParticipant B AS x\r\nParticipant x as ",
+  "result": "ok"
+ },
+ {
+  "source": "---\na: b\n---\nsequenceDiagram\nBob -xCarol D: a->>b\nx-)Bob: a->>b\nnote over Alice: x-->y\nx ->>Al: hi\nparticipant Carol Das X\n",
+  "result": "ok"
+ },
+ {
+  "source": "sequenceDiagram\nBob -) A: a->>b",
+  "result": "ok"
+ },
+ {
+  "source": "sequenceDiagram\nparticipant\tA as A\nactor B\n  click \u00e9 \"\n\u00e9 -->>+ \u00e9\n\u00e9 -->> B: hi\n%%{init: {a:1}}%%\nparticipant Aas X\n",
+  "result": "unexpected token '\"' at 4:11; expected matching double quote"
+ },
+ {
+  "source": "%% c\n\nsequenceDiagram\nAlice -->> Carol D: hi\r\nparticipant Aas X\r\n-\u00e9\u00e9>\r\nBob--)A: hi\r\nalice ->> Alice: hi\n",
+  "result": "unexpected token '-\u00e9\u00e9>' at 6:1; expected node identifier"
+ },
+ {
+  "source": "sequenceDiagram\nendx\r\nalice -->>+ Carol D: hi\r\n--> A\r\nAl ->>A:\r\nparticipant  alice as \r\nparticipant  B as A\r",
+  "result": "unexpected token '-->' at 4:1; expected node identifier"
+ },
+ {
+  "source": "sequenceDiagramX\nactor Alice AS x\nAl =>x:\n%% x->>y\nx-> A\n\u00e9->>\u00e9: a->>b\r",
+  "result": "unknown participant 'x' at line 5 candidates=[]"
+ },
+ {
+  "source": "---\na: b\n---\nsequenceDiagram\nalice => Bob: hi",
+  "result": "ok"
+ },
+ {
+  "source": "---\na: b\n---\nsequenceDiagram\nAl => Carol D:\nx --)x\nparticipant  B AS \u00e9\nparticipant Bob as x\nAlice =>alice: a->>b\n",
+  "result": "ok"
+ },
+ {
+  "source": "SequenceDiagram\nB -->> Bob\r\nparticipant Al\r\nx -x A: a->>b\r\nAlice ->A: hi\r\nalice-->>+Carol D:\r\nB ->>A:\r\nBob-->>+A\n",
+  "result": "unknown participant 'B' at line 2 candidates=[]"
+ },
+ {
+  "source": "---\na: b\n---\nsequenceDiagram\nB =>Bob\r\nAl --x Bob\r\nend %% x\r\n\r\nA --xalice:\r\nAlice ->Al",
+  "result": "unexpected token 'end' at 7:1; expected matching subgraph"
+ },
+ {
+  "source": "sequenceDiagramX\nalice --x alice: a->>b\nactor xas X\n\u00e9 --Bob: a->>b\nalice-->>+Carol D: hi\nAlice-xalice: hi\r",
+  "result": "unknown participant 'alice' at line 2 candidates=[]"
+ },
+ {
+  "source": "sequenceDiagram\nParticipant A as \nparticipant\tB as \nx--) B:\nalice-->>+alice:\nloop x\nA->>x\nend",
+  "result": "unexpected token 'end' at 8:1; expected matching subgraph"
+ },
+ {
+  "source": "sequenceDiagramX\nB --) B\nnote over Alice: x-->y\nx-->>+ Bob\nparticipant x as x\nsubgraphx\nactor Alice as alice\r",
+  "result": "unknown participant 'B' at line 2 candidates=[]"
+ },
+ {
+  "source": "%% c\n\nsequenceDiagram\nparticipant A as alice\n-----------------------> A\nCarol D--Alice: hi\nparticipant Al",
+  "result": "unknown participant '---------------------' at line 5 candidates=[]"
+ },
+ {
+  "source": "sequenceDiagramX\nCarol D->>\u00e9: hi\r\nalt a->b\r\nB --)B\r\n<-- A\r\nactor Bob as alice\r\nparticipant xas X\n",
+  "result": "unexpected token '<--' at 5:1; expected node identifier"
+ },
+ {
+  "source": "sequenceDiagram\nAl -->> \u00e9\nParticipant Alice AS \u00e9\n\u00e9 --> <\r",
+  "result": "ok"
+ },
+ {
+  "source": "---\na: b\n---\nsequenceDiagram\nAl->alice: hi\nBob -->>+ alice\nactor Carol D\nAl-x Al\nAl -- Carol D: a->>b\r",
+  "result": "ok"
+ }
+]
