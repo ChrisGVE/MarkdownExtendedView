@@ -36,4 +36,33 @@ enum LabelPlacement {
         let nodes: SortedMap<String, NodeLayout>
         let subgraphs: [SubgraphLayout]
     }
+
+    /// Set the anchor of every label in `layout`.
+    ///
+    /// Afterwards every edge with a label has a `labelAnchor`, and every edge with
+    /// a start or end label has the anchor of that label, unless its path is too
+    /// short to have a direction there.
+    ///
+    /// Only node-and-edge diagrams are handled; other layouts are left as they
+    /// are. `config` is not read, because the only kind that configures its label
+    /// padding is the requirement diagram, which the engine does not draw.
+    static func resolveAllLabelPositions(
+        in layout: inout Layout, theme: Theme, config: LayoutConfig
+    ) throws {
+        guard case .graph = layout.diagram else { return }
+        let scene = Scene(
+            kind: layout.kind, fontSize: theme.fontSize,
+            nodes: layout.nodes, subgraphs: layout.subgraphs
+        )
+        let bounds = Bounds(width: layout.width, height: layout.height)
+
+        // Centre labels of a flowchart may have to stack outside the picture, above
+        // all several long labels on parallel edges. The bounds are recomputed after
+        // the placement, so these labels are not held inside. Endpoint labels are:
+        // they belong to the side of a node and gain nothing from a larger picture.
+        try resolveCenterLabels(
+            of: &layout.edges, in: scene, bounds: layout.kind == .flowchart ? nil : bounds
+        )
+        try resolveEndpointLabels(of: &layout.edges, in: scene, bounds: bounds)
+    }
 }
