@@ -1,0 +1,18 @@
+[
+{"default":null,"name":"random 0","own":{"dash":null,"labelColor":"v2","stroke":"v1","strokeWidth":3225419776},"result":{"dash":null,"labelColor":"v2","stroke":"v1","strokeWidth":0}},
+{"default":null,"name":"random 1","own":null,"result":{"dash":null,"labelColor":null,"stroke":null,"strokeWidth":null}},
+{"default":{"dash":"v10","labelColor":null,"stroke":null,"strokeWidth":null},"name":"random 2","own":null,"result":{"dash":"v10","labelColor":null,"stroke":null,"strokeWidth":null}},
+{"default":{"dash":null,"labelColor":null,"stroke":"v22","strokeWidth":2139095040},"name":"random 3","own":{"dash":null,"labelColor":"v23","stroke":null,"strokeWidth":null},"result":{"dash":null,"labelColor":"v23","stroke":"v22","strokeWidth":2139095040}},
+{"default":{"dash":null,"labelColor":null,"stroke":null,"strokeWidth":3225419776},"name":"random 4","own":null,"result":{"dash":null,"labelColor":null,"stroke":null,"strokeWidth":3225419776}},
+{"default":{"dash":"v31","labelColor":null,"stroke":"v30","strokeWidth":1088421888},"name":"random 5","own":null,"result":{"dash":"v31","labelColor":null,"stroke":"v30","strokeWidth":1088421888}},
+{"default":{"dash":"v41","labelColor":"v42","stroke":"v40","strokeWidth":null},"name":"random 6","own":null,"result":{"dash":"v41","labelColor":"v42","stroke":"v40","strokeWidth":null}},
+{"default":{"dash":"v53","labelColor":"v54","stroke":"v52","strokeWidth":1075838976},"name":"random 7","own":null,"result":{"dash":"v53","labelColor":"v54","stroke":"v52","strokeWidth":1075838976}},
+{"default":{"dash":null,"labelColor":null,"stroke":null,"strokeWidth":null},"name":"random 8","own":null,"result":{"dash":null,"labelColor":null,"stroke":null,"strokeWidth":null}},
+{"default":null,"name":"random 9","own":{"dash":null,"labelColor":"v58","stroke":null,"strokeWidth":null},"result":{"dash":null,"labelColor":"v58","stroke":null,"strokeWidth":null}},
+{"default":{"dash":null,"labelColor":"v68","stroke":"v67","strokeWidth":null},"name":"random 10","own":{"dash":null,"labelColor":"v70","stroke":"v69","strokeWidth":null},"result":{"dash":null,"labelColor":"v70","stroke":"v69","strokeWidth":null}},
+{"default":{"dash":"v83","labelColor":null,"stroke":"v82","strokeWidth":1088421888},"name":"random 11","own":{"dash":"v84","labelColor":"v85","stroke":null,"strokeWidth":2139095040},"result":{"dash":"v84","labelColor":"v85","stroke":"v82","strokeWidth":1088421888}},
+{"default":{"dash":null,"labelColor":"v88","stroke":null,"strokeWidth":null},"name":"random 12","own":{"dash":"v90","labelColor":null,"stroke":"v89","strokeWidth":null},"result":{"dash":"v90","labelColor":"v88","stroke":"v89","strokeWidth":null}},
+{"default":{"dash":"v98","labelColor":"v99","stroke":"v97","strokeWidth":3225419776},"name":"random 13","own":{"dash":"v100","labelColor":"v101","stroke":null,"strokeWidth":2143289344},"result":{"dash":"v100","labelColor":"v101","stroke":"v97","strokeWidth":3225419776}},
+{"default":{"dash":"v111","labelColor":null,"stroke":null,"strokeWidth":2139095040},"name":"random 14","own":{"dash":"v113","labelColor":"v114","stroke":"v112","strokeWidth":null},"result":{"dash":"v113","labelColor":"v114","stroke":"v112","strokeWidth":2139095040}},
+{"default":{"dash":"v123","labelColor":"v124","stroke":"v122","strokeWidth":2143289344},"name":"random 15","own":null,"result":{"dash":"v123","labelColor":"v124","stroke":"v122","strokeWidth":2143289344}}
+]
