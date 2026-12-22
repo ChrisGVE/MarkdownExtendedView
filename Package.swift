@@ -98,9 +98,9 @@ if buildNative {
         .target(
             name: "MarkdownExtendedViewMermaidNative",
             dependencies: nativeDependencies,
-            // The engine measures text with this exact font file. `copy` places the
-            // folder in the bundle untouched, where `process` may transform files.
-            resources: [.copy("Engine/Fonts")]
+            // The font is compiled in as a constant that
+            // scripts/generate-embedded-font.sh makes from this folder.
+            exclude: ["Engine/Fonts"]
         ),
         .testTarget(
             name: "MarkdownExtendedViewMermaidNativeTests",
