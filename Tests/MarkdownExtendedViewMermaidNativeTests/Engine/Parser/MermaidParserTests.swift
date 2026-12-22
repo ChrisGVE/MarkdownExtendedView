@@ -66,7 +66,7 @@ final class MermaidParserTests: XCTestCase {
     // MARK: Kinds without a parser
 
     func testKindsWithoutParserAreUnsupported() {
-        XCTAssertEqual(error(of: "classDiagram\nA <|-- B"), .unsupported(.class))
+        XCTAssertEqual(error(of: "gitGraph\ncommit"), .unsupported(.gitGraph))
         XCTAssertEqual(error(of: "mindmap\n  root"), .unsupported(.mindmap))
         XCTAssertEqual(error(of: "sankey-beta\na,b,1"), .unsupported(.sankey))
         XCTAssertEqual(error(of: "just text"), .unsupported(nil))
