@@ -1,0 +1,2146 @@
+[
+  {
+    "graph": [
+      "graph Class TopDown",
+      "node \"Animal\" id=\"Animal\" order=0 label=\"Animal\\u{a}---\\u{a}+String name\\u{a}---\\u{a}+eat()\" shape=Rectangle value=- icon=-",
+      "node \"Dog\" id=\"Dog\" order=1 label=\"Dog\" shape=Rectangle value=- icon=-",
+      "orders 2",
+      "edge \"Animal\" \"Dog\" label=\"inherits\" start=- end=- directed=true arrows=true,false kinds=OpenTriangle,- decorations=-,- style=Solid",
+      "other 0",
+      "init -"
+    ],
+    "name": "fixture class/basic",
+    "parse": "ok",
+    "source": "classDiagram\nclass Animal {\n+String name\n+eat()\n}\nclass Dog\nAnimal <|-- Dog : inherits\n",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph Class TopDown",
+      "node \"Class01\" id=\"Class01\" order=0 label=\"Class01\" shape=Rectangle value=- icon=-",
+      "node \"Class02\" id=\"Class02\" order=1 label=\"Class02\" shape=Rectangle value=- icon=-",
+      "orders 2",
+      "edge \"Class01\" \"Class02\" label=\"contains\" start=\"1\" end=\"many\" directed=false arrows=false,false kinds=-,- decorations=DiamondFilled,- style=Solid",
+      "other 0",
+      "init -"
+    ],
+    "name": "fixture class/multiplicity",
+    "parse": "ok",
+    "source": "classDiagram\nClass01 \"1\" *-- \"many\" Class02 : contains\n",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [],
+    "name": "unit test 1",
+    "parse": "unknown or missing Mermaid diagram header",
+    "source": "classDiagramExtra\nA-->B",
+    "strict": "unexpected token 'classDiagramExtra' at 1:1; expected unknown or missing Mermaid diagram header",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph Class TopDown",
+      "node \"Animal\" id=\"Animal\" order=0 label=\"Animal\\u{a}---\\u{a}+String name\\u{a}---\\u{a}+eat()\" shape=Rectangle value=- icon=-",
+      "node \"Dog\" id=\"Dog\" order=1 label=\"Dog\" shape=Rectangle value=- icon=-",
+      "orders 2",
+      "edge \"Animal\" \"Dog\" label=\"inherits\" start=- end=- directed=true arrows=true,false kinds=OpenTriangle,- decorations=-,- style=Solid",
+      "other 0",
+      "init -"
+    ],
+    "name": "unit test 5",
+    "parse": "ok",
+    "source": "classDiagram\nclass Animal {\n+String name\n+eat()\n}\nclass Dog\nAnimal <|-- Dog : inherits",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph Class TopDown",
+      "node \"Class01\" id=\"Class01\" order=0 label=\"Class01\" shape=Rectangle value=- icon=-",
+      "node \"Class02\" id=\"Class02\" order=1 label=\"Class02\" shape=Rectangle value=- icon=-",
+      "orders 2",
+      "edge \"Class01\" \"Class02\" label=\"contains\" start=\"1\" end=\"many\" directed=false arrows=false,false kinds=-,- decorations=DiamondFilled,- style=Solid",
+      "other 0",
+      "init -"
+    ],
+    "name": "unit test 6",
+    "parse": "ok",
+    "source": "classDiagram\nClass01 \"1\" *-- \"many\" Class02 : contains",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph Class TopDown",
+      "node \"A\" id=\"A\" order=0 label=\"<<interface>>\\u{a}A\\u{a}---\\u{a}+doSomething()\" shape=Rectangle value=- icon=-",
+      "orders 1",
+      "other 0",
+      "init -"
+    ],
+    "name": "unit test 7",
+    "parse": "ok",
+    "source": "classDiagram\nclass A {\n<<interface>>\n+doSomething()\n}",
+    "strict": "unexpected token '<<interface>>' at 3:1; expected node identifier",
+    "validate": "unexpected token '<<interface>>' at 3:1; expected node identifier"
+  },
+  {
+    "graph": [
+      "graph Class TopDown",
+      "node \"B\" id=\"B\" order=0 label=\"<<abstract>>\\u{a}B\" shape=Rectangle value=- icon=-",
+      "orders 1",
+      "other 0",
+      "init -"
+    ],
+    "name": "unit test 8",
+    "parse": "ok",
+    "source": "classDiagram\nclass B {\n<<abstract>>\n}",
+    "strict": "unexpected token '<<abstract>>' at 3:1; expected node identifier",
+    "validate": "unexpected token '<<abstract>>' at 3:1; expected node identifier"
+  },
+  {
+    "graph": [
+      "graph Class TopDown",
+      "node \"C\" id=\"C\" order=0 label=\"<<service>>\\u{a}C\\u{a}---\\u{a}+String name\\u{a}---\\u{a}+getName()\" shape=Rectangle value=- icon=-",
+      "orders 1",
+      "other 0",
+      "init -"
+    ],
+    "name": "unit test 9",
+    "parse": "ok",
+    "source": "classDiagram\nclass C {\n<<service>>\n+String name\n+getName()\n}",
+    "strict": "unexpected token '<<service>>' at 3:1; expected node identifier",
+    "validate": "unexpected token '<<service>>' at 3:1; expected node identifier"
+  },
+  {
+    "graph": [
+      "graph Class TopDown",
+      "node \"D\" id=\"D\" order=0 label=\"<<service>>\\u{a}<<singleton>>\\u{a}D\\u{a}---\\u{a}+getUser()\" shape=Rectangle value=- icon=-",
+      "orders 1",
+      "other 0",
+      "init -"
+    ],
+    "name": "unit test 10",
+    "parse": "ok",
+    "source": "classDiagram\nclass D {\n<<service>>\n<<singleton>>\n+getUser()\n}",
+    "strict": "unexpected token '<<service>>' at 3:1; expected node identifier",
+    "validate": "unexpected token '<<service>>' at 3:1; expected node identifier"
+  },
+  {
+    "graph": [
+      "graph Class TopDown",
+      "node \"A\" id=\"A\" order=0 label=\"A\" shape=Rectangle value=- icon=-",
+      "node \"B\" id=\"B\" order=1 label=\"B\" shape=Rectangle value=- icon=-",
+      "node \"C\" id=\"C\" order=2 label=\"C\" shape=Rectangle value=- icon=-",
+      "node \"D\" id=\"D\" order=3 label=\"D\" shape=Rectangle value=- icon=-",
+      "node \"E\" id=\"E\" order=4 label=\"E\" shape=Rectangle value=- icon=-",
+      "node \"F\" id=\"F\" order=5 label=\"F\" shape=Rectangle value=- icon=-",
+      "orders 6",
+      "edge \"A\" \"B\" label=\"l\" start=- end=- directed=true arrows=true,false kinds=OpenTriangle,- decorations=-,- style=Dotted",
+      "edge \"C\" \"D\" label=- start=- end=- directed=true arrows=true,false kinds=OpenTriangle,- decorations=-,- style=Dotted",
+      "edge \"E\" \"F\" label=- start=\"1\" end=\"0..*\" directed=true arrows=true,false kinds=OpenTriangle,- decorations=-,- style=Dotted",
+      "other 0",
+      "init -"
+    ],
+    "name": "class relation <|..",
+    "parse": "ok",
+    "source": "classDiagram\nA <|.. B : l\nC<|..D\nE \"1\" <|.. \"0..*\" F\n",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph Class TopDown",
+      "node \"A\" id=\"A\" order=0 label=\"A\" shape=Rectangle value=- icon=-",
+      "node \"B\" id=\"B\" order=1 label=\"B\" shape=Rectangle value=- icon=-",
+      "node \"C\" id=\"C\" order=2 label=\"C\" shape=Rectangle value=- icon=-",
+      "node \"D\" id=\"D\" order=3 label=\"D\" shape=Rectangle value=- icon=-",
+      "node \"E\" id=\"E\" order=4 label=\"E\" shape=Rectangle value=- icon=-",
+      "node \"F\" id=\"F\" order=5 label=\"F\" shape=Rectangle value=- icon=-",
+      "orders 6",
+      "edge \"A\" \"B\" label=\"l\" start=- end=- directed=true arrows=false,true kinds=-,OpenTriangle decorations=-,- style=Dotted",
+      "edge \"C\" \"D\" label=- start=- end=- directed=true arrows=false,true kinds=-,OpenTriangle decorations=-,- style=Dotted",
+      "edge \"E\" \"F\" label=- start=\"1\" end=\"0..*\" directed=true arrows=false,true kinds=-,OpenTriangle decorations=-,- style=Dotted",
+      "other 0",
+      "init -"
+    ],
+    "name": "class relation ..|>",
+    "parse": "ok",
+    "source": "classDiagram\nA ..|> B : l\nC..|>D\nE \"1\" ..|> \"0..*\" F\n",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph Class TopDown",
+      "node \"A\" id=\"A\" order=0 label=\"A\" shape=Rectangle value=- icon=-",
+      "node \"B\" id=\"B\" order=1 label=\"B\" shape=Rectangle value=- icon=-",
+      "node \"C\" id=\"C\" order=2 label=\"C\" shape=Rectangle value=- icon=-",
+      "node \"D\" id=\"D\" order=3 label=\"D\" shape=Rectangle value=- icon=-",
+      "node \"E\" id=\"E\" order=4 label=\"E\" shape=Rectangle value=- icon=-",
+      "node \"F\" id=\"F\" order=5 label=\"F\" shape=Rectangle value=- icon=-",
+      "orders 6",
+      "edge \"A\" \"B\" label=\"l\" start=- end=- directed=true arrows=true,false kinds=OpenTriangle,- decorations=-,- style=Solid",
+      "edge \"C\" \"D\" label=- start=- end=- directed=true arrows=true,false kinds=OpenTriangle,- decorations=-,- style=Solid",
+      "edge \"E\" \"F\" label=- start=\"1\" end=\"0..*\" directed=true arrows=true,false kinds=OpenTriangle,- decorations=-,- style=Solid",
+      "other 0",
+      "init -"
+    ],
+    "name": "class relation <|--",
+    "parse": "ok",
+    "source": "classDiagram\nA <|-- B : l\nC<|--D\nE \"1\" <|-- \"0..*\" F\n",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph Class TopDown",
+      "node \"A\" id=\"A\" order=0 label=\"A\" shape=Rectangle value=- icon=-",
+      "node \"B\" id=\"B\" order=1 label=\"B\" shape=Rectangle value=- icon=-",
+      "node \"C\" id=\"C\" order=2 label=\"C\" shape=Rectangle value=- icon=-",
+      "node \"D\" id=\"D\" order=3 label=\"D\" shape=Rectangle value=- icon=-",
+      "node \"E\" id=\"E\" order=4 label=\"E\" shape=Rectangle value=- icon=-",
+      "node \"F\" id=\"F\" order=5 label=\"F\" shape=Rectangle value=- icon=-",
+      "orders 6",
+      "edge \"A\" \"B\" label=\"l\" start=- end=- directed=true arrows=false,true kinds=-,OpenTriangle decorations=-,- style=Solid",
+      "edge \"C\" \"D\" label=- start=- end=- directed=true arrows=false,true kinds=-,OpenTriangle decorations=-,- style=Solid",
+      "edge \"E\" \"F\" label=- start=\"1\" end=\"0..*\" directed=true arrows=false,true kinds=-,OpenTriangle decorations=-,- style=Solid",
+      "other 0",
+      "init -"
+    ],
+    "name": "class relation --|>",
+    "parse": "ok",
+    "source": "classDiagram\nA --|> B : l\nC--|>D\nE \"1\" --|> \"0..*\" F\n",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph Class TopDown",
+      "node \"A\" id=\"A\" order=0 label=\"A\" shape=Rectangle value=- icon=-",
+      "node \"B\" id=\"B\" order=1 label=\"B\" shape=Rectangle value=- icon=-",
+      "node \"C\" id=\"C\" order=2 label=\"C\" shape=Rectangle value=- icon=-",
+      "node \"D\" id=\"D\" order=3 label=\"D\" shape=Rectangle value=- icon=-",
+      "node \"E\" id=\"E\" order=4 label=\"E\" shape=Rectangle value=- icon=-",
+      "node \"F\" id=\"F\" order=5 label=\"F\" shape=Rectangle value=- icon=-",
+      "orders 6",
+      "edge \"A\" \"B\" label=\"l\" start=- end=- directed=false arrows=false,false kinds=-,- decorations=DiamondFilled,- style=Solid",
+      "edge \"C\" \"D\" label=- start=- end=- directed=false arrows=false,false kinds=-,- decorations=DiamondFilled,- style=Solid",
+      "edge \"E\" \"F\" label=- start=\"1\" end=\"0..*\" directed=false arrows=false,false kinds=-,- decorations=DiamondFilled,- style=Solid",
+      "other 0",
+      "init -"
+    ],
+    "name": "class relation *--",
+    "parse": "ok",
+    "source": "classDiagram\nA *-- B : l\nC*--D\nE \"1\" *-- \"0..*\" F\n",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph Class TopDown",
+      "node \"A\" id=\"A\" order=0 label=\"A\" shape=Rectangle value=- icon=-",
+      "node \"B\" id=\"B\" order=1 label=\"B\" shape=Rectangle value=- icon=-",
+      "node \"C\" id=\"C\" order=2 label=\"C\" shape=Rectangle value=- icon=-",
+      "node \"D\" id=\"D\" order=3 label=\"D\" shape=Rectangle value=- icon=-",
+      "node \"E\" id=\"E\" order=4 label=\"E\" shape=Rectangle value=- icon=-",
+      "node \"F\" id=\"F\" order=5 label=\"F\" shape=Rectangle value=- icon=-",
+      "orders 6",
+      "edge \"A\" \"B\" label=\"l\" start=- end=- directed=false arrows=false,false kinds=-,- decorations=-,DiamondFilled style=Solid",
+      "edge \"C\" \"D\" label=- start=- end=- directed=false arrows=false,false kinds=-,- decorations=-,DiamondFilled style=Solid",
+      "edge \"E\" \"F\" label=- start=\"1\" end=\"0..*\" directed=false arrows=false,false kinds=-,- decorations=-,DiamondFilled style=Solid",
+      "other 0",
+      "init -"
+    ],
+    "name": "class relation --*",
+    "parse": "ok",
+    "source": "classDiagram\nA --* B : l\nC--*D\nE \"1\" --* \"0..*\" F\n",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph Class TopDown",
+      "node \"A\" id=\"A\" order=0 label=\"A\" shape=Rectangle value=- icon=-",
+      "node \"B\" id=\"B\" order=1 label=\"B\" shape=Rectangle value=- icon=-",
+      "node \"C\" id=\"C\" order=2 label=\"C\" shape=Rectangle value=- icon=-",
+      "node \"D\" id=\"D\" order=3 label=\"D\" shape=Rectangle value=- icon=-",
+      "node \"E\" id=\"E\" order=4 label=\"E\" shape=Rectangle value=- icon=-",
+      "node \"F\" id=\"F\" order=5 label=\"F\" shape=Rectangle value=- icon=-",
+      "orders 6",
+      "edge \"A\" \"B\" label=\"l\" start=- end=- directed=false arrows=false,false kinds=-,- decorations=Diamond,- style=Solid",
+      "edge \"C\" \"D\" label=- start=- end=- directed=false arrows=false,false kinds=-,- decorations=Diamond,- style=Solid",
+      "edge \"E\" \"F\" label=- start=\"1\" end=\"0..*\" directed=false arrows=false,false kinds=-,- decorations=Diamond,- style=Solid",
+      "other 0",
+      "init -"
+    ],
+    "name": "class relation o--",
+    "parse": "ok",
+    "source": "classDiagram\nA o-- B : l\nCo--D\nE \"1\" o-- \"0..*\" F\n",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph Class TopDown",
+      "node \"A\" id=\"A\" order=0 label=\"A\" shape=Rectangle value=- icon=-",
+      "node \"B\" id=\"B\" order=1 label=\"B\" shape=Rectangle value=- icon=-",
+      "node \"C\" id=\"C\" order=2 label=\"C\" shape=Rectangle value=- icon=-",
+      "node \"D\" id=\"D\" order=3 label=\"D\" shape=Rectangle value=- icon=-",
+      "node \"E\" id=\"E\" order=4 label=\"E\" shape=Rectangle value=- icon=-",
+      "node \"F\" id=\"F\" order=5 label=\"F\" shape=Rectangle value=- icon=-",
+      "orders 6",
+      "edge \"A\" \"B\" label=\"l\" start=- end=- directed=false arrows=false,false kinds=-,- decorations=-,Diamond style=Solid",
+      "edge \"C\" \"D\" label=- start=- end=- directed=false arrows=false,false kinds=-,- decorations=-,Diamond style=Solid",
+      "edge \"E\" \"F\" label=- start=\"1\" end=\"0..*\" directed=false arrows=false,false kinds=-,- decorations=-,Diamond style=Solid",
+      "other 0",
+      "init -"
+    ],
+    "name": "class relation --o",
+    "parse": "ok",
+    "source": "classDiagram\nA --o B : l\nC--oD\nE \"1\" --o \"0..*\" F\n",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph Class TopDown",
+      "node \"A\" id=\"A\" order=0 label=\"A\" shape=Rectangle value=- icon=-",
+      "node \"B\" id=\"B\" order=1 label=\"B\" shape=Rectangle value=- icon=-",
+      "node \"C\" id=\"C\" order=2 label=\"C\" shape=Rectangle value=- icon=-",
+      "node \"D\" id=\"D\" order=3 label=\"D\" shape=Rectangle value=- icon=-",
+      "node \"E\" id=\"E\" order=4 label=\"E\" shape=Rectangle value=- icon=-",
+      "node \"F\" id=\"F\" order=5 label=\"F\" shape=Rectangle value=- icon=-",
+      "orders 6",
+      "edge \"A\" \"B\" label=\"l\" start=- end=- directed=true arrows=true,false kinds=ClassDependency,- decorations=-,- style=Dotted",
+      "edge \"C\" \"D\" label=- start=- end=- directed=true arrows=true,false kinds=ClassDependency,- decorations=-,- style=Dotted",
+      "edge \"E\" \"F\" label=- start=\"1\" end=\"0..*\" directed=true arrows=true,false kinds=ClassDependency,- decorations=-,- style=Dotted",
+      "other 0",
+      "init -"
+    ],
+    "name": "class relation <..",
+    "parse": "ok",
+    "source": "classDiagram\nA <.. B : l\nC<..D\nE \"1\" <.. \"0..*\" F\n",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph Class TopDown",
+      "node \"A\" id=\"A\" order=0 label=\"A\" shape=Rectangle value=- icon=-",
+      "node \"B\" id=\"B\" order=1 label=\"B\" shape=Rectangle value=- icon=-",
+      "node \"C\" id=\"C\" order=2 label=\"C\" shape=Rectangle value=- icon=-",
+      "node \"D\" id=\"D\" order=3 label=\"D\" shape=Rectangle value=- icon=-",
+      "node \"E\" id=\"E\" order=4 label=\"E\" shape=Rectangle value=- icon=-",
+      "node \"F\" id=\"F\" order=5 label=\"F\" shape=Rectangle value=- icon=-",
+      "orders 6",
+      "edge \"A\" \"B\" label=\"l\" start=- end=- directed=true arrows=false,true kinds=-,ClassDependency decorations=-,- style=Dotted",
+      "edge \"C\" \"D\" label=- start=- end=- directed=true arrows=false,true kinds=-,ClassDependency decorations=-,- style=Dotted",
+      "edge \"E\" \"F\" label=- start=\"1\" end=\"0..*\" directed=true arrows=false,true kinds=-,ClassDependency decorations=-,- style=Dotted",
+      "other 0",
+      "init -"
+    ],
+    "name": "class relation ..>",
+    "parse": "ok",
+    "source": "classDiagram\nA ..> B : l\nC..>D\nE \"1\" ..> \"0..*\" F\n",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph Class TopDown",
+      "node \"A\" id=\"A\" order=0 label=\"A\" shape=Rectangle value=- icon=-",
+      "node \"B\" id=\"B\" order=1 label=\"B\" shape=Rectangle value=- icon=-",
+      "node \"C\" id=\"C\" order=2 label=\"C\" shape=Rectangle value=- icon=-",
+      "node \"D\" id=\"D\" order=3 label=\"D\" shape=Rectangle value=- icon=-",
+      "node \"E\" id=\"E\" order=4 label=\"E\" shape=Rectangle value=- icon=-",
+      "node \"F\" id=\"F\" order=5 label=\"F\" shape=Rectangle value=- icon=-",
+      "orders 6",
+      "edge \"A\" \"B\" label=\"l\" start=- end=- directed=true arrows=true,false kinds=ClassDependency,- decorations=-,- style=Solid",
+      "edge \"C\" \"D\" label=- start=- end=- directed=true arrows=true,false kinds=ClassDependency,- decorations=-,- style=Solid",
+      "edge \"E\" \"F\" label=- start=\"1\" end=\"0..*\" directed=true arrows=true,false kinds=ClassDependency,- decorations=-,- style=Solid",
+      "other 0",
+      "init -"
+    ],
+    "name": "class relation <--",
+    "parse": "ok",
+    "source": "classDiagram\nA <-- B : l\nC<--D\nE \"1\" <-- \"0..*\" F\n",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph Class TopDown",
+      "node \"A\" id=\"A\" order=0 label=\"A\" shape=Rectangle value=- icon=-",
+      "node \"B\" id=\"B\" order=1 label=\"B\" shape=Rectangle value=- icon=-",
+      "node \"C\" id=\"C\" order=2 label=\"C\" shape=Rectangle value=- icon=-",
+      "node \"D\" id=\"D\" order=3 label=\"D\" shape=Rectangle value=- icon=-",
+      "node \"E\" id=\"E\" order=4 label=\"E\" shape=Rectangle value=- icon=-",
+      "node \"F\" id=\"F\" order=5 label=\"F\" shape=Rectangle value=- icon=-",
+      "orders 6",
+      "edge \"A\" \"B\" label=\"l\" start=- end=- directed=true arrows=false,true kinds=-,ClassDependency decorations=-,- style=Solid",
+      "edge \"C\" \"D\" label=- start=- end=- directed=true arrows=false,true kinds=-,ClassDependency decorations=-,- style=Solid",
+      "edge \"E\" \"F\" label=- start=\"1\" end=\"0..*\" directed=true arrows=false,true kinds=-,ClassDependency decorations=-,- style=Solid",
+      "other 0",
+      "init -"
+    ],
+    "name": "class relation -->",
+    "parse": "ok",
+    "source": "classDiagram\nA --> B : l\nC-->D\nE \"1\" --> \"0..*\" F\n",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph Class TopDown",
+      "node \"A\" id=\"A\" order=0 label=\"A\" shape=Rectangle value=- icon=-",
+      "node \"B\" id=\"B\" order=1 label=\"B\" shape=Rectangle value=- icon=-",
+      "node \"C\" id=\"C\" order=2 label=\"C\" shape=Rectangle value=- icon=-",
+      "node \"D\" id=\"D\" order=3 label=\"D\" shape=Rectangle value=- icon=-",
+      "node \"E\" id=\"E\" order=4 label=\"E\" shape=Rectangle value=- icon=-",
+      "node \"F\" id=\"F\" order=5 label=\"F\" shape=Rectangle value=- icon=-",
+      "orders 6",
+      "edge \"A\" \"B\" label=\"l\" start=- end=- directed=false arrows=false,false kinds=-,- decorations=-,- style=Dotted",
+      "edge \"C\" \"D\" label=- start=- end=- directed=false arrows=false,false kinds=-,- decorations=-,- style=Dotted",
+      "edge \"E\" \"F\" label=- start=\"1\" end=\"0..*\" directed=false arrows=false,false kinds=-,- decorations=-,- style=Dotted",
+      "other 0",
+      "init -"
+    ],
+    "name": "class relation ..",
+    "parse": "ok",
+    "source": "classDiagram\nA .. B : l\nC..D\nE \"1\" .. \"0..*\" F\n",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph Class TopDown",
+      "node \"*\\\" F\" id=\"*\\\" F\" order=5 label=\"*\\\" F\" shape=Rectangle value=- icon=-",
+      "node \"A\" id=\"A\" order=0 label=\"A\" shape=Rectangle value=- icon=-",
+      "node \"B\" id=\"B\" order=1 label=\"B\" shape=Rectangle value=- icon=-",
+      "node \"C\" id=\"C\" order=2 label=\"C\" shape=Rectangle value=- icon=-",
+      "node \"D\" id=\"D\" order=3 label=\"D\" shape=Rectangle value=- icon=-",
+      "node \"E \\\"1\\\" -- \\\"0\" id=\"E \\\"1\\\" -- \\\"0\" order=4 label=\"E \\\"1\\\" -- \\\"0\" shape=Rectangle value=- icon=-",
+      "orders 6",
+      "edge \"A\" \"B\" label=\"l\" start=- end=- directed=false arrows=false,false kinds=-,- decorations=-,- style=Solid",
+      "edge \"C\" \"D\" label=- start=- end=- directed=false arrows=false,false kinds=-,- decorations=-,- style=Solid",
+      "edge \"E \\\"1\\\" -- \\\"0\" \"*\\\" F\" label=- start=- end=- directed=false arrows=false,false kinds=-,- decorations=-,- style=Dotted",
+      "other 0",
+      "init -"
+    ],
+    "name": "class relation --",
+    "parse": "ok",
+    "source": "classDiagram\nA -- B : l\nC--D\nE \"1\" -- \"0..*\" F\n",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph Class TopDown",
+      "node \"A\" id=\"A\" order=0 label=\"A\" shape=Rectangle value=- icon=-",
+      "node \"C\" id=\"C\" order=2 label=\"C\" shape=Rectangle value=- icon=-",
+      "node \"E\" id=\"E\" order=4 label=\"E\" shape=Rectangle value=- icon=-",
+      "node \"|> \\\"0..*\\\" F\" id=\"|> \\\"0..*\\\" F\" order=5 label=\"|> \\\"0..*\\\" F\" shape=Rectangle value=- icon=-",
+      "node \"|> B\" id=\"|> B\" order=1 label=\"|> B\" shape=Rectangle value=- icon=-",
+      "node \"|>D\" id=\"|>D\" order=3 label=\"|>D\" shape=Rectangle value=- icon=-",
+      "orders 6",
+      "edge \"A\" \"|> B\" label=\"l\" start=- end=- directed=true arrows=true,false kinds=OpenTriangle,- decorations=-,- style=Solid",
+      "edge \"C\" \"|>D\" label=- start=- end=- directed=true arrows=true,false kinds=OpenTriangle,- decorations=-,- style=Solid",
+      "edge \"E\" \"|> \\\"0..*\\\" F\" label=- start=\"1\" end=- directed=true arrows=true,false kinds=OpenTriangle,- decorations=-,- style=Solid",
+      "other 0",
+      "init -"
+    ],
+    "name": "class relation <|--|>",
+    "parse": "ok",
+    "source": "classDiagram\nA <|--|> B : l\nC<|--|>D\nE \"1\" <|--|> \"0..*\" F\n",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph Class TopDown",
+      "node \"> \\\"0..*\\\" F\" id=\"> \\\"0..*\\\" F\" order=5 label=\"> \\\"0..*\\\" F\" shape=Rectangle value=- icon=-",
+      "node \"> B\" id=\"> B\" order=1 label=\"> B\" shape=Rectangle value=- icon=-",
+      "node \">D\" id=\">D\" order=3 label=\">D\" shape=Rectangle value=- icon=-",
+      "node \"A\" id=\"A\" order=0 label=\"A\" shape=Rectangle value=- icon=-",
+      "node \"C\" id=\"C\" order=2 label=\"C\" shape=Rectangle value=- icon=-",
+      "node \"E\" id=\"E\" order=4 label=\"E\" shape=Rectangle value=- icon=-",
+      "orders 6",
+      "edge \"A\" \"> B\" label=\"l\" start=- end=- directed=true arrows=true,false kinds=ClassDependency,- decorations=-,- style=Solid",
+      "edge \"C\" \">D\" label=- start=- end=- directed=true arrows=true,false kinds=ClassDependency,- decorations=-,- style=Solid",
+      "edge \"E\" \"> \\\"0..*\\\" F\" label=- start=\"1\" end=- directed=true arrows=true,false kinds=ClassDependency,- decorations=-,- style=Solid",
+      "other 0",
+      "init -"
+    ],
+    "name": "class relation <-->",
+    "parse": "ok",
+    "source": "classDiagram\nA <--> B : l\nC<-->D\nE \"1\" <--> \"0..*\" F\n",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph Class TopDown",
+      "node \"* \\\"0..*\\\" F\" id=\"* \\\"0..*\\\" F\" order=5 label=\"* \\\"0..*\\\" F\" shape=Rectangle value=- icon=-",
+      "node \"* B\" id=\"* B\" order=1 label=\"* B\" shape=Rectangle value=- icon=-",
+      "node \"*D\" id=\"*D\" order=3 label=\"*D\" shape=Rectangle value=- icon=-",
+      "node \"A\" id=\"A\" order=0 label=\"A\" shape=Rectangle value=- icon=-",
+      "node \"C\" id=\"C\" order=2 label=\"C\" shape=Rectangle value=- icon=-",
+      "node \"E\" id=\"E\" order=4 label=\"E\" shape=Rectangle value=- icon=-",
+      "orders 6",
+      "edge \"A\" \"* B\" label=\"l\" start=- end=- directed=false arrows=false,false kinds=-,- decorations=DiamondFilled,- style=Solid",
+      "edge \"C\" \"*D\" label=- start=- end=- directed=false arrows=false,false kinds=-,- decorations=DiamondFilled,- style=Solid",
+      "edge \"E\" \"* \\\"0..*\\\" F\" label=- start=\"1\" end=- directed=false arrows=false,false kinds=-,- decorations=DiamondFilled,- style=Solid",
+      "other 0",
+      "init -"
+    ],
+    "name": "class relation *--*",
+    "parse": "ok",
+    "source": "classDiagram\nA *--* B : l\nC*--*D\nE \"1\" *--* \"0..*\" F\n",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph Class TopDown",
+      "node \"A\" id=\"A\" order=0 label=\"A\" shape=Rectangle value=- icon=-",
+      "node \"C\" id=\"C\" order=2 label=\"C\" shape=Rectangle value=- icon=-",
+      "node \"E\" id=\"E\" order=4 label=\"E\" shape=Rectangle value=- icon=-",
+      "node \"o \\\"0..*\\\" F\" id=\"o \\\"0..*\\\" F\" order=5 label=\"o \\\"0..*\\\" F\" shape=Rectangle value=- icon=-",
+      "node \"o B\" id=\"o B\" order=1 label=\"o B\" shape=Rectangle value=- icon=-",
+      "node \"oD\" id=\"oD\" order=3 label=\"oD\" shape=Rectangle value=- icon=-",
+      "orders 6",
+      "edge \"A\" \"o B\" label=\"l\" start=- end=- directed=false arrows=false,false kinds=-,- decorations=Diamond,- style=Solid",
+      "edge \"C\" \"oD\" label=- start=- end=- directed=false arrows=false,false kinds=-,- decorations=Diamond,- style=Solid",
+      "edge \"E\" \"o \\\"0..*\\\" F\" label=- start=\"1\" end=- directed=false arrows=false,false kinds=-,- decorations=Diamond,- style=Solid",
+      "other 0",
+      "init -"
+    ],
+    "name": "class relation o--o",
+    "parse": "ok",
+    "source": "classDiagram\nA o--o B : l\nCo--oD\nE \"1\" o--o \"0..*\" F\n",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph Class TopDown",
+      "node \"A\" id=\"A\" order=0 label=\"A\" shape=Rectangle value=- icon=-",
+      "node \"C\" id=\"C\" order=2 label=\"C\" shape=Rectangle value=- icon=-",
+      "node \"E\" id=\"E\" order=4 label=\"E\" shape=Rectangle value=- icon=-",
+      "node \"o \\\"0..*\\\" F\" id=\"o \\\"0..*\\\" F\" order=5 label=\"o \\\"0..*\\\" F\" shape=Rectangle value=- icon=-",
+      "node \"o B\" id=\"o B\" order=1 label=\"o B\" shape=Rectangle value=- icon=-",
+      "node \"oD\" id=\"oD\" order=3 label=\"oD\" shape=Rectangle value=- icon=-",
+      "orders 6",
+      "edge \"A\" \"o B\" label=\"l\" start=- end=- directed=false arrows=false,false kinds=-,- decorations=DiamondFilled,- style=Solid",
+      "edge \"C\" \"oD\" label=- start=- end=- directed=false arrows=false,false kinds=-,- decorations=DiamondFilled,- style=Solid",
+      "edge \"E\" \"o \\\"0..*\\\" F\" label=- start=\"1\" end=- directed=false arrows=false,false kinds=-,- decorations=DiamondFilled,- style=Solid",
+      "other 0",
+      "init -"
+    ],
+    "name": "class relation *--o",
+    "parse": "ok",
+    "source": "classDiagram\nA *--o B : l\nC*--oD\nE \"1\" *--o \"0..*\" F\n",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph Class TopDown",
+      "node \"A *\" id=\"A *\" order=0 label=\"A *\" shape=Rectangle value=- icon=-",
+      "node \"B\" id=\"B\" order=1 label=\"B\" shape=Rectangle value=- icon=-",
+      "node \"C*\" id=\"C*\" order=2 label=\"C*\" shape=Rectangle value=- icon=-",
+      "node \"D\" id=\"D\" order=3 label=\"D\" shape=Rectangle value=- icon=-",
+      "node \"E \\\"1\\\" *\" id=\"E \\\"1\\\" *\" order=4 label=\"E \\\"1\\\" *\" shape=Rectangle value=- icon=-",
+      "node \"F\" id=\"F\" order=5 label=\"F\" shape=Rectangle value=- icon=-",
+      "orders 6",
+      "edge \"A *\" \"B\" label=\"l\" start=- end=- directed=false arrows=false,false kinds=-,- decorations=-,- style=Dotted",
+      "edge \"C*\" \"D\" label=- start=- end=- directed=false arrows=false,false kinds=-,- decorations=-,- style=Dotted",
+      "edge \"E \\\"1\\\" *\" \"F\" label=- start=- end=\"0..*\" directed=false arrows=false,false kinds=-,- decorations=-,- style=Dotted",
+      "other 0",
+      "init -"
+    ],
+    "name": "class relation *..",
+    "parse": "ok",
+    "source": "classDiagram\nA *.. B : l\nC*..D\nE \"1\" *.. \"0..*\" F\n",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph Class TopDown",
+      "node \"* \\\"0..*\\\" F\" id=\"* \\\"0..*\\\" F\" order=5 label=\"* \\\"0..*\\\" F\" shape=Rectangle value=- icon=-",
+      "node \"* B\" id=\"* B\" order=1 label=\"* B\" shape=Rectangle value=- icon=-",
+      "node \"*D\" id=\"*D\" order=3 label=\"*D\" shape=Rectangle value=- icon=-",
+      "node \"A\" id=\"A\" order=0 label=\"A\" shape=Rectangle value=- icon=-",
+      "node \"C\" id=\"C\" order=2 label=\"C\" shape=Rectangle value=- icon=-",
+      "node \"E\" id=\"E\" order=4 label=\"E\" shape=Rectangle value=- icon=-",
+      "orders 6",
+      "edge \"A\" \"* B\" label=\"l\" start=- end=- directed=false arrows=false,false kinds=-,- decorations=-,- style=Dotted",
+      "edge \"C\" \"*D\" label=- start=- end=- directed=false arrows=false,false kinds=-,- decorations=-,- style=Dotted",
+      "edge \"E\" \"* \\\"0..*\\\" F\" label=- start=\"1\" end=- directed=false arrows=false,false kinds=-,- decorations=-,- style=Dotted",
+      "other 0",
+      "init -"
+    ],
+    "name": "class relation ..*",
+    "parse": "ok",
+    "source": "classDiagram\nA ..* B : l\nC..*D\nE \"1\" ..* \"0..*\" F\n",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph Class TopDown",
+      "node \"*\\\" F\" id=\"*\\\" F\" order=5 label=\"*\\\" F\" shape=Rectangle value=- icon=-",
+      "node \"A ()\" id=\"A ()\" order=0 label=\"A ()\" shape=Rectangle value=- icon=-",
+      "node \"B\" id=\"B\" order=1 label=\"B\" shape=Rectangle value=- icon=-",
+      "node \"C()\" id=\"C()\" order=2 label=\"C()\" shape=Rectangle value=- icon=-",
+      "node \"D\" id=\"D\" order=3 label=\"D\" shape=Rectangle value=- icon=-",
+      "node \"E \\\"1\\\" ()-- \\\"0\" id=\"E \\\"1\\\" ()-- \\\"0\" order=4 label=\"E \\\"1\\\" ()-- \\\"0\" shape=Rectangle value=- icon=-",
+      "orders 6",
+      "edge \"A ()\" \"B\" label=\"l\" start=- end=- directed=false arrows=false,false kinds=-,- decorations=-,- style=Solid",
+      "edge \"C()\" \"D\" label=- start=- end=- directed=false arrows=false,false kinds=-,- decorations=-,- style=Solid",
+      "edge \"E \\\"1\\\" ()-- \\\"0\" \"*\\\" F\" label=- start=- end=- directed=false arrows=false,false kinds=-,- decorations=-,- style=Dotted",
+      "other 0",
+      "init -"
+    ],
+    "name": "class relation ()--",
+    "parse": "ok",
+    "source": "classDiagram\nA ()-- B : l\nC()--D\nE \"1\" ()-- \"0..*\" F\n",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph Class TopDown",
+      "node \"() B\" id=\"() B\" order=1 label=\"() B\" shape=Rectangle value=- icon=-",
+      "node \"()D\" id=\"()D\" order=3 label=\"()D\" shape=Rectangle value=- icon=-",
+      "node \"*\\\" F\" id=\"*\\\" F\" order=5 label=\"*\\\" F\" shape=Rectangle value=- icon=-",
+      "node \"A\" id=\"A\" order=0 label=\"A\" shape=Rectangle value=- icon=-",
+      "node \"C\" id=\"C\" order=2 label=\"C\" shape=Rectangle value=- icon=-",
+      "node \"E \\\"1\\\" --() \\\"0\" id=\"E \\\"1\\\" --() \\\"0\" order=4 label=\"E \\\"1\\\" --() \\\"0\" shape=Rectangle value=- icon=-",
+      "orders 6",
+      "edge \"A\" \"() B\" label=\"l\" start=- end=- directed=false arrows=false,false kinds=-,- decorations=-,- style=Solid",
+      "edge \"C\" \"()D\" label=- start=- end=- directed=false arrows=false,false kinds=-,- decorations=-,- style=Solid",
+      "edge \"E \\\"1\\\" --() \\\"0\" \"*\\\" F\" label=- start=- end=- directed=false arrows=false,false kinds=-,- decorations=-,- style=Dotted",
+      "other 0",
+      "init -"
+    ],
+    "name": "class relation --()",
+    "parse": "ok",
+    "source": "classDiagram\nA --() B : l\nC--()D\nE \"1\" --() \"0..*\" F\n",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph Class TopDown",
+      "node \"* \\\"0..*\\\" F\" id=\"* \\\"0..*\\\" F\" order=5 label=\"* \\\"0..*\\\" F\" shape=Rectangle value=- icon=-",
+      "node \"* B\" id=\"* B\" order=1 label=\"* B\" shape=Rectangle value=- icon=-",
+      "node \"*D\" id=\"*D\" order=3 label=\"*D\" shape=Rectangle value=- icon=-",
+      "node \"A\" id=\"A\" order=0 label=\"A\" shape=Rectangle value=- icon=-",
+      "node \"C\" id=\"C\" order=2 label=\"C\" shape=Rectangle value=- icon=-",
+      "node \"E\" id=\"E\" order=4 label=\"E\" shape=Rectangle value=- icon=-",
+      "orders 6",
+      "edge \"A\" \"* B\" label=\"l\" start=- end=- directed=true arrows=true,false kinds=OpenTriangle,- decorations=-,- style=Solid",
+      "edge \"C\" \"*D\" label=- start=- end=- directed=true arrows=true,false kinds=OpenTriangle,- decorations=-,- style=Solid",
+      "edge \"E\" \"* \\\"0..*\\\" F\" label=- start=\"1\" end=- directed=true arrows=true,false kinds=OpenTriangle,- decorations=-,- style=Solid",
+      "other 0",
+      "init -"
+    ],
+    "name": "class relation <|--*",
+    "parse": "ok",
+    "source": "classDiagram\nA <|--* B : l\nC<|--*D\nE \"1\" <|--* \"0..*\" F\n",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph Class TopDown",
+      "node \"*\\\" F\" id=\"*\\\" F\" order=5 label=\"*\\\" F\" shape=Rectangle value=- icon=-",
+      "node \"- B\" id=\"- B\" order=1 label=\"- B\" shape=Rectangle value=- icon=-",
+      "node \"-D\" id=\"-D\" order=3 label=\"-D\" shape=Rectangle value=- icon=-",
+      "node \"A\" id=\"A\" order=0 label=\"A\" shape=Rectangle value=- icon=-",
+      "node \"C\" id=\"C\" order=2 label=\"C\" shape=Rectangle value=- icon=-",
+      "node \"E \\\"1\\\" --- \\\"0\" id=\"E \\\"1\\\" --- \\\"0\" order=4 label=\"E \\\"1\\\" --- \\\"0\" shape=Rectangle value=- icon=-",
+      "orders 6",
+      "edge \"A\" \"- B\" label=\"l\" start=- end=- directed=false arrows=false,false kinds=-,- decorations=-,- style=Solid",
+      "edge \"C\" \"-D\" label=- start=- end=- directed=false arrows=false,false kinds=-,- decorations=-,- style=Solid",
+      "edge \"E \\\"1\\\" --- \\\"0\" \"*\\\" F\" label=- start=- end=- directed=false arrows=false,false kinds=-,- decorations=-,- style=Dotted",
+      "other 0",
+      "init -"
+    ],
+    "name": "class relation ---",
+    "parse": "ok",
+    "source": "classDiagram\nA --- B : l\nC---D\nE \"1\" --- \"0..*\" F\n",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph Class TopDown",
+      "node \"> \\\"0..*\\\" F\" id=\"> \\\"0..*\\\" F\" order=5 label=\"> \\\"0..*\\\" F\" shape=Rectangle value=- icon=-",
+      "node \"> B\" id=\"> B\" order=1 label=\"> B\" shape=Rectangle value=- icon=-",
+      "node \">D\" id=\">D\" order=3 label=\">D\" shape=Rectangle value=- icon=-",
+      "node \"A\" id=\"A\" order=0 label=\"A\" shape=Rectangle value=- icon=-",
+      "node \"C\" id=\"C\" order=2 label=\"C\" shape=Rectangle value=- icon=-",
+      "node \"E\" id=\"E\" order=4 label=\"E\" shape=Rectangle value=- icon=-",
+      "orders 6",
+      "edge \"A\" \"> B\" label=\"l\" start=- end=- directed=true arrows=false,true kinds=-,ClassDependency decorations=-,- style=Dotted",
+      "edge \"C\" \">D\" label=- start=- end=- directed=true arrows=false,true kinds=-,ClassDependency decorations=-,- style=Dotted",
+      "edge \"E\" \"> \\\"0..*\\\" F\" label=- start=\"1\" end=- directed=true arrows=false,true kinds=-,ClassDependency decorations=-,- style=Dotted",
+      "other 0",
+      "init -"
+    ],
+    "name": "class relation ..>>",
+    "parse": "ok",
+    "source": "classDiagram\nA ..>> B : l\nC..>>D\nE \"1\" ..>> \"0..*\" F\n",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph Class TopDown",
+      "node \"*\\\" F\" id=\"*\\\" F\" order=1 label=\"*\\\" F\" shape=Rectangle value=- icon=-",
+      "node \"E \\\"1\\\" - \\\"0\" id=\"E \\\"1\\\" - \\\"0\" order=0 label=\"E \\\"1\\\" - \\\"0\" shape=Rectangle value=- icon=-",
+      "orders 2",
+      "edge \"E \\\"1\\\" - \\\"0\" \"*\\\" F\" label=- start=- end=- directed=false arrows=false,false kinds=-,- decorations=-,- style=Dotted",
+      "other 0",
+      "init -"
+    ],
+    "name": "class relation -",
+    "parse": "ok",
+    "source": "classDiagram\nA - B : l\nC-D\nE \"1\" - \"0..*\" F\n",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph Class TopDown",
+      "node \"*\\\" F\" id=\"*\\\" F\" order=1 label=\"*\\\" F\" shape=Rectangle value=- icon=-",
+      "node \"E \\\"1\\\" <| \\\"0\" id=\"E \\\"1\\\" <| \\\"0\" order=0 label=\"E \\\"1\\\" <| \\\"0\" shape=Rectangle value=- icon=-",
+      "orders 2",
+      "edge \"E \\\"1\\\" <| \\\"0\" \"*\\\" F\" label=- start=- end=- directed=false arrows=false,false kinds=-,- decorations=-,- style=Dotted",
+      "other 0",
+      "init -"
+    ],
+    "name": "class relation <|",
+    "parse": "ok",
+    "source": "classDiagram\nA <| B : l\nC<|D\nE \"1\" <| \"0..*\" F\n",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph Class LeftRight",
+      "node \"A\" id=\"A\" order=0 label=\"A\" shape=Rectangle value=- icon=-",
+      "node \"B\" id=\"B\" order=1 label=\"B\" shape=Rectangle value=- icon=-",
+      "orders 2",
+      "edge \"A\" \"B\" label=- start=- end=- directed=true arrows=false,true kinds=-,ClassDependency decorations=-,- style=Solid",
+      "other 0",
+      "init -"
+    ],
+    "name": "class header direction",
+    "parse": "ok",
+    "source": "classDiagram LR\nA --> B",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph Class RightLeft",
+      "node \"A\" id=\"A\" order=0 label=\"A\" shape=Rectangle value=- icon=-",
+      "node \"B\" id=\"B\" order=1 label=\"B\" shape=Rectangle value=- icon=-",
+      "orders 2",
+      "edge \"A\" \"B\" label=- start=- end=- directed=true arrows=false,true kinds=-,ClassDependency decorations=-,- style=Solid",
+      "other 0",
+      "init -"
+    ],
+    "name": "class header version",
+    "parse": "ok",
+    "source": "classDiagram-v2 RL\nA --> B",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph Class TopDown",
+      "node \"A\" id=\"A\" order=0 label=\"A\" shape=Rectangle value=- icon=-",
+      "node \"B\" id=\"B\" order=1 label=\"B\" shape=Rectangle value=- icon=-",
+      "orders 2",
+      "edge \"A\" \"B\" label=- start=- end=- directed=true arrows=false,true kinds=-,ClassDependency decorations=-,- style=Solid",
+      "other 0",
+      "init -"
+    ],
+    "name": "class header bad direction",
+    "parse": "ok",
+    "source": "classDiagram XX\nA --> B",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph Class BottomTop",
+      "node \"A\" id=\"A\" order=0 label=\"A\" shape=Rectangle value=- icon=-",
+      "node \"B\" id=\"B\" order=1 label=\"B\" shape=Rectangle value=- icon=-",
+      "orders 2",
+      "edge \"A\" \"B\" label=- start=- end=- directed=true arrows=false,true kinds=-,ClassDependency decorations=-,- style=Solid",
+      "other 0",
+      "init -"
+    ],
+    "name": "class header twice",
+    "parse": "ok",
+    "source": "classDiagram LR\nclassDiagram\nCLASSDIAGRAM BT\nA --> B",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph Class BottomTop",
+      "node \"A\" id=\"A\" order=0 label=\"A\" shape=Rectangle value=- icon=-",
+      "node \"B\" id=\"B\" order=1 label=\"B\" shape=Rectangle value=- icon=-",
+      "orders 2",
+      "edge \"A\" \"B\" label=- start=- end=- directed=true arrows=false,true kinds=-,ClassDependency decorations=-,- style=Solid",
+      "other 0",
+      "init -"
+    ],
+    "name": "class direction",
+    "parse": "ok",
+    "source": "classDiagram\ndirection RL\nA --> B\ndirection bt",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph Class TopDown",
+      "node \"A\" id=\"A\" order=0 label=\"A\" shape=Rectangle value=- icon=-",
+      "node \"B\" id=\"B\" order=1 label=\"B\" shape=Rectangle value=- icon=-",
+      "orders 2",
+      "edge \"A\" \"B\" label=- start=- end=- directed=true arrows=false,true kinds=-,ClassDependency decorations=-,- style=Solid",
+      "other 0",
+      "init -"
+    ],
+    "name": "class direction malformed",
+    "parse": "ok",
+    "source": "classDiagram\ndirection\ndirection XX\ndirection LR now\nA --> B",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph Class LeftRight",
+      "node \"A\" id=\"A\" order=0 label=\"A\\u{a}---\\u{a}+a\\u{a}+b\" shape=Rectangle value=- icon=-",
+      "orders 1",
+      "other 0",
+      "init -"
+    ],
+    "name": "class direction in body",
+    "parse": "ok",
+    "source": "classDiagram\nclass A {\n+a\ndirection LR\nclassDiagramNote x\n+b\n}",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph Class LeftRight",
+      "node \"A\" id=\"A\" order=0 label=\"A\" shape=Rectangle value=- icon=-",
+      "node \"B\" id=\"B\" order=1 label=\"B\" shape=Rectangle value=- icon=-",
+      "orders 2",
+      "edge \"A\" \"B\" label=- start=- end=- directed=true arrows=false,true kinds=-,ClassDependency decorations=-,- style=Solid",
+      "other 0",
+      "init -"
+    ],
+    "name": "class direction indented",
+    "parse": "ok",
+    "source": "classDiagram\n  direction   LR  \nA --> B",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph Class TopDown",
+      "node \"Box~T~\" id=\"Box~T~\" order=1 label=\"Box~T~\" shape=Rectangle value=- icon=-",
+      "node \"Square~Shape~\" id=\"Square~Shape~\" order=0 label=\"Square~Shape~\\u{a}---\\u{a}int id\\u{a}List~int~ position\\u{a}---\\u{a}setPoints(List~int~ points)\\u{a}getPoints() : List~int~\" shape=Rectangle value=- icon=-",
+      "orders 2",
+      "edge \"Square~Shape~\" \"Box~T~\" label=\"uses\" start=- end=- directed=true arrows=true,false kinds=OpenTriangle,- decorations=-,- style=Solid",
+      "other 0",
+      "init -"
+    ],
+    "name": "class generics",
+    "parse": "ok",
+    "source": "classDiagram\nclass Square~Shape~{\nint id\nList~int~ position\nsetPoints(List~int~ points)\ngetPoints() List~int~\n}\nSquare~Shape~ <|-- Box~T~ : uses",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph Class TopDown",
+      "node \"Rect\" id=\"Rect\" order=1 label=\"Rect\\u{a}---\\u{a}double w\" shape=Rectangle value=- icon=-",
+      "node \"Shapes\" id=\"Shapes\" order=2 label=\"Shapes\" shape=Rectangle value=- icon=-",
+      "node \"Triangle\" id=\"Triangle\" order=0 label=\"Triangle\" shape=Rectangle value=- icon=-",
+      "orders 3",
+      "edge \"Shapes\" \"Triangle\" label=- start=- end=- directed=false arrows=false,false kinds=-,- decorations=-,- style=Solid",
+      "other 0",
+      "init -"
+    ],
+    "name": "class namespace",
+    "parse": "ok",
+    "source": "classDiagram\nnamespace Shapes {\nclass Triangle\nclass Rect {\ndouble w\n}\n}\nShapes -- Triangle",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph Class TopDown",
+      "node \"Other\" id=\"Other\" order=1 label=\"<<enum>>\\u{a}Other\\u{a}---\\u{a}RED\\u{a}---\\u{a}GREEN()\" shape=Rectangle value=- icon=-",
+      "node \"Shape <<interface>>\" id=\"Shape <<interface>>\" order=0 label=\"Shape <<interface>>\" shape=Rectangle value=- icon=-",
+      "orders 2",
+      "other 0",
+      "init -"
+    ],
+    "name": "class stereotype inline",
+    "parse": "ok",
+    "source": "classDiagram\nclass Shape <<interface>>\n<<interface>> Shape\nclass Other{<<enum>>;RED;GREEN()}",
+    "strict": "unexpected token '<<interface>>' at 3:1; expected node identifier",
+    "validate": "unexpected token '<<interface>>' at 3:1; expected node identifier"
+  },
+  {
+    "graph": [
+      "graph Class TopDown",
+      "node \"A\" id=\"A\" order=0 label=\"<<service>>\\u{a}A\\u{a}---\\u{a}+x\\u{a}---\\u{a}+y() : int\" shape=Rectangle value=- icon=-",
+      "orders 1",
+      "other 0",
+      "init -"
+    ],
+    "name": "class stereotype member",
+    "parse": "ok",
+    "source": "classDiagram\nclass A\nA : <<service>>\nA : +x\nA: +y() int",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph Class TopDown",
+      "node \"A\" id=\"A\" order=0 label=\"<< >>\\u{a}<<<>>\\u{a}A\\u{a}---\\u{a}<<>>\\u{a}<<a>> b\" shape=Rectangle value=- icon=-",
+      "orders 1",
+      "other 0",
+      "init -"
+    ],
+    "name": "class stereotype short",
+    "parse": "ok",
+    "source": "classDiagram\nclass A {\n<<>>\n<< >>\n<<<>>\n<<a>> b\n}",
+    "strict": "unexpected token '<<>>' at 3:1; expected node identifier",
+    "validate": "unexpected token '<<>>' at 3:1; expected node identifier"
+  },
+  {
+    "graph": [
+      "graph Class TopDown",
+      "node \"A\" id=\"A\" order=0 label=\"<<late>>\\u{a}A\\u{a}---\\u{a}+a\" shape=Rectangle value=- icon=-",
+      "node \"B\" id=\"B\" order=1 label=\"B\\u{a}---\\u{a}+b()\" shape=Rectangle value=- icon=-",
+      "orders 2",
+      "other 0",
+      "init -"
+    ],
+    "name": "class stereotype closing",
+    "parse": "ok",
+    "source": "classDiagram\nclass A {\n+a\n<<late>> }\nclass B {\n+b() }",
+    "strict": "unexpected token '<<late>>' at 4:1; expected node identifier",
+    "validate": "unexpected token '<<late>>' at 4:1; expected node identifier"
+  },
+  {
+    "graph": [
+      "graph Class TopDown",
+      "node \"A\" id=\"A\" order=0 label=\"A\\u{a}---\\u{a}+String owner\\u{a}-Big balance\\u{a}x\\u{a}---\\u{a}+deposit(amount)\\u{a}+withdraw(amount) : bool$\" shape=Rectangle value=- icon=-",
+      "orders 1",
+      "other 0",
+      "init -"
+    ],
+    "name": "class members",
+    "parse": "ok",
+    "source": "classDiagram\nclass A\nA : +String owner\nA : -Big balance\nA : +deposit(amount)\nA : +withdraw(amount) bool$\nA:x\nA :\n: y\nB C : z\nD : never drawn",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph Class TopDown",
+      "node \"A\" id=\"A\" order=0 label=\"A\\u{a}---\\u{a}+late\" shape=Rectangle value=- icon=-",
+      "orders 1",
+      "other 0",
+      "init -"
+    ],
+    "name": "class members before class",
+    "parse": "ok",
+    "source": "classDiagram\nA : +late\nclass A",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph Class TopDown",
+      "node \"A\" id=\"A\" order=0 label=\"A\\u{a}---\\u{a}h)\\u{a}i(\\u{a}---\\u{a}+a()\\u{a}+b() : int\\u{a}+c() : int\\u{a}+d() : int\\u{a}+e(x: int) : y\\u{a}+f() :int z\\u{a}) : g(\\u{a}+j() k() : l\\u{a}+m() : *\\u{a}+n() : $ : o\" shape=Rectangle value=- icon=-",
+      "orders 1",
+      "other 0",
+      "init -"
+    ],
+    "name": "class methods",
+    "parse": "ok",
+    "source": "classDiagram\nclass A {\n+a()\n+b() int\n+c() : int\n+d(): int\n+e(x: int) y\n+f():int z\n)g(\nh)\ni(\n+j() k() : l\n+m()* \n+n()$ : o\n}",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph Class TopDown",
+      "node \"A\" id=\"A\" order=0 label=\"A\\u{a}---\\u{a}+a()\" shape=Rectangle value=- icon=-",
+      "orders 1",
+      "other 0",
+      "init -"
+    ],
+    "name": "class methods only",
+    "parse": "ok",
+    "source": "classDiagram\nclass A{\n+a()\n}",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph Class TopDown",
+      "node \"A\" id=\"A\" order=0 label=\"A\\u{a}---\\u{a}+a\" shape=Rectangle value=- icon=-",
+      "orders 1",
+      "other 0",
+      "init -"
+    ],
+    "name": "class attributes only",
+    "parse": "ok",
+    "source": "classDiagram\nclass A{\n+a\n}",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph Class TopDown",
+      "node \"A\" id=\"A\" order=0 label=\"A\" shape=Rectangle value=- icon=-",
+      "node \"B\" id=\"B\" order=1 label=\"B\" shape=Rectangle value=- icon=-",
+      "node \"C\" id=\"C\" order=2 label=\"C\" shape=Rectangle value=- icon=-",
+      "node \"D\" id=\"D\" order=3 label=\"D\" shape=Rectangle value=- icon=-",
+      "orders 4",
+      "other 0",
+      "init -"
+    ],
+    "name": "class empty body",
+    "parse": "ok",
+    "source": "classDiagram\nclass A {\n}\nclass B {}\nclass C{ }\nclass D {;;}",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph Class TopDown",
+      "node \"A\" id=\"A\" order=0 label=\"<<x>>\\u{a}A\\u{a}---\\u{a}+a\\u{a}---\\u{a}+b() : int\" shape=Rectangle value=- icon=-",
+      "node \"B\" id=\"B\" order=1 label=\"B\\u{a}---\\u{a}+a\" shape=Rectangle value=- icon=-",
+      "node \"C\" id=\"C\" order=2 label=\"C\\u{a}---\\u{a}+b\" shape=Rectangle value=- icon=-",
+      "orders 3",
+      "other 0",
+      "init -"
+    ],
+    "name": "class one line body",
+    "parse": "ok",
+    "source": "classDiagram\nclass A { +a; +b() int ; <<x>> ; }\nclass B {+a} trailing\nclass C{ +a\n+b\n}",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph Class TopDown",
+      "node \"A\" id=\"A\" order=0 label=\"A\\u{a}---\\u{a}+kept\" shape=Rectangle value=- icon=-",
+      "orders 1",
+      "other 0",
+      "init -"
+    ],
+    "name": "class body text on brace line",
+    "parse": "ok",
+    "source": "classDiagram\nclass A { +lost\n+kept\n} +after\n+outside",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph Class TopDown",
+      "node \"A\" id=\"A\" order=0 label=\"A\\u{a}---\\u{a}+a\\u{a}class B\\u{a}A --> B\" shape=Rectangle value=- icon=-",
+      "orders 1",
+      "other 0",
+      "init -"
+    ],
+    "name": "class open body",
+    "parse": "ok",
+    "source": "classDiagram\nclass A {\n+a\nclass B\nA --> B",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph Class TopDown",
+      "node \"A\" id=\"A\" order=0 label=\"A\\u{a}---\\u{a}+map {k: v\" shape=Rectangle value=- icon=-",
+      "node \"B\" id=\"B\" order=1 label=\"B\" shape=Rectangle value=- icon=-",
+      "orders 2",
+      "edge \"A\" \"B\" label=- start=- end=- directed=false arrows=false,false kinds=-,- decorations=-,- style=Solid",
+      "other 0",
+      "init -"
+    ],
+    "name": "class nested braces",
+    "parse": "ok",
+    "source": "classDiagram\nclass A {\n+map {k: v}\n+x\n}\nA -- B",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph Class TopDown",
+      "node \"\\\"y\\\"\" id=\"\\\"y\\\"\" order=4 label=\"x\" shape=Rectangle value=- icon=-",
+      "node \"A\" id=\"A\" order=0 label=\"A label\" shape=Rectangle value=- icon=-",
+      "node \"C\" id=\"C\" order=1 label=\"B\" shape=Rectangle value=- icon=-",
+      "node \"D\" id=\"D\" order=7 label=\"D\" shape=Rectangle value=- icon=-",
+      "node \"D[\\\"with label\\\"]\" id=\"D[\\\"with label\\\"]\" order=5 label=\"D[\\\"with label\\\"]\" shape=Rectangle value=- icon=-",
+      "node \"Quoted\" id=\"Quoted\" order=2 label=\"Quoted\" shape=Rectangle value=- icon=-",
+      "node \"`E e`\" id=\"`E e`\" order=6 label=\"`E e`\" shape=Rectangle value=- icon=-",
+      "node \"single\" id=\"single\" order=3 label=\"single\" shape=Rectangle value=- icon=-",
+      "orders 8",
+      "edge \"A\" \"D\" label=- start=- end=- directed=true arrows=false,true kinds=-,ClassDependency decorations=-,- style=Solid",
+      "other 0",
+      "init -"
+    ],
+    "name": "class labels",
+    "parse": "ok",
+    "source": "classDiagram\nclass \"A label\" as A\nclass B AS C\nclass \"Quoted\"\nclass 'single'\nclass \"x\" as \"y\"\nclass D[\"with label\"]\nclass `E e`\nA --> D",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph Class TopDown",
+      "node \"A\" id=\"A\" order=0 label=\"A label\\u{a}---\\u{a}+x\" shape=Rectangle value=- icon=-",
+      "node \"Q\" id=\"Q\" order=1 label=\"Q\\u{a}---\\u{a}+y\" shape=Rectangle value=- icon=-",
+      "node \"as\" id=\"as\" order=2 label=\"as\" shape=Rectangle value=- icon=-",
+      "node \"as z\" id=\"as z\" order=4 label=\"as z\" shape=Rectangle value=- icon=-",
+      "node \"x as\" id=\"x as\" order=3 label=\"x as\" shape=Rectangle value=- icon=-",
+      "orders 5",
+      "other 0",
+      "init -"
+    ],
+    "name": "class label body",
+    "parse": "ok",
+    "source": "classDiagram\nclass \"A label\" as A { +x }\nclass \"Q\" {\n+y\n}\nclass as\nclass x as \nclass  as z",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph Class TopDown",
+      "node \"A\" id=\"A\" order=0 label=\"A\" shape=Rectangle value=- icon=-",
+      "node \"B\" id=\"B\" order=1 label=\"B\" shape=Rectangle value=- icon=-",
+      "orders 2",
+      "edge \"A\" \"A\" label=- start=- end=- directed=true arrows=false,true kinds=-,ClassDependency decorations=-,- style=Solid",
+      "edge \"B\" \"B\" label=- start=- end=- directed=true arrows=false,true kinds=-,ClassDependency decorations=-,- style=Solid",
+      "edge \"B\" \"A\" label=- start=- end=- directed=true arrows=false,true kinds=-,ClassDependency decorations=-,- style=Solid",
+      "other 0",
+      "init -"
+    ],
+    "name": "class label redefined",
+    "parse": "ok",
+    "source": "classDiagram\nclass \"One\" as A\nclass \"Two\" as A\nclass A\n\"A\" --> A\n\"B\" --> \"B\"\nB --> A",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph Class TopDown",
+      "node \"A\" id=\"A\" order=0 label=\"A\" shape=Rectangle value=- icon=-",
+      "node \"B\" id=\"B\" order=1 label=\"B\" shape=Rectangle value=- icon=-",
+      "node \"C\" id=\"C\" order=3 label=\"C\" shape=Rectangle value=- icon=-",
+      "node \"classy\" id=\"classy\" order=2 label=\"classy\" shape=Rectangle value=- icon=-",
+      "orders 4",
+      "edge \"classy\" \"C\" label=- start=- end=- directed=true arrows=false,true kinds=-,ClassDependency decorations=-,- style=Solid",
+      "other 0",
+      "init -"
+    ],
+    "name": "class repeated keyword",
+    "parse": "ok",
+    "source": "classDiagram\nclass class A\nclass  B\nclass\nclass \nclassy --> C\nClass D",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph Class TopDown",
+      "node \"A\" id=\"A\" order=0 label=\"<<s>>\\u{a}A\\u{a}---\\u{a}+a\\u{a}+c\\u{a}---\\u{a}+b()\" shape=Rectangle value=- icon=-",
+      "orders 1",
+      "other 0",
+      "init -"
+    ],
+    "name": "class body reopened",
+    "parse": "ok",
+    "source": "classDiagram\nclass A {\n+a\n}\nclass A {\n+b()\n<<s>>\n}\nA : +c",
+    "strict": "unexpected token '<<s>>' at 7:1; expected node identifier",
+    "validate": "unexpected token '<<s>>' at 7:1; expected node identifier"
+  },
+  {
+    "graph": [
+      "graph Class TopDown",
+      "node \"\\\"\\\" B\" id=\"\\\"\\\" B\" order=5 label=\"\\\"\\\" B\" shape=Rectangle value=- icon=-",
+      "node \"1\" id=\"1\" order=2 label=\"1\" shape=Rectangle value=- icon=-",
+      "node \"2\" id=\"2\" order=3 label=\"2\" shape=Rectangle value=- icon=-",
+      "node \"2\\\" B\" id=\"2\\\" B\" order=7 label=\"2\\\" B\" shape=Rectangle value=- icon=-",
+      "node \"A\" id=\"A\" order=0 label=\"A\" shape=Rectangle value=- icon=-",
+      "node \"A \\\"\\\"\" id=\"A \\\"\\\"\" order=4 label=\"A \\\"\\\"\" shape=Rectangle value=- icon=-",
+      "node \"A \\\"1\" id=\"A \\\"1\" order=6 label=\"A \\\"1\" shape=Rectangle value=- icon=-",
+      "node \"B\" id=\"B\" order=1 label=\"B\" shape=Rectangle value=- icon=-",
+      "orders 8",
+      "edge \"A\" \"B\" label=\"\\\"q\\\"\" start=\"1\" end=\"*\" directed=true arrows=false,true kinds=-,ClassDependency decorations=-,- style=Solid",
+      "edge \"A\" \"B\" label=- start=\"1\" end=- directed=true arrows=false,true kinds=-,ClassDependency decorations=-,- style=Solid",
+      "edge \"A\" \"B\" label=- start=- end=\"n\" directed=true arrows=false,true kinds=-,ClassDependency decorations=-,- style=Solid",
+      "edge \"1\" \"2\" label=- start=- end=- directed=true arrows=false,true kinds=-,ClassDependency decorations=-,- style=Solid",
+      "edge \"A \\\"\\\"\" \"\\\"\\\" B\" label=- start=- end=- directed=true arrows=false,true kinds=-,ClassDependency decorations=-,- style=Solid",
+      "edge \"A\" \"B\" label=\"z\" start=\"x\" end=\"y\" directed=true arrows=false,true kinds=-,ClassDependency decorations=-,- style=Solid",
+      "edge \"A\" \"B\" label=- start=\"1\" end=\"2\" directed=true arrows=false,true kinds=-,ClassDependency decorations=-,- style=Solid",
+      "edge \"A \\\"1\" \"2\\\" B\" label=- start=- end=- directed=true arrows=false,true kinds=-,ClassDependency decorations=-,- style=Solid",
+      "other 0",
+      "init -"
+    ],
+    "name": "class multiplicity",
+    "parse": "ok",
+    "source": "classDiagram\nA \"1\" --> \"*\" B : \"q\"\nA \"1\" --> B\nA --> \"n\" B\n\"1\" --> \"2\"\nA \"\" --> \"\" B\nA 'x' --> 'y' B : z\nA\"1\"-->\"2\"B\nA \"1 --> 2\" B",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph Class TopDown",
+      "node \"\\\" B\" id=\"\\\" B\" order=5 label=\"\\\" B\" shape=Rectangle value=- icon=-",
+      "node \"\\\"A\" id=\"\\\"A\" order=2 label=\"\\\"A\" shape=Rectangle value=- icon=-",
+      "node \"\\\"e\\\" F\" id=\"\\\"e\\\" F\" order=7 label=\"\\\"e\\\" F\" shape=Rectangle value=- icon=-",
+      "node \"A\" id=\"A\" order=0 label=\"A\" shape=Rectangle value=- icon=-",
+      "node \"A \\\"\" id=\"A \\\"\" order=4 label=\"A \\\"\" shape=Rectangle value=- icon=-",
+      "node \"A \\\"b\\\"\" id=\"A \\\"b\\\"\" order=6 label=\"A \\\"b\\\"\" shape=Rectangle value=- icon=-",
+      "node \"B\" id=\"B\" order=1 label=\"B\" shape=Rectangle value=- icon=-",
+      "node \"B\\\"\" id=\"B\\\"\" order=3 label=\"B\\\"\" shape=Rectangle value=- icon=-",
+      "orders 8",
+      "edge \"A\" \"B\" label=- start=\"1\" end=\"2\" directed=true arrows=false,true kinds=-,ClassDependency decorations=-,- style=Solid",
+      "edge \"\\\"A\" \"B\\\"\" label=- start=- end=- directed=true arrows=false,true kinds=-,ClassDependency decorations=-,- style=Solid",
+      "edge \"A \\\"\" \"\\\" B\" label=- start=- end=- directed=true arrows=false,true kinds=-,ClassDependency decorations=-,- style=Solid",
+      "edge \"A \\\"b\\\"\" \"\\\"e\\\" F\" label=- start=\"c\" end=\"d\" directed=true arrows=false,true kinds=-,ClassDependency decorations=-,- style=Solid",
+      "other 0",
+      "init -"
+    ],
+    "name": "class multiplicity quotes",
+    "parse": "ok",
+    "source": "classDiagram\n\"A\" \"1\" --> \"2\" \"B\"\n\"A --> B\"\nA \" --> \" B\nA \"b\" \"c\" --> \"d\" \"e\" F",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph Class TopDown",
+      "node \"\" id=\"\" order=2 label=\"\" shape=Rectangle value=- icon=-",
+      "node \">\" id=\">\" order=1 label=\">\" shape=Rectangle value=- icon=-",
+      "node \"A\" id=\"A\" order=0 label=\"A\" shape=Rectangle value=- icon=-",
+      "node \"A:::k\" id=\"A:::k\" order=5 label=\"A:::k\" shape=Rectangle value=- icon=-",
+      "node \"B\" id=\"B\" order=3 label=\"B\" shape=Rectangle value=- icon=-",
+      "node \"B -- C\" id=\"B -- C\" order=4 label=\"B -- C\" shape=Rectangle value=- icon=-",
+      "orders 6",
+      "edge \"A\" \">\" label=- start=- end=- directed=false arrows=false,false kinds=-,- decorations=-,- style=Solid",
+      "edge \"A\" \"\" label=\"x\" start=- end=- directed=true arrows=false,true kinds=-,ClassDependency decorations=-,- style=Solid",
+      "edge \"A\" \"B\" label=- start=- end=- directed=true arrows=false,true kinds=-,ClassDependency decorations=-,- style=Solid",
+      "edge \"A\" \"B\" label=\"c : d\" start=- end=- directed=true arrows=false,true kinds=-,ClassDependency decorations=-,- style=Solid",
+      "edge \"A\" \"B -- C\" label=- start=- end=- directed=false arrows=false,false kinds=-,- decorations=-,- style=Solid",
+      "edge \"A:::k\" \"B\" label=\"::m\" start=- end=- directed=true arrows=false,true kinds=-,ClassDependency decorations=-,- style=Solid",
+      "other 0",
+      "init -"
+    ],
+    "name": "class relation incomplete",
+    "parse": "ok",
+    "source": "classDiagram\nA -->\n--> B\nA --> : x\nA --> B :\nA --> B : c : d\nA -- B -- C\nA:::k --> B:::m",
+    "strict": "unexpected token '-->' at 3:1; expected node identifier",
+    "validate": "unexpected token '-->' at 3:1; expected node identifier"
+  },
+  {
+    "graph": [
+      "graph Class TopDown",
+      "node \"B\" id=\"B\" order=1 label=\"B\" shape=Rectangle value=- icon=-",
+      "node \"b }\" id=\"b }\" order=3 label=\"b }\" shape=Rectangle value=- icon=-",
+      "node \"b\\\"\" id=\"b\\\"\" order=5 label=\"b\\\"\" shape=Rectangle value=- icon=-",
+      "node \"class A\" id=\"class A\" order=0 label=\"class A\" shape=Rectangle value=- icon=-",
+      "node \"class X { a\" id=\"class X { a\" order=2 label=\"class X { a\" shape=Rectangle value=- icon=-",
+      "node \"note \\\"a\" id=\"note \\\"a\" order=4 label=\"note \\\"a\" shape=Rectangle value=- icon=-",
+      "orders 6",
+      "edge \"class A\" \"B\" label=- start=- end=- directed=false arrows=false,false kinds=-,- decorations=-,- style=Solid",
+      "edge \"class X { a\" \"b }\" label=- start=- end=- directed=false arrows=false,false kinds=-,- decorations=-,- style=Solid",
+      "edge \"note \\\"a\" \"b\\\"\" label=- start=- end=- directed=false arrows=false,false kinds=-,- decorations=-,- style=Solid",
+      "other 0",
+      "init -"
+    ],
+    "name": "class relation beats class",
+    "parse": "ok",
+    "source": "classDiagram\nclass A--B\nclass X { a -- b }\nnote \"a -- b\"\nnote for A \"x: y\"",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph Class TopDown",
+      "node \"\\\"\" id=\"\\\"\" order=0 label=\"\\\"\" shape=Rectangle value=- icon=-",
+      "node \"\\\"a\\\" b\" id=\"\\\"a\\\" b\" order=3 label=\"\\\"a\\\" b\" shape=Rectangle value=- icon=-",
+      "node \"'a\" id=\"'a\" order=1 label=\"'a\" shape=Rectangle value=- icon=-",
+      "node \"b'\" id=\"b'\" order=2 label=\"b'\" shape=Rectangle value=- icon=-",
+      "node \"c\" id=\"c\" order=4 label=\"c\" shape=Rectangle value=- icon=-",
+      "orders 5",
+      "edge \"\\\"\" \"\\\"\" label=- start=- end=- directed=true arrows=false,true kinds=-,ClassDependency decorations=-,- style=Solid",
+      "edge \"'a\" \"b'\" label=- start=- end=- directed=true arrows=false,true kinds=-,ClassDependency decorations=-,- style=Solid",
+      "edge \"\\\"a\\\" b\" \"c\" label=- start=- end=- directed=true arrows=false,true kinds=-,ClassDependency decorations=-,- style=Solid",
+      "other 0",
+      "init -"
+    ],
+    "name": "class quoted id",
+    "parse": "ok",
+    "source": "classDiagram\n\"\n\" --> \"\n'a --> b'\n\"a\" b --> c",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph Class TopDown",
+      "node \"A k\" id=\"A k\" order=1 label=\"A k\" shape=Rectangle value=- icon=-",
+      "node \"A:::k\" id=\"A:::k\" order=0 label=\"A:::k\" shape=Rectangle value=- icon=-",
+      "orders 2",
+      "other 0",
+      "init -"
+    ],
+    "name": "class interaction",
+    "parse": "ok",
+    "source": "classDiagram\nclick A href \"https://x.y\" \"t\"\nlink A \"https://x.y\"\ncallback A \"f\"\nstyle A fill:#fff\ncssClass \"A\" k\nclassDef k fill:#f00\nclass A:::k\nclass A k",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph Class TopDown",
+      "node \"A\" id=\"A\" order=0 label=\"A\" shape=Rectangle value=- icon=-",
+      "node \"B\" id=\"B\" order=1 label=\"B\" shape=Rectangle value=- icon=-",
+      "node \"C\" id=\"C\" order=2 label=\"C\\u{a}---\\u{a}+a\" shape=Rectangle value=- icon=-",
+      "orders 3",
+      "edge \"A\" \"B\" label=- start=- end=- directed=true arrows=false,true kinds=-,ClassDependency decorations=-,- style=Solid",
+      "edge \"A\" \"B\" label=- start=\"%% f\" end=- directed=true arrows=false,true kinds=-,ClassDependency decorations=-,- style=Solid",
+      "other 0",
+      "init {\"theme\":\"dark\"}"
+    ],
+    "name": "class comments",
+    "parse": "ok",
+    "source": "%% c\nclassDiagram\n%% d\nA --> B %% e\nA \"%% f\" --> B\n%%{init: {\"theme\":\"dark\"}}%%\nclass C { %% g\n+a %% h\n}",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph Class TopDown",
+      "node \"A\" id=\"A\" order=0 label=\"A\" shape=Rectangle value=- icon=-",
+      "node \"B\" id=\"B\" order=1 label=\"B\" shape=Rectangle value=- icon=-",
+      "orders 2",
+      "edge \"A\" \"B\" label=- start=- end=- directed=true arrows=false,true kinds=-,ClassDependency decorations=-,- style=Solid",
+      "other 0",
+      "init -"
+    ],
+    "name": "class front matter",
+    "parse": "ok",
+    "source": "---\ntitle: T\n---\nclassDiagram\nA --> B",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph Class TopDown",
+      "node \"A\" id=\"A\" order=0 label=\"A\" shape=Rectangle value=- icon=-",
+      "node \"B; C --> D\" id=\"B; C --> D\" order=1 label=\"B; C --> D\" shape=Rectangle value=- icon=-",
+      "node \"E;\" id=\"E;\" order=2 label=\"E;\" shape=Rectangle value=- icon=-",
+      "orders 3",
+      "edge \"A\" \"B; C --> D\" label=- start=- end=- directed=true arrows=false,true kinds=-,ClassDependency decorations=-,- style=Solid",
+      "other 0",
+      "init -"
+    ],
+    "name": "class semicolons",
+    "parse": "ok",
+    "source": "classDiagram\nA --> B; C --> D\nclass E;",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph Class TopDown",
+      "node \"Gr\\u{f6}\\u{df}e\" id=\"Gr\\u{f6}\\u{df}e\" order=0 label=\"Gr\\u{f6}\\u{df}e\\u{a}---\\u{a}+y\\u{a}---\\u{a}+L\\u{e4}nge() : \\u{201c}x\\u{201d}\" shape=Rectangle value=- icon=-",
+      "node \"e\\u{301}\" id=\"e\\u{301}\" order=2 label=\"e\\u{301}\" shape=Rectangle value=- icon=-",
+      "node \"\\u{65e5}\\u{672c}\" id=\"\\u{65e5}\\u{672c}\" order=1 label=\"\\u{65e5}\\u{672c}\" shape=Rectangle value=- icon=-",
+      "node \"\\u{1f1e8}\\u{1f1ed}\" id=\"\\u{1f1e8}\\u{1f1ed}\" order=4 label=\"\\u{1f1e8}\\u{1f1ed}\" shape=Rectangle value=- icon=-",
+      "node \"\\u{1f469}\\u{200d}\\u{1f469}\\u{200d}\\u{1f467}\" id=\"\\u{1f469}\\u{200d}\\u{1f469}\\u{200d}\\u{1f467}\" order=3 label=\"\\u{1f469}\\u{200d}\\u{1f469}\\u{200d}\\u{1f467}\" shape=Rectangle value=- icon=-",
+      "orders 5",
+      "edge \"Gr\\u{f6}\\u{df}e\" \"\\u{65e5}\\u{672c}\" label=\"\\u{e9}\" start=- end=- directed=true arrows=false,true kinds=-,ClassDependency decorations=-,- style=Solid",
+      "edge \"\\u{1f469}\\u{200d}\\u{1f469}\\u{200d}\\u{1f467}\" \"\\u{1f1e8}\\u{1f1ed}\" label=- start=- end=- directed=false arrows=false,false kinds=-,- decorations=-,- style=Solid",
+      "other 0",
+      "init -"
+    ],
+    "name": "class unicode",
+    "parse": "ok",
+    "source": "classDiagram\nclass Größe {\n+Länge() “x”\n +y \n}\nGröße --> 日本 : é\nclass é\n👩‍👩‍👧 -- 🇨🇭",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph Class TopDown",
+      "node \"A\" id=\"A\" order=0 label=\"A\\u{a}---\\u{a}+a\" shape=Rectangle value=- icon=-",
+      "node \"B\" id=\"B\" order=1 label=\"B\" shape=Rectangle value=- icon=-",
+      "orders 2",
+      "edge \"A\" \"B\" label=- start=- end=- directed=true arrows=false,true kinds=-,ClassDependency decorations=-,- style=Solid",
+      "other 0",
+      "init -"
+    ],
+    "name": "class crlf",
+    "parse": "ok",
+    "source": "classDiagram\r\nclass A {\r\n+a\r\n}\r\nA --> B\r\n",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph Class TopDown",
+      "node \"A\" id=\"A\" order=0 label=\"A\\u{a}---\\u{a}+a\\u{d}+b\" shape=Rectangle value=- icon=-",
+      "node \"B\\u{d}C\" id=\"B\\u{d}C\" order=1 label=\"B\\u{d}C\" shape=Rectangle value=- icon=-",
+      "orders 2",
+      "edge \"A\" \"B\\u{d}C\" label=- start=- end=- directed=true arrows=false,true kinds=-,ClassDependency decorations=-,- style=Solid",
+      "other 0",
+      "init -"
+    ],
+    "name": "class carriage return",
+    "parse": "ok",
+    "source": "classDiagram\nclass A {+a\r+b}\nA --> B\rC",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph Class TopDown",
+      "orders 0",
+      "other 0",
+      "init -"
+    ],
+    "name": "class empty",
+    "parse": "ok",
+    "source": "classDiagram",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph Class TopDown",
+      "orders 0",
+      "other 0",
+      "init -"
+    ],
+    "name": "class blank",
+    "parse": "ok",
+    "source": "classDiagram\n\n   \n",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph Class TopDown",
+      "node \"A\" id=\"A\" order=0 label=\"A\" shape=Rectangle value=- icon=-",
+      "node \"B\" id=\"B\" order=1 label=\"B\" shape=Rectangle value=- icon=-",
+      "orders 2",
+      "edge \"A\" \"B\" label=- start=- end=- directed=false arrows=false,false kinds=-,- decorations=-,- style=Solid",
+      "other 0",
+      "init -"
+    ],
+    "name": "class accessibility",
+    "parse": "ok",
+    "source": "classDiagram\naccTitle: T\naccDescr: D\ntitle X\nA -- B",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph Class TopDown",
+      "node \"> B\" id=\"> B\" order=2 label=\"> B\" shape=Rectangle value=- icon=-",
+      "node \"A\" id=\"A\" order=0 label=\"A\" shape=Rectangle value=- icon=-",
+      "node \"A o\" id=\"A o\" order=3 label=\"A o\" shape=Rectangle value=- icon=-",
+      "node \"B\" id=\"B\" order=4 label=\"B\" shape=Rectangle value=- icon=-",
+      "node \"|> B\" id=\"|> B\" order=1 label=\"|> B\" shape=Rectangle value=- icon=-",
+      "orders 5",
+      "edge \"A\" \"|> B\" label=- start=- end=- directed=true arrows=true,false kinds=OpenTriangle,- decorations=-,- style=Solid",
+      "edge \"A\" \"> B\" label=- start=- end=- directed=true arrows=true,false kinds=ClassDependency,- decorations=-,- style=Solid",
+      "edge \"A\" \"> B\" label=- start=- end=- directed=false arrows=false,false kinds=-,- decorations=DiamondFilled,- style=Solid",
+      "edge \"A o\" \"B\" label=- start=- end=- directed=true arrows=false,true kinds=-,ClassDependency decorations=-,- style=Dotted",
+      "edge \"A\" \"> B\" label=- start=- end=- directed=true arrows=true,false kinds=ClassDependency,- decorations=-,- style=Dotted",
+      "other 0",
+      "init -"
+    ],
+    "name": "class two way",
+    "parse": "ok",
+    "source": "classDiagram\nA <|--|> B\nA <--> B\nA *--> B\nA o..> B\nA <..> B",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph Class TopDown",
+      "node \"() bar\" id=\"() bar\" order=2 label=\"() bar\" shape=Rectangle value=- icon=-",
+      "node \"bar ()\" id=\"bar ()\" order=0 label=\"bar ()\" shape=Rectangle value=- icon=-",
+      "node \"foo\" id=\"foo\" order=1 label=\"foo\" shape=Rectangle value=- icon=-",
+      "orders 3",
+      "edge \"bar ()\" \"foo\" label=- start=- end=- directed=false arrows=false,false kinds=-,- decorations=-,- style=Solid",
+      "edge \"foo\" \"() bar\" label=- start=- end=- directed=false arrows=false,false kinds=-,- decorations=-,- style=Solid",
+      "other 0",
+      "init -"
+    ],
+    "name": "class lollipop",
+    "parse": "ok",
+    "source": "classDiagram\nbar ()-- foo\nfoo --() bar",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph Class TopDown",
+      "node \"A\" id=\"A\" order=0 label=\"A\" shape=Rectangle value=- icon=-",
+      "orders 1",
+      "other 0",
+      "init -"
+    ],
+    "name": "class separators",
+    "parse": "ok",
+    "source": "classDiagram\nclass A {\n---\n--\n..\n==\n}\nA : --",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph Class TopDown",
+      "node \"A::B\" id=\"A::B\" order=2 label=\"A::B\" shape=Rectangle value=- icon=-",
+      "node \"C\" id=\"C\" order=3 label=\"C\" shape=Rectangle value=- icon=-",
+      "node \"a:b\" id=\"a:b\" order=0 label=\"a:b\" shape=Rectangle value=- icon=-",
+      "node \"c\" id=\"c\" order=1 label=\"c\" shape=Rectangle value=- icon=-",
+      "orders 4",
+      "edge \"a:b\" \"c\" label=- start=- end=- directed=true arrows=false,true kinds=-,ClassDependency decorations=-,- style=Solid",
+      "edge \"A::B\" \"C\" label=\":D\" start=- end=- directed=true arrows=false,true kinds=-,ClassDependency decorations=-,- style=Solid",
+      "other 0",
+      "init -"
+    ],
+    "name": "class colon in id",
+    "parse": "ok",
+    "source": "classDiagram\na:b --> c\nA::B --> C::D",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph Class TopDown",
+      "node \"\\\"C c\\\"namespace N:\" id=\"\\\"C c\\\"namespace N:\" order=0 label=\"\\\"C c\\\"namespace N:\" shape=Rectangle value=- icon=-",
+      "node \"..\" id=\"..\" order=1 label=\"..\" shape=Rectangle value=- icon=-",
+      "orders 2",
+      "edge \"\\\"C c\\\"namespace N:\" \"..\" label=- start=- end=- directed=true arrows=false,true kinds=-,ClassDependency decorations=-,- style=Dotted",
+      "other 0",
+      "init -"
+    ],
+    "name": "random 3",
+    "parse": "ok",
+    "source": "classDiagram\n \"C c\"namespace N:..>..\n",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph Class TopDown",
+      "node \"A {class B\" id=\"A {class B\" order=1 label=\"A {class B\" shape=Rectangle value=- icon=-",
+      "node \"c\" id=\"c\" order=0 label=\"c\" shape=Rectangle value=- icon=-",
+      "orders 2",
+      "edge \"c\" \"A {class B\" label=- start=- end=- directed=true arrows=false,true kinds=-,ClassDependency decorations=-,- style=Dotted",
+      "other 0",
+      "init -"
+    ],
+    "name": "random 4",
+    "parse": "ok",
+    "source": "classDiagram\nc..> A {class B\nA -(> B",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph Class TopDown",
+      "orders 0",
+      "other 0",
+      "init -"
+    ],
+    "name": "random 10",
+    "parse": "ok",
+    "source": "classDiagram\n%%namespace NA as :namespace N ~T~\\",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph Class TopDown",
+      "orders 0",
+      "other 0",
+      "init -"
+    ],
+    "name": "random 11",
+    "parse": "ok",
+    "source": "classDiagram\n:::k%%*--<<<<..>--|>*--*--classDiagram  {~T~}')*-- \"1\" --A:--%%~T~..A",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph Class TopDown",
+      "node \"*\\\" F\" id=\"*\\\" F\" order=5 label=\"*\\\" F\" shape=Rectangle value=- icon=-",
+      "node \"A\" id=\"A\" order=0 label=\"A\" shape=Rectangle value=- icon=-",
+      "node \"B\" id=\"B\" order=1 label=\"B\" shape=Rectangle value=- icon=-",
+      "node \"C\" id=\"C\" order=2 label=\"C\" shape=Rectangle value=- icon=-",
+      "node \"D\" id=\"D\" order=3 label=\"D\" shape=Rectangle value=- icon=-",
+      "node \"E \\\"> \\\"0\" id=\"E \\\"> \\\"0\" order=4 label=\"E \\\"> \\\"0\" shape=Rectangle value=- icon=-",
+      "orders 6",
+      "edge \"A\" \"B\" label=\"l\" start=- end=- directed=true arrows=false,true kinds=-,OpenTriangle decorations=-,- style=Dotted",
+      "edge \"C\" \"D\" label=- start=- end=- directed=true arrows=false,true kinds=-,OpenTriangle decorations=-,- style=Dotted",
+      "edge \"E \\\"> \\\"0\" \"*\\\" F\" label=- start=- end=- directed=false arrows=false,false kinds=-,- decorations=-,- style=Dotted",
+      "other 0",
+      "init -"
+    ],
+    "name": "random 17",
+    "parse": "ok",
+    "source": "classDiagram\nA ..|> B : l\nC..|>D\nE \"> \"0..*\" F\n",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph Class TopDown",
+      "orders 0",
+      "other 0",
+      "init -"
+    ],
+    "name": "random 18",
+    "parse": "ok",
+    "source": "classDiagram\n\n\\' {\n--|>\n { \"1\"  \"1\" >>A~T~\r\n",
+    "strict": "unexpected token '--|>' at 4:1; expected node identifier",
+    "validate": "unexpected token '--|>' at 4:1; expected node identifier"
+  },
+  {
+    "graph": [
+      "graph Class TopDown",
+      "orders 0",
+      "other 0",
+      "init -"
+    ],
+    "name": "random 24",
+    "parse": "ok",
+    "source": "classDiagram\n\n as :classDiagram <<~T~%%~T~)>>--|>()}\n..> \"1\" () \"1\" ",
+    "strict": "unexpected token '..>' at 4:1; expected node identifier",
+    "validate": "unexpected token '..>' at 4:1; expected node identifier"
+  },
+  {
+    "graph": [
+      "graph Class TopDown",
+      "orders 0",
+      "other 0",
+      "init -"
+    ],
+    "name": "random 25",
+    "parse": "ok",
+    "source": "classDiagram\nclas'\n+a\n}\nclass;{\n+b()direction LR<s>>\n}\nA Ac",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph Class TopDown",
+      "node \": 01\" id=\": 01\" order=0 label=\": 01\" shape=Rectangle value=- icon=-",
+      "node \"Class02\" id=\"Class02\" order=1 label=\"Class02\" shape=Rectangle value=- icon=-",
+      "orders 2",
+      "edge \": 01\" \"Class02\" label=\"contains\" start=\"1\" end=\"many\" directed=false arrows=false,false kinds=-,- decorations=DiamondFilled,- style=Solid",
+      "other 0",
+      "init -"
+    ],
+    "name": "random 31",
+    "parse": "ok",
+    "source": "classDiagram\n : 01 \"1\" *-- \"many\" Class02 : contains",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph Class TopDown",
+      "node \"( l\" id=\"( l\" order=1 label=\"( l\" shape=Rectangle value=- icon=-",
+      "node \"()\" id=\"()\" order=5 label=\"()\" shape=Rectangle value=- icon=-",
+      "node \"()D\" id=\"()D\" order=3 label=\"()D\" shape=Rectangle value=- icon=-",
+      "node \"A\" id=\"A\" order=0 label=\"A\" shape=Rectangle value=- icon=-",
+      "node \"C\" id=\"C\" order=2 label=\"C\" shape=Rectangle value=- icon=-",
+      "node \"E\" id=\"E\" order=4 label=\"E\" shape=Rectangle value=- icon=-",
+      "orders 6",
+      "edge \"A\" \"( l\" label=- start=- end=- directed=false arrows=false,false kinds=-,- decorations=-,- style=Solid",
+      "edge \"C\" \"()D\" label=- start=- end=- directed=false arrows=false,false kinds=-,- decorations=-,- style=Solid",
+      "edge \"E\" \"()\" label=- start=\"1\" end=- directed=false arrows=false,false kinds=-,- decorations=-,- style=Solid",
+      "other 0",
+      "init -"
+    ],
+    "name": "random 32",
+    "parse": "ok",
+    "source": "classDiagram\nA --( l\nC--()D\nE \"1\"--() \n\" F\n()",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph Class TopDown",
+      "orders 0",
+      "other 0",
+      "init -"
+    ],
+    "name": "random 38",
+    "parse": "ok",
+    "source": "classDiagram\n()A \\{\n<<interface>>\n+doSome()\n",
+    "strict": "unexpected token '<<interface>>' at 3:1; expected node identifier",
+    "validate": "unexpected token '<<interface>>' at 3:1; expected node identifier"
+  },
+  {
+    "graph": [
+      "graph Class TopDown",
+      "node \"(\" id=\"(\" order=1 label=\"(\" shape=Rectangle value=- icon=-",
+      "node \"<|--\\u{e9}\\\"C c\\\"\\\\A\\\\\" id=\"<|--\\u{e9}\\\"C c\\\"\\\\A\\\\\" order=0 label=\"<|--\\u{e9}\\\"C c\\\"\\\\A\\\\\" shape=Rectangle value=- icon=-",
+      "orders 2",
+      "edge \"<|--\\u{e9}\\\"C c\\\"\\\\A\\\\\" \"(\" label=- start=- end=- directed=false arrows=false,false kinds=-,- decorations=-,- style=Dotted",
+      "other 0",
+      "init -"
+    ],
+    "name": "random 39",
+    "parse": "ok",
+    "source": "classDiagram\n <|--é\"C c\"\\A\\..(",
+    "strict": "unexpected token '<|--é\"C' at 2:2; expected node identifier",
+    "validate": "unexpected token '<|--é\"C' at 2:2; expected node identifier"
+  },
+  {
+    "graph": [
+      "graph Class TopDown",
+      "node \"<|--\" id=\"<|--\" order=1 label=\"<|--\" shape=Rectangle value=- icon=-",
+      "node \"A \\\"1\\\" class\" id=\"A \\\"1\\\" class\" order=0 label=\"A \\\"1\\\" class\" shape=Rectangle value=- icon=-",
+      "orders 2",
+      "edge \"A \\\"1\\\" class\" \"<|--\" label=- start=- end=- directed=true arrows=false,true kinds=-,ClassDependency decorations=-,- style=Dotted",
+      "other 0",
+      "init -"
+    ],
+    "name": "random 45",
+    "parse": "ok",
+    "source": "classDiagram\n\nA \"1\" class ..><|--\nclassDiagram ~T~\n\" ;<<'class ;'\n<< : class direction LR)%% as \n \r\n as %%\n+x\"C c\"",
+    "strict": "unexpected token '<<' at 6:1; expected node identifier",
+    "validate": "unexpected token '<<' at 6:1; expected node identifier"
+  },
+  {
+    "graph": [
+      "graph Class TopDown",
+      "orders 0",
+      "other 0",
+      "init -"
+    ],
+    "name": "random 46",
+    "parse": "ok",
+    "source": "classDiagram\ndirection LR\\~T~(+x\n",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph Class TopDown",
+      "node \"+x;(*----(\\u{e9}(A\" id=\"+x;(*----(\\u{e9}(A\" order=3 label=\"+x;(*----(\\u{e9}(A\" shape=Rectangle value=- icon=-",
+      "node \":  )():::kclass class ..classDiagram\" id=\":  )():::kclass class ..classDiagram\" order=2 label=\":  )():::kclass class ..classDiagram\" shape=Rectangle value=- icon=-",
+      "node \"Bclass >>()\\u{a0}BclassDiagram >>\\\\)\" id=\"Bclass >>()\\u{a0}BclassDiagram >>\\\\)\" order=0 label=\"Bclass >>()\\u{a0}BclassDiagram >>\\\\)\" shape=Rectangle value=- icon=-",
+      "node \"\\\\\" id=\"\\\\\" order=1 label=\"\\\\\" shape=Rectangle value=- icon=-",
+      "orders 4",
+      "edge \"Bclass >>()\\u{a0}BclassDiagram >>\\\\)\" \"\\\\\" label=- start=- end=- directed=false arrows=false,false kinds=-,- decorations=-,- style=Solid",
+      "edge \":  )():::kclass class ..classDiagram\" \"+x;(*----(\\u{e9}(A\" label=- start=- end=- directed=true arrows=false,true kinds=-,OpenTriangle decorations=-,- style=Solid",
+      "other 0",
+      "init -"
+    ],
+    "name": "random 52",
+    "parse": "ok",
+    "source": "classDiagram\nBclass >>() BclassDiagram >>\\)--\\\n<<} as classDiagram --\r\n :  )():::kclass class ..classDiagram --|>+x;(*----(é(A",
+    "strict": "unexpected token '<<}' at 3:1; expected node identifier",
+    "validate": "unexpected token '<<}' at 3:1; expected node identifier"
+  },
+  {
+    "graph": [
+      "graph Class TopDown",
+      "node \"A\" id=\"A\" order=0 label=\"A\" shape=Rectangle value=- icon=-",
+      "node \"B\" id=\"B\" order=1 label=\"B\" shape=Rectangle value=- icon=-",
+      "orders 2",
+      "edge \"A\" \"B\" label=- start=- end=- directed=true arrows=false,true kinds=-,ClassDependency decorations=-,- style=Solid",
+      "other 0",
+      "init -"
+    ],
+    "name": "random 53",
+    "parse": "ok",
+    "source": "classDiagram\nXX\nA --> B",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph Class TopDown",
+      "node \"B B\" id=\"B B\" order=0 label=\"B B\" shape=Rectangle value=- icon=-",
+      "node \"as \\\"C c\\\")\" id=\"as \\\"C c\\\")\" order=1 label=\"as \\\"C c\\\")\" shape=Rectangle value=- icon=-",
+      "orders 2",
+      "edge \"B B\" \"as \\\"C c\\\")\" label=\"as :::k'%%+x'namespace NB);+xclassDiagram class :::k\\\\ as A()}\" start=- end=- directed=true arrows=false,true kinds=-,OpenTriangle decorations=-,- style=Solid",
+      "other 0",
+      "init -"
+    ],
+    "name": "random 59",
+    "parse": "ok",
+    "source": "classDiagram\nA\\\n(\\\nB B--|> as \"C c\") :  as :::k'%%+x'namespace NB);+xclassDiagram class :::k\\ as A()}",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph Class TopDown",
+      "node \"..>>>..>\\\"*\\\"class classDiagram ~T~:::k(;;\" id=\"..>>>..>\\\"*\\\"class classDiagram ~T~:::k(;;\" order=0 label=\"..>>>..>\\\"*\\\"class classDiagram ~T~:::k(;;\" shape=Rectangle value=- icon=-",
+      "node \"as B\" id=\"as B\" order=2 label=\"as B\" shape=Rectangle value=- icon=-",
+      "node \"|>\" id=\"|>\" order=1 label=\"|>\" shape=Rectangle value=- icon=-",
+      "node \"\\u{e9}..; \\\"1\\\"\" id=\"\\u{e9}..; \\\"1\\\"\" order=3 label=\"\\u{e9}..; \\\"1\\\"\" shape=Rectangle value=- icon=-",
+      "orders 4",
+      "edge \"..>>>..>\\\"*\\\"class classDiagram ~T~:::k(;;\" \"|>\" label=- start=- end=- directed=false arrows=false,false kinds=-,- decorations=-,- style=Solid",
+      "edge \"as B\" \"\\u{e9}..; \\\"1\\\"\" label=- start=- end=- directed=false arrows=false,false kinds=-,- decorations=DiamondFilled,- style=Solid",
+      "other 0",
+      "init -"
+    ],
+    "name": "random 60",
+    "parse": "ok",
+    "source": "classDiagram\n )\n..>>>..>\"*\"class classDiagram ~T~:::k(;;--|>%%:::k {o-- : \n \"1\" (\n as B*--é..; \"1\" \n",
+    "strict": "unexpected token '..>>>..>\"*\"class' at 3:1; expected node identifier",
+    "validate": "unexpected token '..>>>..>\"*\"class' at 3:1; expected node identifier"
+  },
+  {
+    "graph": [
+      "graph Class TopDown",
+      "node \"B..>\\u{e9}\" id=\"B..>\\u{e9}\" order=0 label=\"B..>\\u{e9}\" shape=Rectangle value=- icon=-",
+      "node \"as\" id=\"as\" order=1 label=\"as\" shape=Rectangle value=- icon=-",
+      "node \"{ \\\"1\\\"\" id=\"{ \\\"1\\\"\" order=3 label=\"{ \\\"1\\\"\" shape=Rectangle value=- icon=-",
+      "node \"\\u{e9}~T~\\\\\" id=\"\\u{e9}~T~\\\\\" order=2 label=\"\\u{e9}~T~\\\\\" shape=Rectangle value=- icon=-",
+      "orders 4",
+      "edge \"B..>\\u{e9}\" \"as\" label=- start=- end=- directed=false arrows=false,false kinds=-,- decorations=DiamondFilled,- style=Solid",
+      "edge \"\\u{e9}~T~\\\\\" \"{ \\\"1\\\"\" label=- start=- end=- directed=false arrows=false,false kinds=-,- decorations=-,- style=Dotted",
+      "other 0",
+      "init -"
+    ],
+    "name": "random 66",
+    "parse": "ok",
+    "source": "classDiagram\nB..>é*-- as \n}\né~T~\\.. { \"1\" \n+x",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph Class TopDown",
+      "orders 0",
+      "other 0",
+      "init -"
+    ],
+    "name": "random 67",
+    "parse": "ok",
+    "source": "classDiagram\nclassDiagram \n\"C c\"classDiagram  \"\n\nA%% : \n\n:class \n \"1\" \n<< {\n",
+    "strict": "unexpected token '<<' at 9:1; expected node identifier",
+    "validate": "unexpected token '<<' at 9:1; expected node identifier"
+  },
+  {
+    "graph": [
+      "graph Class TopDown",
+      "node \"(;\" id=\"(;\" order=3 label=\"(;\" shape=Rectangle value=- icon=-",
+      "node \")namespace N\" id=\")namespace N\" order=2 label=\")namespace N\" shape=Rectangle value=- icon=-",
+      "node \"{\\\"C c\\\"o-- >>A as namespace N<< : >>..>direction LR \\\"1\\\" () as \\\"namespace N) \\\"1\\\" ;namespace N+x\" id=\"{\\\"C c\\\"o-- >>A as namespace N<< : >>..>direction LR \\\"1\\\" () as \\\"namespace N) \\\"1\\\" ;namespace N+x\" order=0 label=\"{\\\"C c\\\"o-- >>A as namespace N<< : >>..>direction LR \\\"1\\\" () as \\\"namespace N) \\\"1\\\" ;namespace N+x\" shape=Rectangle value=- icon=-",
+      "node \"~T~)o--*--\" id=\"~T~)o--*--\" order=1 label=\"~T~)o--*--\" shape=Rectangle value=- icon=-",
+      "orders 4",
+      "edge \"{\\\"C c\\\"o-- >>A as namespace N<< : >>..>direction LR \\\"1\\\" () as \\\"namespace N) \\\"1\\\" ;namespace N+x\" \"~T~)o--*--\" label=- start=- end=- directed=true arrows=false,true kinds=-,OpenTriangle decorations=-,- style=Solid",
+      "edge \")namespace N\" \"(;\" label=- start=- end=- directed=false arrows=false,false kinds=-,- decorations=Diamond,- style=Solid",
+      "other 0",
+      "init -"
+    ],
+    "name": "random 73",
+    "parse": "ok",
+    "source": "classDiagram\n {\"C c\"o-- >>A as namespace N<< : >>..>direction LR \"1\" () as \"namespace N) \"1\" ;namespace N+x--|>~T~)o--*--:\r\n)namespace No--(;",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph Class TopDown",
+      "node \"\\\"1\\\" \\\\+x;  \\\"1\\\" )<\" id=\"\\\"1\\\" \\\\+x;  \\\"1\\\" )<\" order=0 label=\"\\\"1\\\" \\\\+x;  \\\"1\\\" )<\" shape=Rectangle value=- icon=-",
+      "node \"\\\\\" id=\"\\\\\" order=1 label=\"\\\\\" shape=Rectangle value=- icon=-",
+      "orders 2",
+      "edge \"\\\"1\\\" \\\\+x;  \\\"1\\\" )<\" \"\\\\\" label=- start=- end=\"C c\" directed=true arrows=true,false kinds=ClassDependency,- decorations=-,- style=Solid",
+      "other 0",
+      "init -"
+    ],
+    "name": "random 74",
+    "parse": "ok",
+    "source": "classDiagram\n\"*\"\n \"1\" \\+x;  \"1\" )<<--\"C c\"\\%%<|--",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph Class TopDown",
+      "node \"()})()B<<')\\\"C c\\\"\" id=\"()})()B<<')\\\"C c\\\"\" order=3 label=\"()})()B<<')\\\"C c\\\"\" shape=Rectangle value=- icon=-",
+      "node \"--|> {\" id=\"--|> {\" order=2 label=\"--|> {\" shape=Rectangle value=- icon=-",
+      "node \"..class\" id=\"..class\" order=1 label=\"..class\" shape=Rectangle value=- icon=-",
+      "node \"as classDiagram \\\\\" id=\"as classDiagram \\\\\" order=0 label=\"as classDiagram \\\\\" shape=Rectangle value=- icon=-",
+      "orders 4",
+      "edge \"as classDiagram \\\\\" \"..class\" label=- start=\"C c\" end=- directed=false arrows=false,false kinds=-,- decorations=DiamondFilled,- style=Solid",
+      "edge \"--|> {\" \"()})()B<<')\\\"C c\\\"\" label=- start=- end=\"*\" directed=true arrows=true,false kinds=OpenTriangle,- decorations=-,- style=Solid",
+      "other 0",
+      "init -"
+    ],
+    "name": "random 80",
+    "parse": "ok",
+    "source": "classDiagram\n as classDiagram \\\"C c\"*--..class  \n--|> {<|--\"*\"()})()B<<')\"C c\"",
+    "strict": "unexpected token '--|>' at 3:1; expected node identifier",
+    "validate": "unexpected token '--|>' at 3:1; expected node identifier"
+  },
+  {
+    "graph": [
+      "graph Class TopDown",
+      "node \"*----class A\" id=\"*----class A\" order=1 label=\"*----class A\" shape=Rectangle value=- icon=-",
+      "node \"--)direction LR: {o--class  \\\"1\\\" )( :  \\\"1\\\" ; :  ':::k( \\\\..\" id=\"--)direction LR: {o--class  \\\"1\\\" )( :  \\\"1\\\" ; :  ':::k( \\\\..\" order=0 label=\"--)direction LR: {o--class  \\\"1\\\" )( :  \\\"1\\\" ; :  ':::k( \\\\..\" shape=Rectangle value=- icon=-",
+      "orders 2",
+      "edge \"--)direction LR: {o--class  \\\"1\\\" )( :  \\\"1\\\" ; :  ':::k( \\\\..\" \"*----class A\" label=- start=- end=- directed=false arrows=false,false kinds=-,- decorations=DiamondFilled,- style=Solid",
+      "other 0",
+      "init -"
+    ],
+    "name": "random 81",
+    "parse": "ok",
+    "source": "classDiagram\n\n--)direction LR: {o--class  \"1\" )( :  \"1\" ; :  ':::k( \\..*--*----class A\n() classDiagram :\nnamespace N\r\n as   \"1\" ",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph Class TopDown",
+      "node \"> B\" id=\"> B\" order=2 label=\"> B\" shape=Rectangle value=- icon=-",
+      "node \"A\" id=\"A\" order=0 label=\"A\" shape=Rectangle value=- icon=-",
+      "node \"A o\" id=\"A o\" order=4 label=\"A o\" shape=Rectangle value=- icon=-",
+      "node \"B\" id=\"B\" order=5 label=\"B\" shape=Rectangle value=- icon=-",
+      "node \"|> B\" id=\"|> B\" order=1 label=\"|> B\" shape=Rectangle value=- icon=-",
+      "node \"}> B\" id=\"}> B\" order=3 label=\"}> B\" shape=Rectangle value=- icon=-",
+      "orders 6",
+      "edge \"A\" \"|> B\" label=- start=- end=- directed=true arrows=true,false kinds=OpenTriangle,- decorations=-,- style=Solid",
+      "edge \"A\" \"> B\" label=- start=- end=- directed=true arrows=true,false kinds=ClassDependency,- decorations=-,- style=Solid",
+      "edge \"A\" \"}> B\" label=- start=- end=- directed=false arrows=false,false kinds=-,- decorations=DiamondFilled,- style=Solid",
+      "edge \"A o\" \"B\" label=- start=- end=- directed=true arrows=false,true kinds=-,ClassDependency decorations=-,- style=Dotted",
+      "edge \"A\" \"> B\" label=- start=- end=- directed=true arrows=true,false kinds=ClassDependency,- decorations=-,- style=Dotted",
+      "other 0",
+      "init -"
+    ],
+    "name": "random 87",
+    "parse": "ok",
+    "source": "classDiagram\nA <|--|> B\nA <--> B\nA *--}> B\nA o..> B\nA <..> B",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph Class TopDown",
+      "orders 0",
+      "other 0",
+      "init -"
+    ],
+    "name": "random 88",
+    "parse": "ok",
+    "source": "classDiagram\n.. : { direction LR",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph Class TopDown",
+      "node \"+x:\" id=\"+x:\" order=0 label=\"+x:\" shape=Rectangle value=- icon=-",
+      "node \"Bclass\" id=\"Bclass\" order=1 label=\"Bclass\" shape=Rectangle value=- icon=-",
+      "orders 2",
+      "edge \"+x:\" \"Bclass\" label=- start=- end=- directed=true arrows=false,true kinds=-,OpenTriangle decorations=-,- style=Solid",
+      "other 0",
+      "init -"
+    ],
+    "name": "random 94",
+    "parse": "ok",
+    "source": "classDiagram\n+x: --|>Bclass \n\n()",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph Class TopDown",
+      "node \"bar ()\" id=\"bar ()\" order=0 label=\"bar ()\" shape=Rectangle value=- icon=-",
+      "node \"foo\" id=\"foo\" order=1 label=\"foo\" shape=Rectangle value=- icon=-",
+      "orders 2",
+      "edge \"bar ()\" \"foo\" label=- start=- end=- directed=false arrows=false,false kinds=-,- decorations=-,- style=Solid",
+      "other 0",
+      "init -"
+    ],
+    "name": "random 95",
+    "parse": "ok",
+    "source": "classDiagram\nbar ()-- foo\n:::kfoo -( ba",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph Class TopDown",
+      "node \"A\" id=\"A\" order=0 label=\"A\\u{a}---\\u{a}+a ate>>\" shape=Rectangle value=- icon=-",
+      "orders 1",
+      "other 0",
+      "init -"
+    ],
+    "name": "random 101",
+    "parse": "ok",
+    "source": "classDiagram\nclass A {\n+a ate>> }\n\n B {\n+bé) }",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph Class TopDown",
+      "node \"\\\"()+x )\" id=\"\\\"()+x )\" order=1 label=\"\\\"()+x )\" shape=Rectangle value=- icon=-",
+      "node \"*\" id=\"*\" order=2 label=\"*\" shape=Rectangle value=- icon=-",
+      "node \"class +x\\\"(classDiagram ;*--..>\" id=\"class +x\\\"(classDiagram ;*--..>\" order=3 label=\"class +x\\\"(classDiagram ;*--..>\" shape=Rectangle value=- icon=-",
+      "node \"\\u{e9}>>\" id=\"\\u{e9}>>\" order=0 label=\"\\u{e9}>>\" shape=Rectangle value=- icon=-",
+      "orders 4",
+      "edge \"\\u{e9}>>\" \"\\\"()+x )\" label=- start=- end=- directed=false arrows=false,false kinds=-,- decorations=DiamondFilled,- style=Solid",
+      "edge \"*\" \"class +x\\\"(classDiagram ;*--..>\" label=- start=- end=- directed=false arrows=false,false kinds=-,- decorations=DiamondFilled,- style=Solid",
+      "other 0",
+      "init -"
+    ],
+    "name": "random 102",
+    "parse": "ok",
+    "source": "classDiagram\né>>*--\"()+x )\n\"*\"*--class +x\"(classDiagram ;*--..>\nnamespace N",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph Class TopDown",
+      "orders 0",
+      "other 0",
+      "init -"
+    ],
+    "name": "random 108",
+    "parse": "ok",
+    "source": "classDiagram~T~B",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph Class TopDown",
+      "node \"'\" id=\"'\" order=4 label=\"'\" shape=Rectangle value=- icon=-",
+      "node \")\\u{e9}\\\"C c\" id=\")\\u{e9}\\\"C c\" order=2 label=\")\\u{e9}\\\"C c\" shape=Rectangle value=- icon=-",
+      "node \"+xo--\\\"\" id=\"+xo--\\\"\" order=5 label=\"+xo--\\\"\" shape=Rectangle value=- icon=-",
+      "node \"--\\u{e9}\" id=\"--\\u{e9}\" order=1 label=\"--\\u{e9}\" shape=Rectangle value=- icon=-",
+      "node \">\" id=\">\" order=3 label=\">\" shape=Rectangle value=- icon=-",
+      "node \"\\\\>>\" id=\"\\\\>>\" order=0 label=\"\\\\>>\" shape=Rectangle value=- icon=-",
+      "orders 6",
+      "edge \"\\\\>>\" \"--\\u{e9}\" label=\"direction LR\" start=\"}%%\" end=- directed=false arrows=false,false kinds=-,- decorations=DiamondFilled,- style=Solid",
+      "edge \")\\u{e9}\\\"C c\" \">\" label=- start=\"direction LRdirection LR\" end=- directed=false arrows=false,false kinds=-,- decorations=-,- style=Dotted",
+      "edge \"'\" \"+xo--\\\"\" label=\"..>\" start=- end=- directed=false arrows=false,false kinds=-,- decorations=Diamond,- style=Solid",
+      "other 0",
+      "init -"
+    ],
+    "name": "random 109",
+    "parse": "ok",
+    "source": "classDiagram\n\\>>'}%%'*----é:direction LR\n'\n)é\"C c\"direction LRdirection LR\"..>\n'o--+xo--\":..>",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph Class TopDown",
+      "orders 0",
+      "other 0",
+      "init -"
+    ],
+    "name": "random 115",
+    "parse": "ok",
+    "source": "classDiagram\n\"C c\"%%~T~ {direction LR\\é..>--|>)\"C c\"Bclass \"C c\"",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph Class TopDown",
+      "orders 0",
+      "other 0",
+      "init -"
+    ],
+    "name": "random 116",
+    "parse": "ok",
+    "source": "classDiagram\n classDiagram classDiagram :::k \"1\" ..>:::k\"C c\"",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph Class TopDown",
+      "orders 0",
+      "other 0",
+      "init -"
+    ],
+    "name": "random 122",
+    "parse": "ok",
+    "source": "classDiagram\nBé%%--|>..> as ",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph Class TopDown",
+      "node \"-\" id=\"-\" order=0 label=\"-\\u{a}---\\u{a}..\\u{a}==\" shape=Rectangle value=- icon=-",
+      "node \"--(\" id=\"--(\" order=2 label=\"--(\" shape=Rectangle value=- icon=-",
+      "node \"<|\" id=\"<|\" order=1 label=\"<|\" shape=Rectangle value=- icon=-",
+      "orders 3",
+      "edge \"<|\" \"--(\" label=- start=- end=- directed=false arrows=false,false kinds=-,- decorations=-,- style=Solid",
+      "other 0",
+      "init -"
+    ],
+    "name": "random 123",
+    "parse": "ok",
+    "source": "classDiagram\nclass - {--\n..\n==\n}\n<|----(",
+    "strict": "unexpected token '<|----(' at 6:1; expected node identifier",
+    "validate": "unexpected token '<|----(' at 6:1; expected node identifier"
+  },
+  {
+    "graph": [
+      "graph Class TopDown",
+      "node \".>> \\\"0. \\\"1\\\"\" id=\".>> \\\"0. \\\"1\\\"\" order=5 label=\".>> \\\"0. \\\"1\\\"\" shape=Rectangle value=- icon=-",
+      "node \"> B\" id=\"> B\" order=1 label=\"> B\" shape=Rectangle value=- icon=-",
+      "node \"A\" id=\"A\" order=0 label=\"A\" shape=Rectangle value=- icon=-",
+      "node \"C.\" id=\"C.\" order=2 label=\"C.\" shape=Rectangle value=- icon=-",
+      "node \"D\" id=\"D\" order=3 label=\"D\" shape=Rectangle value=- icon=-",
+      "node \"E \\\"1\\\"+x.\" id=\"E \\\"1\\\"+x.\" order=4 label=\"E \\\"1\\\"+x.\" shape=Rectangle value=- icon=-",
+      "orders 6",
+      "edge \"A\" \"> B\" label=\"l\" start=- end=- directed=true arrows=false,true kinds=-,ClassDependency decorations=-,- style=Dotted",
+      "edge \"C.\" \"D\" label=- start=- end=- directed=true arrows=false,true kinds=-,OpenTriangle decorations=-,- style=Solid",
+      "edge \"E \\\"1\\\"+x.\" \".>> \\\"0. \\\"1\\\"\" label=- start=- end=- directed=false arrows=false,false kinds=-,- decorations=Diamond,- style=Solid",
+      "other 0",
+      "init -"
+    ],
+    "name": "random 129",
+    "parse": "ok",
+    "source": "classDiagram\nA ..>> B : l\nC.--|>D\nE \"1\"+x.o--.>> \"0. \"1\" ",
+    "strict": "ok",
+    "validate": "ok"
+  }
+]

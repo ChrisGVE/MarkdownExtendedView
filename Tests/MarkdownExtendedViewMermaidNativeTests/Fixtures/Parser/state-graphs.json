@@ -1,0 +1,2869 @@
+[
+  {
+    "graph": [
+      "graph State TopDown",
+      "node \"Active\" id=\"Active\" order=2 label=\"Active\" shape=RoundRect value=- icon=-",
+      "node \"Idle\" id=\"Idle\" order=1 label=\"Idle\" shape=RoundRect value=- icon=-",
+      "node \"Wait\" id=\"Wait\" order=3 label=\"Waiting\" shape=RoundRect value=- icon=-",
+      "node \"__start_root__\" id=\"__start_root__\" order=0 label=\"\" shape=Circle value=- icon=-",
+      "orders 4",
+      "edge \"__start_root__\" \"Idle\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"Idle\" \"Active\" label=\"start\" start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"Wait\" \"Active\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "other 0",
+      "init -"
+    ],
+    "name": "fixture state/basic",
+    "parse": "ok",
+    "source": "stateDiagram-v2\n[*] --> Idle\nIdle --> Active : start\nstate \"Waiting\" as Wait\nWait --> Active\n",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "node \"Active\" id=\"Active\" order=2 label=\"Active\" shape=RoundRect value=- icon=-",
+      "node \"Idle\" id=\"Idle\" order=1 label=\"Idle\" shape=RoundRect value=- icon=-",
+      "node \"__end_root__\" id=\"__end_root__\" order=3 label=\"\" shape=DoubleCircle value=- icon=-",
+      "node \"__start_root__\" id=\"__start_root__\" order=0 label=\"\" shape=Circle value=- icon=-",
+      "orders 4",
+      "edge \"__start_root__\" \"Idle\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"Idle\" \"Active\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"Active\" \"__end_root__\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "other 0",
+      "init -",
+      "stateNote RightOf \"Active\" label=\"Running\""
+    ],
+    "name": "fixture state/note",
+    "parse": "ok",
+    "source": "stateDiagram-v2\n[*] --> Idle\nIdle --> Active\nnote right of Active: Running\nActive --> [*]\n",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [],
+    "name": "unit test 2",
+    "parse": "unknown or missing Mermaid diagram header",
+    "source": "stateDiagramExtra\nA --> B",
+    "strict": "unexpected token 'stateDiagramExtra' at 1:1; expected unknown or missing Mermaid diagram header",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "node \"A\" id=\"A\" order=0 label=\"A\" shape=RoundRect value=- icon=-",
+      "node \"B\" id=\"B\" order=1 label=\"B\" shape=RoundRect value=- icon=-",
+      "orders 2",
+      "edge \"A\" \"B\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "other 0",
+      "init -"
+    ],
+    "name": "unit test 4",
+    "parse": "ok",
+    "source": "stateDiagram-v2\nA --> B",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "node \"Active\" id=\"Active\" order=2 label=\"Active\" shape=RoundRect value=- icon=-",
+      "node \"Idle\" id=\"Idle\" order=1 label=\"Idle\" shape=RoundRect value=- icon=-",
+      "node \"Wait\" id=\"Wait\" order=3 label=\"Waiting\" shape=RoundRect value=- icon=-",
+      "node \"__start_root__\" id=\"__start_root__\" order=0 label=\"\" shape=Circle value=- icon=-",
+      "orders 4",
+      "edge \"__start_root__\" \"Idle\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"Idle\" \"Active\" label=\"start\" start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"Wait\" \"Active\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "other 0",
+      "init -"
+    ],
+    "name": "unit test 12",
+    "parse": "ok",
+    "source": "stateDiagram-v2\n[*] --> Idle\nIdle --> Active : start\nstate \"Waiting\" as Wait\nWait --> Active",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "node \"Done\" id=\"Done\" order=1 label=\"Done\" shape=RoundRect value=- icon=-",
+      "node \"Idle\" id=\"Idle\" order=0 label=\"Idle\\u{a}---\\u{a}Waiting\" shape=RoundRect value=- icon=-",
+      "orders 2",
+      "edge \"Idle\" \"Done\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "other 0",
+      "init -"
+    ],
+    "name": "unit test 13",
+    "parse": "ok",
+    "source": "stateDiagram-v2\nstate Idle : Waiting\nIdle --> Done",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "node \"CLOSED\" id=\"CLOSED\" order=0 label=\"CLOSED\\u{a}---\\u{a}All DB calls pass through\\u{a}Counting consecutive failures\" shape=RoundRect value=- icon=-",
+      "node \"OPEN\" id=\"OPEN\" order=1 label=\"OPEN\" shape=RoundRect value=- icon=-",
+      "orders 2",
+      "edge \"CLOSED\" \"OPEN\" label=\"fail\" start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "other 0",
+      "init -"
+    ],
+    "name": "unit test 14",
+    "parse": "ok",
+    "source": "stateDiagram-v2\nCLOSED --> OPEN : fail\nCLOSED : All DB calls pass through\nCLOSED : Counting consecutive failures",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "node \"Decide\" id=\"Decide\" order=0 label=\"Decide\" shape=Diamond value=- icon=-",
+      "node \"__start_root__\" id=\"__start_root__\" order=1 label=\"\" shape=Circle value=- icon=-",
+      "orders 2",
+      "edge \"__start_root__\" \"Decide\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "other 0",
+      "init -"
+    ],
+    "name": "unit test 15",
+    "parse": "ok",
+    "source": "stateDiagram-v2\nstate Decide <<choice>>\n[*] --> Decide",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "node \"Fork\" id=\"Fork\" order=0 label=\"\" shape=ForkJoin value=- icon=-",
+      "node \"__start_root__\" id=\"__start_root__\" order=1 label=\"\" shape=Circle value=- icon=-",
+      "orders 2",
+      "edge \"__start_root__\" \"Fork\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "other 0",
+      "init -"
+    ],
+    "name": "unit test 16",
+    "parse": "ok",
+    "source": "stateDiagram-v2\nstate Fork <<fork>>\n[*] --> Fork",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "node \"Idle\" id=\"Idle\" order=0 label=\"Idle\" shape=RoundRect value=- icon=-",
+      "orders 1",
+      "classDef \"hot\" fill=\"#f00\" stroke=- text=- width=- dash=- line=-",
+      "nodeClasses \"Idle\" [\"hot\"]",
+      "other 0",
+      "init -"
+    ],
+    "name": "unit test 17",
+    "parse": "ok",
+    "source": "stateDiagram-v2\nclassDef hot fill:#f00\nstate Idle:::hot",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "node \"Idle\" id=\"Idle\" order=0 label=\"Idle\" shape=RoundRect value=- icon=-",
+      "orders 1",
+      "other 0",
+      "init -",
+      "stateNote RightOf \"Idle\" label=\"waiting\""
+    ],
+    "name": "unit test 18",
+    "parse": "ok",
+    "source": "stateDiagram-v2\nstate Idle\nnote right of Idle: waiting",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "node \"A\" id=\"A\" order=0 label=\"A\" shape=RoundRect value=- icon=-",
+      "node \"B\" id=\"B\" order=1 label=\"B\" shape=RoundRect value=- icon=-",
+      "node \"C\" id=\"C\" order=2 label=\"C\" shape=RoundRect value=- icon=-",
+      "node \"D\" id=\"D\" order=3 label=\"D\" shape=RoundRect value=- icon=-",
+      "node \"E\" id=\"E\" order=6 label=\"E\" shape=RoundRect value=- icon=-",
+      "node \"__end_root__\" id=\"__end_root__\" order=5 label=\"\" shape=DoubleCircle value=- icon=-",
+      "node \"__start_root__\" id=\"__start_root__\" order=4 label=\"\" shape=Circle value=- icon=-",
+      "orders 7",
+      "edge \"A\" \"B\" label=\"l\" start=- end=- directed=true arrows=true,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"C\" \"D\" label=- start=- end=- directed=true arrows=true,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"__start_root__\" \"__end_root__\" label=- start=- end=- directed=true arrows=true,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"E\" \"__end_root__\" label=- start=- end=- directed=true arrows=true,true kinds=-,- decorations=-,- style=Solid",
+      "other 0",
+      "init -"
+    ],
+    "name": "state transition <-->",
+    "parse": "ok",
+    "source": "stateDiagram-v2\nA <--> B : l\nC<-->D\n[*] <--> [*]\nE <--> [*]\n",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "node \"A\" id=\"A\" order=0 label=\"A\" shape=RoundRect value=- icon=-",
+      "node \"B\" id=\"B\" order=1 label=\"B\" shape=RoundRect value=- icon=-",
+      "node \"C\" id=\"C\" order=2 label=\"C\" shape=RoundRect value=- icon=-",
+      "node \"D\" id=\"D\" order=3 label=\"D\" shape=RoundRect value=- icon=-",
+      "node \"E\" id=\"E\" order=6 label=\"E\" shape=RoundRect value=- icon=-",
+      "node \"__end_root__\" id=\"__end_root__\" order=5 label=\"\" shape=DoubleCircle value=- icon=-",
+      "node \"__start_root__\" id=\"__start_root__\" order=4 label=\"\" shape=Circle value=- icon=-",
+      "orders 7",
+      "edge \"A\" \"B\" label=\"l\" start=- end=- directed=true arrows=true,false kinds=-,- decorations=-,- style=Solid",
+      "edge \"C\" \"D\" label=- start=- end=- directed=true arrows=true,false kinds=-,- decorations=-,- style=Solid",
+      "edge \"__start_root__\" \"__end_root__\" label=- start=- end=- directed=true arrows=true,false kinds=-,- decorations=-,- style=Solid",
+      "edge \"E\" \"__end_root__\" label=- start=- end=- directed=true arrows=true,false kinds=-,- decorations=-,- style=Solid",
+      "other 0",
+      "init -"
+    ],
+    "name": "state transition <--",
+    "parse": "ok",
+    "source": "stateDiagram-v2\nA <-- B : l\nC<--D\n[*] <-- [*]\nE <-- [*]\n",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "node \"A\" id=\"A\" order=0 label=\"A\" shape=RoundRect value=- icon=-",
+      "node \"B\" id=\"B\" order=1 label=\"B\" shape=RoundRect value=- icon=-",
+      "node \"C\" id=\"C\" order=2 label=\"C\" shape=RoundRect value=- icon=-",
+      "node \"D\" id=\"D\" order=3 label=\"D\" shape=RoundRect value=- icon=-",
+      "node \"E\" id=\"E\" order=6 label=\"E\" shape=RoundRect value=- icon=-",
+      "node \"__end_root__\" id=\"__end_root__\" order=5 label=\"\" shape=DoubleCircle value=- icon=-",
+      "node \"__start_root__\" id=\"__start_root__\" order=4 label=\"\" shape=Circle value=- icon=-",
+      "orders 7",
+      "edge \"A\" \"B\" label=\"l\" start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"C\" \"D\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"__start_root__\" \"__end_root__\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"E\" \"__end_root__\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "other 0",
+      "init -"
+    ],
+    "name": "state transition -->",
+    "parse": "ok",
+    "source": "stateDiagram-v2\nA --> B : l\nC-->D\n[*] --> [*]\nE --> [*]\n",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "node \"A\" id=\"A\" order=0 label=\"A\" shape=RoundRect value=- icon=-",
+      "node \"B\" id=\"B\" order=1 label=\"B\" shape=RoundRect value=- icon=-",
+      "node \"C\" id=\"C\" order=2 label=\"C\" shape=RoundRect value=- icon=-",
+      "node \"D\" id=\"D\" order=3 label=\"D\" shape=RoundRect value=- icon=-",
+      "node \"E\" id=\"E\" order=6 label=\"E\" shape=RoundRect value=- icon=-",
+      "node \"__end_root__\" id=\"__end_root__\" order=5 label=\"\" shape=DoubleCircle value=- icon=-",
+      "node \"__start_root__\" id=\"__start_root__\" order=4 label=\"\" shape=Circle value=- icon=-",
+      "orders 7",
+      "edge \"A\" \"B\" label=\"l\" start=- end=- directed=true arrows=true,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"C\" \"D\" label=- start=- end=- directed=true arrows=true,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"__start_root__\" \"__end_root__\" label=- start=- end=- directed=true arrows=true,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"E\" \"__end_root__\" label=- start=- end=- directed=true arrows=true,true kinds=-,- decorations=-,- style=Solid",
+      "other 0",
+      "init -"
+    ],
+    "name": "state transition <->",
+    "parse": "ok",
+    "source": "stateDiagram-v2\nA <-> B : l\nC<->D\n[*] <-> [*]\nE <-> [*]\n",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "node \"A\" id=\"A\" order=0 label=\"A\" shape=RoundRect value=- icon=-",
+      "node \"B\" id=\"B\" order=1 label=\"B\" shape=RoundRect value=- icon=-",
+      "node \"C\" id=\"C\" order=2 label=\"C\" shape=RoundRect value=- icon=-",
+      "node \"D\" id=\"D\" order=3 label=\"D\" shape=RoundRect value=- icon=-",
+      "node \"E\" id=\"E\" order=6 label=\"E\" shape=RoundRect value=- icon=-",
+      "node \"__end_root__\" id=\"__end_root__\" order=5 label=\"\" shape=DoubleCircle value=- icon=-",
+      "node \"__start_root__\" id=\"__start_root__\" order=4 label=\"\" shape=Circle value=- icon=-",
+      "orders 7",
+      "edge \"A\" \"B\" label=\"l\" start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"C\" \"D\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"__start_root__\" \"__end_root__\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"E\" \"__end_root__\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "other 0",
+      "init -"
+    ],
+    "name": "state transition ->",
+    "parse": "ok",
+    "source": "stateDiagram-v2\nA -> B : l\nC->D\n[*] -> [*]\nE -> [*]\n",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "node \"A\" id=\"A\" order=0 label=\"A\" shape=RoundRect value=- icon=-",
+      "node \"B\" id=\"B\" order=1 label=\"B\" shape=RoundRect value=- icon=-",
+      "node \"C\" id=\"C\" order=2 label=\"C\" shape=RoundRect value=- icon=-",
+      "node \"D\" id=\"D\" order=3 label=\"D\" shape=RoundRect value=- icon=-",
+      "node \"E\" id=\"E\" order=6 label=\"E\" shape=RoundRect value=- icon=-",
+      "node \"__end_root__\" id=\"__end_root__\" order=5 label=\"\" shape=DoubleCircle value=- icon=-",
+      "node \"__start_root__\" id=\"__start_root__\" order=4 label=\"\" shape=Circle value=- icon=-",
+      "orders 7",
+      "edge \"A\" \"B\" label=\"l\" start=- end=- directed=true arrows=true,false kinds=-,- decorations=-,- style=Solid",
+      "edge \"C\" \"D\" label=- start=- end=- directed=true arrows=true,false kinds=-,- decorations=-,- style=Solid",
+      "edge \"__start_root__\" \"__end_root__\" label=- start=- end=- directed=true arrows=true,false kinds=-,- decorations=-,- style=Solid",
+      "edge \"E\" \"__end_root__\" label=- start=- end=- directed=true arrows=true,false kinds=-,- decorations=-,- style=Solid",
+      "other 0",
+      "init -"
+    ],
+    "name": "state transition <-",
+    "parse": "ok",
+    "source": "stateDiagram-v2\nA <- B : l\nC<-D\n[*] <- [*]\nE <- [*]\n",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "node \"A\" id=\"A\" order=0 label=\"A\" shape=RoundRect value=- icon=-",
+      "node \"B\" id=\"B\" order=1 label=\"B\" shape=RoundRect value=- icon=-",
+      "node \"C\" id=\"C\" order=2 label=\"C\" shape=RoundRect value=- icon=-",
+      "node \"D\" id=\"D\" order=3 label=\"D\" shape=RoundRect value=- icon=-",
+      "node \"E\" id=\"E\" order=6 label=\"E\" shape=RoundRect value=- icon=-",
+      "node \"__end_root__\" id=\"__end_root__\" order=5 label=\"\" shape=DoubleCircle value=- icon=-",
+      "node \"__start_root__\" id=\"__start_root__\" order=4 label=\"\" shape=Circle value=- icon=-",
+      "orders 7",
+      "edge \"A\" \"B\" label=\"l\" start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Dotted",
+      "edge \"C\" \"D\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Dotted",
+      "edge \"__start_root__\" \"__end_root__\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Dotted",
+      "edge \"E\" \"__end_root__\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Dotted",
+      "other 0",
+      "init -"
+    ],
+    "name": "state transition ..>",
+    "parse": "ok",
+    "source": "stateDiagram-v2\nA ..> B : l\nC..>D\n[*] ..> [*]\nE ..> [*]\n",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "node \"A\" id=\"A\" order=0 label=\"A\" shape=RoundRect value=- icon=-",
+      "node \"B\" id=\"B\" order=1 label=\"B\" shape=RoundRect value=- icon=-",
+      "node \"C\" id=\"C\" order=2 label=\"C\" shape=RoundRect value=- icon=-",
+      "node \"D\" id=\"D\" order=3 label=\"D\" shape=RoundRect value=- icon=-",
+      "node \"E\" id=\"E\" order=6 label=\"E\" shape=RoundRect value=- icon=-",
+      "node \"__end_root__\" id=\"__end_root__\" order=5 label=\"\" shape=DoubleCircle value=- icon=-",
+      "node \"__start_root__\" id=\"__start_root__\" order=4 label=\"\" shape=Circle value=- icon=-",
+      "orders 7",
+      "edge \"A\" \"B\" label=\"l\" start=- end=- directed=true arrows=true,false kinds=-,- decorations=-,- style=Dotted",
+      "edge \"C\" \"D\" label=- start=- end=- directed=true arrows=true,false kinds=-,- decorations=-,- style=Dotted",
+      "edge \"__start_root__\" \"__end_root__\" label=- start=- end=- directed=true arrows=true,false kinds=-,- decorations=-,- style=Dotted",
+      "edge \"E\" \"__end_root__\" label=- start=- end=- directed=true arrows=true,false kinds=-,- decorations=-,- style=Dotted",
+      "other 0",
+      "init -"
+    ],
+    "name": "state transition <..",
+    "parse": "ok",
+    "source": "stateDiagram-v2\nA <.. B : l\nC<..D\n[*] <.. [*]\nE <.. [*]\n",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "node \"A -- B\" id=\"A -- B\" order=0 label=\"A -- B\\u{a}---\\u{a}l\" shape=RoundRect value=- icon=-",
+      "orders 1",
+      "other 0",
+      "init -"
+    ],
+    "name": "state transition --",
+    "parse": "ok",
+    "source": "stateDiagram-v2\nA -- B : l\nC--D\n[*] -- [*]\nE -- [*]\n",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "node \"A .. B\" id=\"A .. B\" order=0 label=\"A .. B\\u{a}---\\u{a}l\" shape=RoundRect value=- icon=-",
+      "orders 1",
+      "other 0",
+      "init -"
+    ],
+    "name": "state transition ..",
+    "parse": "ok",
+    "source": "stateDiagram-v2\nA .. B : l\nC..D\n[*] .. [*]\nE .. [*]\n",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "node \"A -\" id=\"A -\" order=0 label=\"A -\" shape=RoundRect value=- icon=-",
+      "node \"B\" id=\"B\" order=1 label=\"B\" shape=RoundRect value=- icon=-",
+      "node \"C-\" id=\"C-\" order=2 label=\"C-\" shape=RoundRect value=- icon=-",
+      "node \"D\" id=\"D\" order=3 label=\"D\" shape=RoundRect value=- icon=-",
+      "node \"E -\" id=\"E -\" order=6 label=\"E -\" shape=RoundRect value=- icon=-",
+      "node \"[*] -\" id=\"[*] -\" order=4 label=\"[*] -\" shape=RoundRect value=- icon=-",
+      "node \"__end_root__\" id=\"__end_root__\" order=5 label=\"\" shape=DoubleCircle value=- icon=-",
+      "orders 7",
+      "edge \"A -\" \"B\" label=\"l\" start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"C-\" \"D\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"[*] -\" \"__end_root__\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"E -\" \"__end_root__\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "other 0",
+      "init -"
+    ],
+    "name": "state transition --->",
+    "parse": "ok",
+    "source": "stateDiagram-v2\nA ---> B : l\nC--->D\n[*] ---> [*]\nE ---> [*]\n",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "node \"> B\" id=\"> B\" order=1 label=\"> B\" shape=RoundRect value=- icon=-",
+      "node \"> [*]\" id=\"> [*]\" order=5 label=\"> [*]\" shape=RoundRect value=- icon=-",
+      "node \">D\" id=\">D\" order=3 label=\">D\" shape=RoundRect value=- icon=-",
+      "node \"A\" id=\"A\" order=0 label=\"A\" shape=RoundRect value=- icon=-",
+      "node \"C\" id=\"C\" order=2 label=\"C\" shape=RoundRect value=- icon=-",
+      "node \"E\" id=\"E\" order=6 label=\"E\" shape=RoundRect value=- icon=-",
+      "node \"__start_root__\" id=\"__start_root__\" order=4 label=\"\" shape=Circle value=- icon=-",
+      "orders 7",
+      "edge \"A\" \"> B\" label=\"l\" start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"C\" \">D\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"__start_root__\" \"> [*]\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"E\" \"> [*]\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "other 0",
+      "init -"
+    ],
+    "name": "state transition ->>",
+    "parse": "ok",
+    "source": "stateDiagram-v2\nA ->> B : l\nC->>D\n[*] ->> [*]\nE ->> [*]\n",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "node \"A => B\" id=\"A => B\" order=0 label=\"A => B\\u{a}---\\u{a}l\" shape=RoundRect value=- icon=-",
+      "orders 1",
+      "other 0",
+      "init -"
+    ],
+    "name": "state transition =>",
+    "parse": "ok",
+    "source": "stateDiagram-v2\nA => B : l\nC=>D\n[*] => [*]\nE => [*]\n",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "node \"- B\" id=\"- B\" order=1 label=\"- B\" shape=RoundRect value=- icon=-",
+      "node \"- [*]\" id=\"- [*]\" order=5 label=\"- [*]\" shape=RoundRect value=- icon=-",
+      "node \"-D\" id=\"-D\" order=3 label=\"-D\" shape=RoundRect value=- icon=-",
+      "node \"A\" id=\"A\" order=0 label=\"A\" shape=RoundRect value=- icon=-",
+      "node \"C\" id=\"C\" order=2 label=\"C\" shape=RoundRect value=- icon=-",
+      "node \"E\" id=\"E\" order=6 label=\"E\" shape=RoundRect value=- icon=-",
+      "node \"__start_root__\" id=\"__start_root__\" order=4 label=\"\" shape=Circle value=- icon=-",
+      "orders 7",
+      "edge \"A\" \"- B\" label=\"l\" start=- end=- directed=true arrows=true,false kinds=-,- decorations=-,- style=Solid",
+      "edge \"C\" \"-D\" label=- start=- end=- directed=true arrows=true,false kinds=-,- decorations=-,- style=Solid",
+      "edge \"__start_root__\" \"- [*]\" label=- start=- end=- directed=true arrows=true,false kinds=-,- decorations=-,- style=Solid",
+      "edge \"E\" \"- [*]\" label=- start=- end=- directed=true arrows=true,false kinds=-,- decorations=-,- style=Solid",
+      "other 0",
+      "init -"
+    ],
+    "name": "state transition <---",
+    "parse": "ok",
+    "source": "stateDiagram-v2\nA <--- B : l\nC<---D\n[*] <--- [*]\nE <--- [*]\n",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "node \"A\" id=\"A\" order=0 label=\"A\" shape=RoundRect value=- icon=-",
+      "node \"B\" id=\"B\" order=1 label=\"B\" shape=RoundRect value=- icon=-",
+      "orders 2",
+      "edge \"A\" \"B\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "other 0",
+      "init -"
+    ],
+    "name": "state header v1",
+    "parse": "ok",
+    "source": "stateDiagram\nA --> B",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "node \"A\" id=\"A\" order=0 label=\"A\" shape=RoundRect value=- icon=-",
+      "node \"B\" id=\"B\" order=1 label=\"B\" shape=RoundRect value=- icon=-",
+      "orders 2",
+      "edge \"A\" \"B\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "other 0",
+      "init -"
+    ],
+    "name": "state header direction",
+    "parse": "ok",
+    "source": "stateDiagram LR\nA --> B",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "node \"A\" id=\"A\" order=0 label=\"A\" shape=RoundRect value=- icon=-",
+      "node \"B\" id=\"B\" order=1 label=\"B\" shape=RoundRect value=- icon=-",
+      "orders 2",
+      "edge \"A\" \"B\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "other 0",
+      "init -"
+    ],
+    "name": "state header twice",
+    "parse": "ok",
+    "source": "stateDiagram-v2\nA --> B\nstateDiagram-v2 x",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "node \"A\" id=\"A\" order=0 label=\"A\" shape=RoundRect value=- icon=-",
+      "node \"B\" id=\"B\" order=1 label=\"B\" shape=RoundRect value=- icon=-",
+      "orders 2",
+      "edge \"A\" \"B\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "subgraph \"C\" label=\"C\" nodes=[\"A\",\"B\"] direction=- icon=-",
+      "other 0",
+      "init -"
+    ],
+    "name": "state direction",
+    "parse": "ok",
+    "source": "stateDiagram-v2\ndirection LR\nstate C {\ndirection TB\nA --> B\n}",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "node \"A\" id=\"A\" order=0 label=\"A\" shape=RoundRect value=- icon=-",
+      "node \"B\" id=\"B\" order=1 label=\"B\" shape=RoundRect value=- icon=-",
+      "orders 2",
+      "edge \"A\" \"B\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "other 0",
+      "init -"
+    ],
+    "name": "state direction malformed",
+    "parse": "ok",
+    "source": "stateDiagram-v2\ndirection\ndirection up\nA --> B",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "node \"A\" id=\"A\" order=1 label=\"A\" shape=RoundRect value=- icon=-",
+      "node \"B\" id=\"B\" order=3 label=\"B\" shape=RoundRect value=- icon=-",
+      "node \"C\" id=\"C\" order=4 label=\"C\" shape=RoundRect value=- icon=-",
+      "node \"__end_root__\" id=\"__end_root__\" order=2 label=\"\" shape=DoubleCircle value=- icon=-",
+      "node \"__start_root__\" id=\"__start_root__\" order=0 label=\"\" shape=Circle value=- icon=-",
+      "orders 5",
+      "edge \"__start_root__\" \"A\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"A\" \"__end_root__\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"__start_root__\" \"B\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"B\" \"__end_root__\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"__start_root__\" \"__end_root__\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"__start_root__\" \"C\" label=\"::m:::n\" start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"C\" \"__end_root__\" label=\"::p\" start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "nodeClasses \"__start_root__\" [\"k\"]",
+      "other 0",
+      "init -"
+    ],
+    "name": "state start and end",
+    "parse": "ok",
+    "source": "stateDiagram-v2\n[*] --> A\nA --> [*]\n* --> B\nB --> *\n[*] --> [*]\n[*]:::k --> C:::m:::n\nC --> [*]:::p",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "node \"First\" id=\"First\" order=1 label=\"First\" shape=RoundRect value=- icon=-",
+      "node \"Last\" id=\"Last\" order=5 label=\"Last\" shape=RoundRect value=- icon=-",
+      "node \"__end_First__\" id=\"__end_First__\" order=4 label=\"\" shape=DoubleCircle value=- icon=-",
+      "node \"__start_First__\" id=\"__start_First__\" order=2 label=\"\" shape=Circle value=- icon=-",
+      "node \"__start_root__\" id=\"__start_root__\" order=0 label=\"\" shape=Circle value=- icon=-",
+      "node \"second\" id=\"second\" order=3 label=\"second\" shape=RoundRect value=- icon=-",
+      "orders 6",
+      "edge \"__start_root__\" \"First\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"__start_First__\" \"second\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"second\" \"__end_First__\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"First\" \"Last\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "subgraph \"First\" label=\"First\" nodes=[\"__start_First__\",\"second\",\"__end_First__\"] direction=- icon=-",
+      "other 0",
+      "init -"
+    ],
+    "name": "state composite",
+    "parse": "ok",
+    "source": "stateDiagram-v2\n[*] --> First\nstate First {\n[*] --> second\nsecond --> [*]\n}\nFirst --> Last",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "node \"A\" id=\"A\" order=4 label=\"A\" shape=RoundRect value=- icon=-",
+      "node \"__start_C__\" id=\"__start_C__\" order=0 label=\"\" shape=Circle value=- icon=-",
+      "node \"x\" id=\"x\" order=1 label=\"x\" shape=RoundRect value=- icon=-",
+      "node \"y\" id=\"y\" order=2 label=\"y\" shape=RoundRect value=- icon=-",
+      "node \"z\" id=\"z\" order=3 label=\"z\" shape=RoundRect value=- icon=-",
+      "orders 5",
+      "edge \"__start_C__\" \"x\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"y\" \"x\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"z\" \"y\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"A\" \"z\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "subgraph \"A\" label=\"A\" nodes=[\"__start_C__\",\"x\",\"y\",\"z\"] direction=- icon=-",
+      "subgraph \"B\" label=\"B\" nodes=[\"__start_C__\",\"x\",\"y\"] direction=- icon=-",
+      "subgraph \"C\" label=\"C\" nodes=[\"__start_C__\",\"x\"] direction=- icon=-",
+      "other 0",
+      "init -"
+    ],
+    "name": "state nested composites",
+    "parse": "ok",
+    "source": "stateDiagram-v2\nstate A {\nstate B {\nstate C {\n[*] --> x\n}\ny --> x\n}\nz --> y\n}\nA --> z",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "node \"x\" id=\"x\" order=0 label=\"x\" shape=RoundRect value=- icon=-",
+      "node \"y\" id=\"y\" order=1 label=\"y\" shape=RoundRect value=- icon=-",
+      "node \"z\" id=\"z\" order=2 label=\"z\" shape=RoundRect value=- icon=-",
+      "orders 3",
+      "edge \"x\" \"y\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"y\" \"z\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "subgraph \"A\" label=\"A\" nodes=[\"x\",\"y\"] direction=- icon=-",
+      "subgraph \"B\" label=\"B\" nodes=[\"y\",\"z\",\"x\"] direction=- icon=-",
+      "other 0",
+      "init -"
+    ],
+    "name": "state node in two composites",
+    "parse": "ok",
+    "source": "stateDiagram-v2\nstate A {\nx --> y\n}\nstate B {\ny --> z\nx\nstate x\n}",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "node \"__end_A__\" id=\"__end_A__\" order=3 label=\"\" shape=ForkJoin value=- icon=-",
+      "node \"__start_A__\" id=\"__start_A__\" order=0 label=\"\" shape=ForkJoin value=- icon=-",
+      "node \"x\" id=\"x\" order=1 label=\"x\" shape=RoundRect value=- icon=-",
+      "node \"y\" id=\"y\" order=2 label=\"y\" shape=RoundRect value=- icon=-",
+      "orders 4",
+      "edge \"__start_A__\" \"x\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"__start_A__\" \"y\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"x\" \"__end_A__\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"y\" \"__end_A__\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "subgraph \"A\" label=\"A\" nodes=[\"__start_A__\",\"x\"] direction=- icon=-",
+      "subgraph \"A\" label=\"A\" nodes=[\"__start_A__\",\"y\",\"x\",\"__end_A__\"] direction=- icon=-",
+      "other 0",
+      "init -"
+    ],
+    "name": "state composite reopened",
+    "parse": "ok",
+    "source": "stateDiagram-v2\nstate A {\n[*] --> x\n}\nstate A {\n[*] --> y\nx --> [*]\ny --> [*]\n}",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "node \"__start_root__\" id=\"__start_root__\" order=0 label=\"\" shape=Circle value=- icon=-",
+      "node \"root\" id=\"root\" order=3 label=\"root\" shape=RoundRect value=- icon=-",
+      "node \"x\" id=\"x\" order=1 label=\"x\" shape=RoundRect value=- icon=-",
+      "node \"y\" id=\"y\" order=2 label=\"y\" shape=RoundRect value=- icon=-",
+      "orders 4",
+      "edge \"__start_root__\" \"x\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"__start_root__\" \"y\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"__start_root__\" \"root\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "subgraph \"root\" label=\"root\" nodes=[\"__start_root__\",\"x\",\"y\"] direction=- icon=-",
+      "other 0",
+      "init -"
+    ],
+    "name": "state composite named root",
+    "parse": "ok",
+    "source": "stateDiagram-v2\nstate root {\n[*] --> x\n[*] --> y\n}\n[*] --> root",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "node \"L\" id=\"L\" order=5 label=\"Long name\" shape=RoundRect value=- icon=-",
+      "node \"__start_L__\" id=\"__start_L__\" order=0 label=\"\" shape=Circle value=- icon=-",
+      "node \"__start_root__\" id=\"__start_root__\" order=2 label=\"\" shape=Circle value=- icon=-",
+      "node \"id\" id=\"id\" order=6 label=\"Label\" shape=RoundRect value=- icon=-",
+      "node \"x\" id=\"x\" order=1 label=\"x\" shape=RoundRect value=- icon=-",
+      "node \"y\" id=\"y\" order=3 label=\"y\" shape=RoundRect value=- icon=-",
+      "node \"z\" id=\"z\" order=4 label=\"z\" shape=RoundRect value=- icon=-",
+      "orders 7",
+      "edge \"__start_L__\" \"x\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"__start_root__\" \"y\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"L\" \"id\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "subgraph \"L\" label=\"Long name\" nodes=[\"__start_L__\",\"x\"] direction=- icon=-",
+      "subgraph - label=\"No id\" nodes=[\"__start_root__\",\"y\"] direction=- icon=-",
+      "subgraph \"id\" label=\"Label\" nodes=[\"z\"] direction=- icon=-",
+      "other 0",
+      "init -"
+    ],
+    "name": "state composite label",
+    "parse": "ok",
+    "source": "stateDiagram-v2\nstate \"Long name\" as L {\n[*] --> x\n}\nstate \"No id\" {\n[*] --> y\n}\nstate id as Label {\nz\nstate z\n}\nL --> id",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "node \"x\" id=\"x\" order=0 label=\"x\" shape=RoundRect value=- icon=-",
+      "node \"y\" id=\"y\" order=1 label=\"y\" shape=RoundRect value=- icon=-",
+      "node \"z\" id=\"z\" order=2 label=\"z\" shape=RoundRect value=- icon=-",
+      "orders 3",
+      "edge \"x\" \"y\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"x\" \"z\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "subgraph - label=\"l\" nodes=[\"x\",\"z\"] direction=- icon=-",
+      "subgraph - label=\"l\" nodes=[] direction=- icon=-",
+      "subgraph \"as b\" label=\"as b\" nodes=[] direction=- icon=-",
+      "subgraph \"state\" label=\"state\" nodes=[] direction=- icon=-",
+      "subgraph \"a as\" label=\"a as\" nodes=[] direction=- icon=-",
+      "other 0",
+      "init -"
+    ],
+    "name": "state composite label malformed",
+    "parse": "ok",
+    "source": "stateDiagram-v2\nstate \"open {\nx --> y\n}\nstate \"l\" as {\nx --> z\n}\nstate \"l\" as  {\nstate  as b {\nstate {\nstate a as {\n}",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "node \"__start_\\\"b\\\"__\" id=\"__start_\\\"b\\\"__\" order=2 label=\"\" shape=ForkJoin value=- icon=-",
+      "node \"q\" id=\"q\" order=3 label=\"q\" shape=RoundRect value=- icon=-",
+      "node \"r\" id=\"r\" order=4 label=\"r\" shape=RoundRect value=- icon=-",
+      "node \"x\" id=\"x\" order=0 label=\"x\" shape=RoundRect value=- icon=-",
+      "node \"y\" id=\"y\" order=1 label=\"y\" shape=RoundRect value=- icon=-",
+      "orders 5",
+      "edge \"x\" \"y\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"__start_\\\"b\\\"__\" \"q\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"__start_\\\"b\\\"__\" \"r\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "subgraph \"a\" label=\"a\" nodes=[\"x\",\"y\"] direction=- icon=-",
+      "subgraph \"a\" label=\"L\" nodes=[] direction=- icon=-",
+      "subgraph \"\\\"b\\\"\" label=\"a\" nodes=[\"__start_\\\"b\\\"__\",\"q\",\"r\"] direction=- icon=-",
+      "other 0",
+      "init -"
+    ],
+    "name": "state composite quoted ids",
+    "parse": "ok",
+    "source": "stateDiagram-v2\nstate 'a' {\nx --> y\n}\nstate a as \"L\" {\n}\nstate \"a\" as \"b\" {\n[*] --> q\n[*] --> r\n}",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "node \"A\" id=\"A\" order=0 label=\"A\" shape=RoundRect value=- icon=-",
+      "node \"B\" id=\"B\" order=1 label=\"B\" shape=RoundRect value=- icon=-",
+      "node \"C\" id=\"C\" order=4 label=\"C\" shape=RoundRect value=- icon=-",
+      "node \"x\" id=\"x\" order=2 label=\"x\" shape=RoundRect value=- icon=-",
+      "node \"y\" id=\"y\" order=3 label=\"y\" shape=RoundRect value=- icon=-",
+      "orders 5",
+      "edge \"A\" \"B\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"x\" \"y\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"A\" \"C\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "subgraph \"A\" label=\"A\" nodes=[\"x\",\"y\"] direction=- icon=-",
+      "other 0",
+      "init -"
+    ],
+    "name": "state composite after transitions",
+    "parse": "ok",
+    "source": "stateDiagram-v2\nA --> B\nstate A {\nx --> y\n}\nA --> C\nstate A",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "node \"__start_A__\" id=\"__start_A__\" order=0 label=\"\" shape=Circle value=- icon=-",
+      "node \"a\" id=\"a\" order=4 label=\"a\" shape=RoundRect value=- icon=-",
+      "node \"b\" id=\"b\" order=5 label=\"b\" shape=RoundRect value=- icon=-",
+      "node \"c\" id=\"c\" order=6 label=\"c\" shape=RoundRect value=- icon=-",
+      "node \"x\" id=\"x\" order=1 label=\"x\" shape=RoundRect value=- icon=-",
+      "node \"y\" id=\"y\" order=2 label=\"y\" shape=RoundRect value=- icon=-",
+      "node \"z\" id=\"z\" order=3 label=\"z\" shape=RoundRect value=- icon=-",
+      "orders 7",
+      "edge \"__start_A__\" \"x\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"x\" \"y\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"y\" \"z\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"x\" \"y\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"y\" \"z\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"a\" \"b\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"b\" \"c\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "subgraph \"A\" label=\"A\" nodes=[\"__start_A__\",\"x\"] direction=- icon=-",
+      "subgraph \"B\" label=\"B\" nodes=[\"x\",\"y\"] direction=- icon=-",
+      "subgraph \"C\" label=\"C\" nodes=[\"x\",\"y\",\"z\"] direction=- icon=-",
+      "subgraph \"D\" label=\"D\" nodes=[\"a\",\"b\",\"c\"] direction=- icon=-",
+      "other 0",
+      "init -"
+    ],
+    "name": "state composite one line",
+    "parse": "ok",
+    "source": "stateDiagram-v2\nstate A { [*] --> x }\nstate B { x --> y } y --> z\nstate C {x-->y;y-->z}\nstate D { a --> b\nb --> c\n}",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "node \"p\" id=\"p\" order=3 label=\"p\" shape=RoundRect value=- icon=-",
+      "node \"q\" id=\"q\" order=4 label=\"q\" shape=RoundRect value=- icon=-",
+      "node \"x\" id=\"x\" order=0 label=\"x\" shape=RoundRect value=- icon=-",
+      "node \"y\" id=\"y\" order=1 label=\"y\" shape=RoundRect value=- icon=-",
+      "node \"z }\" id=\"z }\" order=2 label=\"z }\" shape=RoundRect value=- icon=-",
+      "orders 5",
+      "edge \"x\" \"y\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"y\" \"z }\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"p\" \"q\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "subgraph \"A\" label=\"A\" nodes=[\"x\",\"y\",\"z }\",\"p\",\"q\"] direction=- icon=-",
+      "subgraph \"B\" label=\"B\" nodes=[\"x\",\"y\"] direction=- icon=-",
+      "other 0",
+      "init -"
+    ],
+    "name": "state composite nested one line",
+    "parse": "ok",
+    "source": "stateDiagram-v2\nstate A { state B { x --> y } y --> z }\np --> q",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "node \"p\" id=\"p\" order=2 label=\"p\" shape=RoundRect value=- icon=-",
+      "node \"q\" id=\"q\" order=3 label=\"q\" shape=RoundRect value=- icon=-",
+      "node \"r\" id=\"r\" order=4 label=\"r\" shape=RoundRect value=- icon=-",
+      "node \"s\" id=\"s\" order=5 label=\"s\" shape=RoundRect value=- icon=-",
+      "node \"t\" id=\"t\" order=6 label=\"t\" shape=RoundRect value=- icon=-",
+      "node \"u\" id=\"u\" order=7 label=\"u\" shape=RoundRect value=- icon=-",
+      "node \"x\" id=\"x\" order=0 label=\"x\" shape=RoundRect value=- icon=-",
+      "node \"y\" id=\"y\" order=1 label=\"y\" shape=RoundRect value=- icon=-",
+      "orders 8",
+      "edge \"x\" \"y\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"p\" \"q\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"r\" \"s\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"t\" \"u\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "subgraph \"A\" label=\"A\" nodes=[\"x\",\"y\"] direction=- icon=-",
+      "subgraph \"B\" label=\"B\" nodes=[\"p\",\"q\"] direction=- icon=-",
+      "subgraph \"C\" label=\"C\" nodes=[\"r\",\"s\"] direction=- icon=-",
+      "other 0",
+      "init -"
+    ],
+    "name": "state composites side by side",
+    "parse": "ok",
+    "source": "stateDiagram-v2\nstate A { x --> y } state B { p --> q } state C { r --> s }\nt --> u",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "node \"p\" id=\"p\" order=0 label=\"p\" shape=RoundRect value=- icon=-",
+      "node \"q\" id=\"q\" order=1 label=\"q\" shape=RoundRect value=- icon=-",
+      "node \"r\" id=\"r\" order=4 label=\"r\" shape=RoundRect value=- icon=-",
+      "node \"s\" id=\"s\" order=5 label=\"s\" shape=RoundRect value=- icon=-",
+      "node \"t\" id=\"t\" order=2 label=\"t\" shape=RoundRect value=- icon=-",
+      "node \"u\" id=\"u\" order=3 label=\"u\" shape=RoundRect value=- icon=-",
+      "node \"v\" id=\"v\" order=8 label=\"v\" shape=RoundRect value=- icon=-",
+      "node \"w\" id=\"w\" order=9 label=\"w\" shape=RoundRect value=- icon=-",
+      "node \"x\" id=\"x\" order=6 label=\"x\" shape=RoundRect value=- icon=-",
+      "node \"y\" id=\"y\" order=7 label=\"y\" shape=RoundRect value=- icon=-",
+      "orders 10",
+      "edge \"p\" \"q\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"t\" \"u\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"r\" \"s\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"x\" \"y\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"v\" \"w\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "subgraph \"A\" label=\"A\" nodes=[\"p\",\"q\",\"t\",\"u\",\"r\",\"s\",\"x\",\"y\"] direction=- icon=-",
+      "subgraph \"B\" label=\"B\" nodes=[\"t\",\"u\",\"r\",\"s\"] direction=- icon=-",
+      "other 0",
+      "init -"
+    ],
+    "name": "state composite text order",
+    "parse": "ok",
+    "source": "stateDiagram-v2\nstate A { x --> y }; p --> q; state B { r --> s }; t --> u\nv --> w",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "node \"p\" id=\"p\" order=2 label=\"p\" shape=RoundRect value=- icon=-",
+      "node \"q\" id=\"q\" order=3 label=\"q\" shape=RoundRect value=- icon=-",
+      "node \"r\" id=\"r\" order=4 label=\"r\" shape=RoundRect value=- icon=-",
+      "node \"s\" id=\"s\" order=5 label=\"s\" shape=RoundRect value=- icon=-",
+      "node \"x\" id=\"x\" order=0 label=\"x\" shape=RoundRect value=- icon=-",
+      "node \"y\" id=\"y\" order=1 label=\"y\" shape=RoundRect value=- icon=-",
+      "orders 6",
+      "edge \"x\" \"y\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"p\" \"q\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"r\" \"s\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "subgraph \"A\" label=\"A\" nodes=[\"x\",\"y\",\"p\",\"q\",\"r\",\"s\"] direction=- icon=-",
+      "subgraph \"C\" label=\"C\" nodes=[\"x\",\"y\",\"p\",\"q\",\"r\",\"s\"] direction=- icon=-",
+      "subgraph \"B\" label=\"B\" nodes=[\"p\",\"q\",\"r\",\"s\"] direction=- icon=-",
+      "other 0",
+      "init -"
+    ],
+    "name": "state composite semicolons inside",
+    "parse": "ok",
+    "source": "stateDiagram-v2\nstate A { x --> y; state B { p --> q; r --> s }; z }; state C { m",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "node \"\\\"e\" id=\"\\\"e\" order=2 label=\"\\\"e\" shape=RoundRect value=- icon=-",
+      "node \"x\" id=\"x\" order=0 label=\"x\\u{a}---\\u{a}\\\"\" shape=RoundRect value=- icon=-",
+      "node \"y\" id=\"y\" order=1 label=\"y\" shape=RoundRect value=- icon=-",
+      "orders 3",
+      "edge \"x\" \"y\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "subgraph \"d\" label=\"d\" nodes=[\"\\\"e\"] direction=- icon=-",
+      "subgraph \"h\" label=\"h\" nodes=[\"x\"] direction=- icon=-",
+      "other 0",
+      "init -"
+    ],
+    "name": "state composite brace in quotes",
+    "parse": "ok",
+    "source": "stateDiagram-v2\nstate \"a{b\" as c {\nx --> y\n}\nstate d { state \"e}f\" as g }\nstate h { x : \"}\" }",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "node \"p\" id=\"p\" order=2 label=\"p\" shape=RoundRect value=- icon=-",
+      "node \"q\" id=\"q\" order=3 label=\"q\" shape=RoundRect value=- icon=-",
+      "node \"x\" id=\"x\" order=0 label=\"x\" shape=RoundRect value=- icon=-",
+      "node \"y\" id=\"y\" order=1 label=\"y\" shape=RoundRect value=- icon=-",
+      "orders 4",
+      "edge \"x\" \"y\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"p\" \"q\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "subgraph \"A\" label=\"A\" nodes=[\"x\",\"y\",\"p\",\"q\"] direction=- icon=-",
+      "other 0",
+      "init -"
+    ],
+    "name": "state composite unclosed",
+    "parse": "ok",
+    "source": "stateDiagram-v2\nstate A {\nx --> y\n--\np --> q",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "orders 0",
+      "subgraph \"A\" label=\"A\" nodes=[] direction=- icon=-",
+      "subgraph \"B\" label=\"B\" nodes=[] direction=- icon=-",
+      "subgraph \"C\" label=\"C\" nodes=[] direction=- icon=-",
+      "other 0",
+      "init -"
+    ],
+    "name": "state composite empty",
+    "parse": "ok",
+    "source": "stateDiagram-v2\nstate A {\n}\nstate B {}\nstate C { }",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "node \"A\" id=\"A\" order=0 label=\"A\" shape=RoundRect value=- icon=-",
+      "node \"B\" id=\"B\" order=1 label=\"B\" shape=RoundRect value=- icon=-",
+      "orders 2",
+      "edge \"A\" \"B\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "subgraph \"A\" label=\"A\" nodes=[] direction=- icon=-",
+      "other 0",
+      "init -"
+    ],
+    "name": "state stray braces",
+    "parse": "ok",
+    "source": "stateDiagram-v2\n}\n--\nA --> B\n}\n} }\nstate A { } } }\n{",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "node \"A\" id=\"A\" order=4 label=\"A\" shape=RoundRect value=- icon=-",
+      "node \"B\" id=\"B\" order=5 label=\"B\" shape=RoundRect value=- icon=-",
+      "node \"__start_A__\" id=\"__start_A__\" order=0 label=\"\" shape=ForkJoin value=- icon=-",
+      "node \"x\" id=\"x\" order=1 label=\"x\" shape=RoundRect value=- icon=-",
+      "node \"y\" id=\"y\" order=2 label=\"y\" shape=RoundRect value=- icon=-",
+      "node \"z\" id=\"z\" order=3 label=\"z\" shape=RoundRect value=- icon=-",
+      "orders 6",
+      "edge \"__start_A__\" \"x\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"__start_A__\" \"y\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"z\" \"x\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"A\" \"B\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "subgraph \"A\" label=\"A\" nodes=[\"__start_A__\",\"x\",\"y\",\"z\"] direction=- icon=-",
+      "subgraph \"__region_0__\" label=\"\" nodes=[\"__start_A__\",\"x\"] direction=- icon=-",
+      "subgraph \"__region_1__\" label=\"\" nodes=[\"y\"] direction=- icon=-",
+      "subgraph \"__region_2__\" label=\"\" nodes=[\"z\"] direction=- icon=-",
+      "subgraphStyle \"__region_0__\" fill=\"none\" stroke=\"none\" text=- width=00000000 dash=- line=-",
+      "subgraphStyle \"__region_1__\" fill=\"none\" stroke=\"none\" text=- width=00000000 dash=- line=-",
+      "subgraphStyle \"__region_2__\" fill=\"none\" stroke=\"none\" text=- width=00000000 dash=- line=-",
+      "other 0",
+      "init -"
+    ],
+    "name": "state concurrency",
+    "parse": "ok",
+    "source": "stateDiagram-v2\nstate A {\n[*] --> x\n--\n[*] --> y\n--\nz --> x\n}\nA --> B",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "node \"p\" id=\"p\" order=2 label=\"p\" shape=RoundRect value=- icon=-",
+      "node \"q\" id=\"q\" order=3 label=\"q\" shape=RoundRect value=- icon=-",
+      "node \"r\" id=\"r\" order=4 label=\"r\" shape=RoundRect value=- icon=-",
+      "node \"s\" id=\"s\" order=5 label=\"s\" shape=RoundRect value=- icon=-",
+      "node \"x\" id=\"x\" order=0 label=\"x\" shape=RoundRect value=- icon=-",
+      "node \"y\" id=\"y\" order=1 label=\"y\" shape=RoundRect value=- icon=-",
+      "orders 6",
+      "edge \"x\" \"y\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"p\" \"q\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"r\" \"s\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "subgraph \"A\" label=\"A\" nodes=[\"x\",\"y\"] direction=- icon=-",
+      "subgraph \"B\" label=\"B\" nodes=[] direction=- icon=-",
+      "subgraph \"C\" label=\"C\" nodes=[\"p\",\"q\",\"r\",\"s\"] direction=- icon=-",
+      "subgraph \"__region_0__\" label=\"\" nodes=[\"p\",\"q\"] direction=- icon=-",
+      "subgraph \"__region_1__\" label=\"\" nodes=[\"r\",\"s\"] direction=- icon=-",
+      "subgraphStyle \"__region_0__\" fill=\"none\" stroke=\"none\" text=- width=00000000 dash=- line=-",
+      "subgraphStyle \"__region_1__\" fill=\"none\" stroke=\"none\" text=- width=00000000 dash=- line=-",
+      "other 0",
+      "init -"
+    ],
+    "name": "state concurrency empty regions",
+    "parse": "ok",
+    "source": "stateDiagram-v2\nstate A {\n--\n--\nx --> y\n--\n}\nstate B {\n--\nx\n}\nstate C {\n--\np --> q\n--\nr --> s\n}",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "node \"a\" id=\"a\" order=0 label=\"a\" shape=RoundRect value=- icon=-",
+      "node \"b\" id=\"b\" order=1 label=\"b\" shape=RoundRect value=- icon=-",
+      "node \"c\" id=\"c\" order=2 label=\"c\" shape=RoundRect value=- icon=-",
+      "node \"d\" id=\"d\" order=3 label=\"d\" shape=RoundRect value=- icon=-",
+      "node \"e\" id=\"e\" order=4 label=\"e\" shape=RoundRect value=- icon=-",
+      "node \"f\" id=\"f\" order=5 label=\"f\" shape=RoundRect value=- icon=-",
+      "node \"g\" id=\"g\" order=6 label=\"g\" shape=RoundRect value=- icon=-",
+      "node \"h\" id=\"h\" order=7 label=\"h\" shape=RoundRect value=- icon=-",
+      "node \"i\" id=\"i\" order=8 label=\"i\" shape=RoundRect value=- icon=-",
+      "orders 9",
+      "edge \"a\" \"b\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"c\" \"d\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"e\" \"c\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"f\" \"c\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"h\" \"i\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "subgraph \"A\" label=\"A\" nodes=[\"a\",\"b\",\"c\",\"d\",\"e\",\"f\",\"g\"] direction=- icon=-",
+      "subgraph \"B\" label=\"B\" nodes=[\"c\",\"d\",\"e\"] direction=- icon=-",
+      "subgraph \"__region_0__\" label=\"\" nodes=[\"c\",\"d\"] direction=- icon=-",
+      "subgraph \"__region_1__\" label=\"\" nodes=[\"e\"] direction=- icon=-",
+      "subgraph \"__region_2__\" label=\"\" nodes=[\"a\",\"b\",\"c\",\"d\",\"e\"] direction=- icon=-",
+      "subgraph \"__region_3__\" label=\"\" nodes=[\"f\",\"g\"] direction=- icon=-",
+      "subgraphStyle \"__region_0__\" fill=\"none\" stroke=\"none\" text=- width=00000000 dash=- line=-",
+      "subgraphStyle \"__region_1__\" fill=\"none\" stroke=\"none\" text=- width=00000000 dash=- line=-",
+      "subgraphStyle \"__region_2__\" fill=\"none\" stroke=\"none\" text=- width=00000000 dash=- line=-",
+      "subgraphStyle \"__region_3__\" fill=\"none\" stroke=\"none\" text=- width=00000000 dash=- line=-",
+      "other 0",
+      "init -"
+    ],
+    "name": "state concurrency nested",
+    "parse": "ok",
+    "source": "stateDiagram-v2\nstate A {\na --> b\nstate B {\nc --> d\n--\ne --> c\n}\n--\nf --> c\nstate g\n}\n--\nh --> i",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "node \"a\" id=\"a\" order=0 label=\"a\" shape=RoundRect value=- icon=-",
+      "node \"b\" id=\"b\" order=1 label=\"b\" shape=RoundRect value=- icon=-",
+      "orders 2",
+      "subgraph \"A\" label=\"A\" nodes=[\"a\",\"b\"] direction=- icon=-",
+      "subgraph \"__region_0__\" label=\"\" nodes=[\"a\"] direction=- icon=-",
+      "subgraph \"__region_1__\" label=\"\" nodes=[\"b\"] direction=- icon=-",
+      "nodeStyle \"__region_0__\" fill=\"#fff\" stroke=- text=- width=- dash=- line=-",
+      "nodeStyle \"__region_1__\" fill=\"#000\" stroke=- text=- width=- dash=- line=-",
+      "subgraphStyle \"__region_0__\" fill=\"none\" stroke=\"none\" text=- width=00000000 dash=- line=-",
+      "subgraphStyle \"__region_1__\" fill=\"#000\" stroke=- text=- width=- dash=- line=-",
+      "other 0",
+      "init -"
+    ],
+    "name": "state concurrency style",
+    "parse": "ok",
+    "source": "stateDiagram-v2\nstyle __region_0__ fill:#fff\nstate A {\na\nstate a\n--\nstate b\n}\nstyle __region_1__ fill:#000",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "node \"A\" id=\"A\" order=2 label=\"A\" shape=RoundRect value=- icon=-",
+      "node \"B\" id=\"B\" order=3 label=\"B\" shape=RoundRect value=- icon=-",
+      "node \"__end_root__\" id=\"__end_root__\" order=5 label=\"\" shape=DoubleCircle value=- icon=-",
+      "node \"__start_root__\" id=\"__start_root__\" order=1 label=\"\" shape=Circle value=- icon=-",
+      "node \"f\" id=\"f\" order=0 label=\"\" shape=ForkJoin value=- icon=-",
+      "node \"j\" id=\"j\" order=4 label=\"\" shape=ForkJoin value=- icon=-",
+      "orders 6",
+      "edge \"__start_root__\" \"f\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"f\" \"A\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"f\" \"B\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"A\" \"j\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"B\" \"j\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"j\" \"__end_root__\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "other 0",
+      "init -"
+    ],
+    "name": "state fork join",
+    "parse": "ok",
+    "source": "stateDiagram-v2\nstate f <<fork>>\n[*] --> f\nf --> A\nf --> B\nstate j <<join>>\nA --> j\nB --> j\nj --> [*]",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "node \"f\" id=\"f\" order=2 label=\"f\" shape=RoundRect value=- icon=-",
+      "node \"f [[fork]]\" id=\"f [[fork]]\" order=0 label=\"f [[fork]]\" shape=RoundRect value=- icon=-",
+      "node \"j\" id=\"j\" order=3 label=\"j\" shape=RoundRect value=- icon=-",
+      "node \"j [[join]]\" id=\"j [[join]]\" order=1 label=\"j [[join]]\" shape=RoundRect value=- icon=-",
+      "orders 4",
+      "edge \"f\" \"j\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "other 0",
+      "init -"
+    ],
+    "name": "state fork join brackets",
+    "parse": "ok",
+    "source": "stateDiagram-v2\nstate f [[fork]]\nstate j [[join]]\nf --> j",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "node \"f\" id=\"f\" order=0 label=\"\\u{a}---\\u{a}text\" shape=RoundRect value=- icon=-",
+      "node \"g\" id=\"g\" order=1 label=\"g\\u{a}---\\u{a}\" shape=ForkJoin value=- icon=-",
+      "node \"h\" id=\"h\" order=2 label=\"\" shape=ForkJoin value=- icon=-",
+      "orders 3",
+      "edge \"h\" \"f\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "other 0",
+      "init -"
+    ],
+    "name": "state fork described",
+    "parse": "ok",
+    "source": "stateDiagram-v2\nstate f <<fork>>\nf : text\nstate g <<fork>> : text\nstate \"L\" as h <<join>>\nh --> f\nstate f\nstate f as k <<choice>>",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "node \"A\" id=\"A\" order=5 label=\"A\" shape=RoundRect value=- icon=-",
+      "node \"B\" id=\"B\" order=6 label=\"B\" shape=RoundRect value=- icon=-",
+      "node \"__end_A__\" id=\"__end_A__\" order=3 label=\"\" shape=ForkJoin value=- icon=-",
+      "node \"__end_root__\" id=\"__end_root__\" order=7 label=\"\" shape=DoubleCircle value=- icon=-",
+      "node \"__start_A__\" id=\"__start_A__\" order=0 label=\"\" shape=ForkJoin value=- icon=-",
+      "node \"__start_root__\" id=\"__start_root__\" order=4 label=\"\" shape=Circle value=- icon=-",
+      "node \"x\" id=\"x\" order=1 label=\"x\" shape=RoundRect value=- icon=-",
+      "node \"y\" id=\"y\" order=2 label=\"y\" shape=RoundRect value=- icon=-",
+      "orders 8",
+      "edge \"__start_A__\" \"x\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"__start_A__\" \"y\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"x\" \"__end_A__\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"y\" \"__end_A__\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"__start_root__\" \"A\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"__start_root__\" \"B\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"B\" \"__end_root__\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"A\" \"__end_root__\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "subgraph \"A\" label=\"A\" nodes=[\"__start_A__\",\"x\",\"y\",\"__end_A__\"] direction=- icon=-",
+      "other 0",
+      "init -"
+    ],
+    "name": "state fork by many starts",
+    "parse": "ok",
+    "source": "stateDiagram-v2\nstate A {\n[*] --> x\n[*] --> y\nx --> [*]\ny --> [*]\n}\n[*] --> A\n[*] --> B\nB --> [*]\nA --> [*]",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "node \"__end_root__\" id=\"__end_root__\" order=3 label=\"\" shape=DoubleCircle value=- icon=-",
+      "node \"__start_A__\" id=\"__start_A__\" order=0 label=\"\" shape=ForkJoin value=- icon=-",
+      "node \"__start_root__\" id=\"__start_root__\" order=4 label=\"\" shape=RoundRect value=- icon=-",
+      "node \"x\" id=\"x\" order=1 label=\"x\" shape=RoundRect value=- icon=-",
+      "node \"y\" id=\"y\" order=2 label=\"y\" shape=RoundRect value=- icon=-",
+      "orders 5",
+      "edge \"__start_A__\" \"x\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"__start_A__\" \"y\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"x\" \"__end_root__\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"__end_root__\" \"__end_root__\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"__start_root__\" \"__start_root__\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "subgraph \"A\" label=\"A\" nodes=[\"__start_A__\",\"x\",\"y\"] direction=- icon=-",
+      "other 0",
+      "init -"
+    ],
+    "name": "state pseudo ids by name",
+    "parse": "ok",
+    "source": "stateDiagram-v2\nstate A {\n[*] --> x\n__start_A__ --> y\n}\nx --> __end_root__\nstate \"n\" as __start_A__\n__end_root__ --> [*]\n[*] --> __start_root__",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "node \"__end_root__\" id=\"__end_root__\" order=0 label=\"\" shape=DoubleCircle value=- icon=-",
+      "node \"__start_root__\" id=\"__start_root__\" order=1 label=\"\" shape=Circle value=- icon=-",
+      "node \"z\" id=\"z\" order=2 label=\"z\" shape=RoundRect value=- icon=-",
+      "orders 3",
+      "edge \"__end_root__\" \"__end_root__\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"__start_root__\" \"z\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "other 0",
+      "init -"
+    ],
+    "name": "state pseudo ids first",
+    "parse": "ok",
+    "source": "stateDiagram-v2\n__end_root__ --> [*]\n__start_root__ : text\n[*] --> z",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "node \"A\" id=\"A\" order=1 label=\"A\" shape=RoundRect value=- icon=-",
+      "node \"B\" id=\"B\" order=2 label=\"B\" shape=RoundRect value=- icon=-",
+      "node \"C\" id=\"C\" order=3 label=\"C\" shape=RoundRect value=- icon=-",
+      "node \"c\" id=\"c\" order=0 label=\"c\" shape=RoundRect value=- icon=-",
+      "node \"d\" id=\"d\" order=4 label=\"d\" shape=Diamond value=- icon=-",
+      "node \"e\" id=\"e\" order=5 label=\"e\" shape=RoundRect value=- icon=-",
+      "orders 6",
+      "edge \"A\" \"c\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"c\" \"B\" label=\"if n < 0\" start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"c\" \"C\" label=\"if n >= 0\" start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "other 0",
+      "init -"
+    ],
+    "name": "state choice",
+    "parse": "ok",
+    "source": "stateDiagram-v2\nstate c <<choice>>\nA --> c\nc --> B : if n < 0\nc --> C: if n >= 0\nstate d << CHOICE >>\nstate e <<other>>\nstate c",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "node \"a\" id=\"a\" order=0 label=\"a\" shape=Diamond value=- icon=-",
+      "node \"b c\" id=\"b c\" order=1 label=\"b c\" shape=Diamond value=- icon=-",
+      "node \"d <<choice\" id=\"d <<choice\" order=2 label=\"d <<choice\" shape=RoundRect value=- icon=-",
+      "node \"f\" id=\"f\" order=4 label=\"f\" shape=RoundRect value=- icon=-",
+      "node \"g >> h\" id=\"g >> h\" order=5 label=\"\" shape=ForkJoin value=- icon=-",
+      "node \"state e\" id=\"state e\" order=3 label=\"state e\" shape=RoundRect value=- icon=-",
+      "node \"x\" id=\"x\" order=6 label=\"x\" shape=RoundRect value=- icon=-",
+      "node \"y\" id=\"y\" order=7 label=\"y\" shape=RoundRect value=- icon=-",
+      "orders 8",
+      "edge \"state e\" \"f\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"x\" \"y\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "subgraph \"i\" label=\"i\" nodes=[\"x\",\"y\"] direction=- icon=-",
+      "other 0",
+      "init -"
+    ],
+    "name": "state stereotype positions",
+    "parse": "ok",
+    "source": "stateDiagram-v2\nstate <<choice>> a\nstate <<choice>>\nstate b <<choice>> c\nstate d <<choice\nstate e <<choice>> --> f\nstate g >> h <<fork>>\n<<choice>>\nstate i <<fork>> {\nx --> y\n}",
+    "strict": "unexpected token '<<choice>>' at 8:1; expected node identifier",
+    "validate": "unexpected token '<<choice>>' at 8:1; expected node identifier"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "node \"b\" id=\"b\" order=0 label=\"b\" shape=RoundRect value=- icon=-",
+      "node \"d\" id=\"d\" order=3 label=\"d\" shape=RoundRect value=- icon=-",
+      "node \"x\" id=\"x\" order=1 label=\"x\" shape=RoundRect value=- icon=-",
+      "node \"y\" id=\"y\" order=2 label=\"y\" shape=RoundRect value=- icon=-",
+      "orders 4",
+      "edge \"x\" \"y\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "subgraph \"A\" label=\"A\" nodes=[\"b\"] direction=- icon=-",
+      "subgraph \"C\" label=\"C\" nodes=[\"x\",\"y\",\"d\"] direction=- icon=-",
+      "other 0",
+      "init -"
+    ],
+    "name": "state stereotype in body",
+    "parse": "ok",
+    "source": "stateDiagram-v2\nstate A { state b <<choice>> }\nstate C { x --> y ; state d <<fork>> }",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "node \"A\" id=\"A\" order=0 label=\"T\\u{a}---\\u{a}one\\u{a}two\\u{a}three\\u{a}quoted\" shape=RoundRect value=- icon=-",
+      "node \"B\" id=\"B\" order=1 label=\"B\\u{a}---\\u{a}x\" shape=RoundRect value=- icon=-",
+      "node \"C\" id=\"C\" order=2 label=\"C\\u{a}---\\u{a}y : z\" shape=RoundRect value=- icon=-",
+      "node \"F\" id=\"F\" order=3 label=\"F\\u{a}---\\u{a}g\" shape=RoundRect value=- icon=-",
+      "node \"H\" id=\"H\" order=4 label=\"H\\u{a}---\\u{a}i\" shape=RoundRect value=- icon=-",
+      "orders 5",
+      "nodeClasses \"F\" [\"k\"]",
+      "nodeClasses \"H\" [\"k\"]",
+      "other 0",
+      "init -"
+    ],
+    "name": "state descriptions",
+    "parse": "ok",
+    "source": "stateDiagram-v2\nA : one\nstate A : two\nstate \"T\" as A\nA : three\nA : \"quoted\"\nB:x\nstate C : y : z\nD :\n: e\nF:::k : g\nG:::k\nH ::: k : i",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "node \"A\" id=\"A\" order=0 label=\"T\\u{a}---\\u{a}one\\u{a}two\" shape=RoundRect value=- icon=-",
+      "node \"B\" id=\"B\" order=1 label=\"B\" shape=RoundRect value=- icon=-",
+      "node \"C\" id=\"C\" order=2 label=\"C\" shape=RoundRect value=- icon=-",
+      "orders 3",
+      "edge \"A\" \"B\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"A\" \"C\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "other 0",
+      "init -"
+    ],
+    "name": "state description late title",
+    "parse": "ok",
+    "source": "stateDiagram-v2\nA : one\nA --> B\nstate \"T\" as A\nA --> C\nA : two",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "orders 0",
+      "other 0",
+      "init -"
+    ],
+    "name": "state description with as",
+    "parse": "ok",
+    "source": "stateDiagram-v2\nA : known as b\nstate A as B\nstate A as B : c",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "node \"A\" id=\"A\" order=0 label=\"A\\u{a}---\\u{a}:B : c\\u{a}d\\u{a}: e\" shape=RoundRect value=- icon=-",
+      "node \"a\" id=\"a\" order=1 label=\"a\\u{a}---\\u{a}d\" shape=RoundRect value=- icon=-",
+      "orders 2",
+      "nodeClasses \"a\" [\"b\",\"c\"]",
+      "other 0",
+      "init -"
+    ],
+    "name": "state description colons",
+    "parse": "ok",
+    "source": "stateDiagram-v2\nA::B : c\nA:::: d\nA::::: e\n:::A : b\na:::b:::c : d",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "node \"\\\"u\\\" as\" id=\"\\\"u\\\" as\" order=4 label=\"\\\"u\\\" as\" shape=RoundRect value=- icon=-",
+      "node \"\\\"z\\\" b\" id=\"\\\"z\\\" b\" order=2 label=\"\\\"z\\\" b\" shape=RoundRect value=- icon=-",
+      "node \"A\" id=\"A\" order=0 label=\"Two\" shape=RoundRect value=- icon=-",
+      "node \"d\" id=\"d\" order=5 label=\"v\" shape=RoundRect value=- icon=-",
+      "node \"e\" id=\"e\" order=3 label=\"\" shape=RoundRect value=- icon=-",
+      "node \"y\" id=\"y\" order=1 label=\"x\" shape=RoundRect value=- icon=-",
+      "orders 6",
+      "nodeClasses \"A\" [\"k\",\"m\"]",
+      "other 0",
+      "init -"
+    ],
+    "name": "state alias",
+    "parse": "ok",
+    "source": "stateDiagram-v2\nstate \"One\" as A\nstate \"Two\" as A:::k:::m\nstate \"x\" As \"y\"\nstate \"z\" b\nstate \"\" as e\nstate \"u\" as \nstate \"open as c\nstate state \"v\" as d\nstate 's' as f",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "node \"A\" id=\"A\" order=0 label=\"A\" shape=RoundRect value=- icon=-",
+      "node \"B\" id=\"B\" order=3 label=\"B\" shape=RoundRect value=- icon=-",
+      "node \"C\" id=\"C\" order=4 label=\"C\" shape=RoundRect value=- icon=-",
+      "node \"D E\" id=\"D E\" order=6 label=\"D E\" shape=RoundRect value=- icon=-",
+      "node \"q\" id=\"q\" order=1 label=\"q\" shape=RoundRect value=- icon=-",
+      "node \"r\" id=\"r\" order=2 label=\"r\" shape=RoundRect value=- icon=-",
+      "node \"state\" id=\"state\" order=5 label=\"state\" shape=RoundRect value=- icon=-",
+      "orders 7",
+      "nodeClasses \"A\" [\"k\"]",
+      "other 0",
+      "init -"
+    ],
+    "name": "state simple",
+    "parse": "ok",
+    "source": "stateDiagram-v2\nstate A\nstate A:::k\nstate \"q\"\nstate 'r'\nstate  B  \nstate\nstate state C\nstate state\nstate D E\nState F\nstated G\nstate :::k\nstate \"\"",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "orders 0",
+      "other 0",
+      "init -"
+    ],
+    "name": "state bare id",
+    "parse": "ok",
+    "source": "stateDiagram-v2\nA\nB:::k\n\"C\"",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "node \"\" id=\"\" order=2 label=\"\" shape=RoundRect value=- icon=-",
+      "node \"-\" id=\"-\" order=3 label=\"-\" shape=RoundRect value=- icon=-",
+      "node \"A\" id=\"A\" order=0 label=\"A\" shape=RoundRect value=- icon=-",
+      "node \"B\" id=\"B\" order=1 label=\"B\" shape=RoundRect value=- icon=-",
+      "node \"B --> C\" id=\"B --> C\" order=4 label=\"B --> C\" shape=RoundRect value=- icon=-",
+      "node \"B b\" id=\"B b\" order=5 label=\"B b\" shape=RoundRect value=- icon=-",
+      "orders 6",
+      "edge \"A\" \"B\" label=\"a : b\" start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"A\" \"B\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"A\" \"B\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"A\" \"\" label=\"c\" start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"-\" \"B\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"A\" \"B --> C\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"A\" \"B b\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "other 0",
+      "init -"
+    ],
+    "name": "state transition labels",
+    "parse": "ok",
+    "source": "stateDiagram-v2\nA --> B : a : b\nA --> B :\nA --> B: \nA --> : c\n--> B\nA -->\nA --> B --> C\n\"A\" --> \"B b\"",
+    "strict": "unexpected token '-->' at 6:1; expected node identifier",
+    "validate": "unexpected token '-->' at 6:1; expected node identifier"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "node \"A\" id=\"A\" order=0 label=\"A\" shape=RoundRect value=- icon=-",
+      "node \"B\" id=\"B\" order=1 label=\"B\" shape=RoundRect value=- icon=-",
+      "node \"C\" id=\"C\" order=2 label=\"C\" shape=RoundRect value=- icon=-",
+      "orders 3",
+      "other 0",
+      "init -",
+      "stateNote RightOf \"A\" label=\"one\"",
+      "stateNote LeftOf \"A\" label=\"two\"",
+      "stateNote RightOf \"A\" label=\"three : four\"",
+      "stateNote RightOf \"B\" label=\"five\"",
+      "stateNote LeftOf \"C\" label=\"::k : six\""
+    ],
+    "name": "state notes",
+    "parse": "ok",
+    "source": "stateDiagram-v2\nstate A\nnote right of A: one\nnote left of A : two\nNote RIGHT OF A : three : four\nnote right of B: five\nnote left of \"C\":::k : six\nnote over A : no\nnote right of A\nmulti\nend note\nnote right of A:\nnote left of : x\nnote left of \"\": y\nnote A",
+    "strict": "unexpected token 'end' at 11:1; expected matching subgraph",
+    "validate": "unexpected token 'end' at 11:1; expected matching subgraph"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "node \"A\" id=\"A\" order=0 label=\"A\" shape=RoundRect value=- icon=-",
+      "node \"Q\" id=\"Q\" order=1 label=\"T\" shape=RoundRect value=- icon=-",
+      "orders 2",
+      "subgraph \"X\" label=\"X\" nodes=[\"A\",\"Q\"] direction=- icon=-",
+      "subgraph \"__region_0__\" label=\"\" nodes=[\"A\"] direction=- icon=-",
+      "subgraph \"__region_1__\" label=\"\" nodes=[\"Q\"] direction=- icon=-",
+      "subgraphStyle \"__region_0__\" fill=\"none\" stroke=\"none\" text=- width=00000000 dash=- line=-",
+      "subgraphStyle \"__region_1__\" fill=\"none\" stroke=\"none\" text=- width=00000000 dash=- line=-",
+      "other 0",
+      "init -",
+      "stateNote RightOf \"A\" label=\"in\"",
+      "stateNote LeftOf \"Q\" label=\"out\"",
+      "stateNote LeftOf \"Q\" label=\"again\""
+    ],
+    "name": "state notes in composite",
+    "parse": "ok",
+    "source": "stateDiagram-v2\nstate X {\nstate A\nnote right of A : in\n--\nnote left of Q : out\n}\nstate \"T\" as Q\nnote left of Q : again",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "node \"D\" id=\"D\" order=2 label=\"D\" shape=RoundRect value=- icon=-",
+      "node \"c\" id=\"c\" order=1 label=\"c\" shape=RoundRect value=- icon=-",
+      "node \"note right of A: b\" id=\"note right of A: b\" order=0 label=\"note right of A: b\" shape=RoundRect value=- icon=-",
+      "node \"note right of E\" id=\"note right of E\" order=3 label=\"note right of E\\u{a}---\\u{a}f\" shape=RoundRect value=- icon=-",
+      "orders 4",
+      "edge \"note right of A: b\" \"c\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "other 0",
+      "init -",
+      "stateNote LeftOf \"D\" label=\"<<fork>>\""
+    ],
+    "name": "state note with arrow",
+    "parse": "ok",
+    "source": "stateDiagram-v2\nnote right of A: b --> c\nnote left of D: <<fork>>\nstate note right of E : f",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "node \"A\" id=\"A\" order=1 label=\"A\" shape=RoundRect value=- icon=-",
+      "node \"B\" id=\"B\" order=2 label=\"B\" shape=RoundRect value=- icon=-",
+      "node \"linkStyle 0 stroke\" id=\"linkStyle 0 stroke\" order=0 label=\"linkStyle 0 stroke\\u{a}---\\u{a}#f00\" shape=RoundRect value=- icon=-",
+      "orders 3",
+      "edge \"A\" \"B\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "classDef \"hot\" fill=\"#f00\" stroke=\"red\" text=\"#fff\" width=40000000 dash=\"5 5\" line=-",
+      "classDef \"y\" fill=- stroke=- text=- width=- dash=- line=-",
+      "nodeClasses \"A\" [\"hot\",\"hot\",\"cold\"]",
+      "nodeClasses \"A B\" [\"hot\"]",
+      "nodeClasses \"B\" [\"hot\",\"cold\"]",
+      "nodeStyle \"A\" fill=- stroke=\"#1\" text=- width=- dash=- line=-",
+      "nodeStyle \"B\" fill=- stroke=\"#1\" text=- width=- dash=- line=-",
+      "subgraphStyle \"A\" fill=- stroke=\"#1\" text=- width=- dash=- line=-",
+      "subgraphStyle \"B\" fill=- stroke=\"#1\" text=- width=- dash=- line=-",
+      "subgraphClasses \"A\" [\"hot\",\"hot\",\"cold\"]",
+      "subgraphClasses \"A B\" [\"hot\"]",
+      "subgraphClasses \"B\" [\"hot\",\"cold\"]",
+      "other 0",
+      "init -"
+    ],
+    "name": "state styling",
+    "parse": "ok",
+    "source": "stateDiagram-v2\nclassDef hot fill:#f00,stroke-width:2px,color:#fff,stroke-dasharray:5 5,stroke:red,x:y,bad,fill:\nclassDef  spaced fill:#0f0\nclassDef none\nclass A hot\nclass A,B hot,cold\nclass A B hot\nclass C\nclass , ,\nstyle A fill:#123\nstyle A,B , stroke:#1,stroke-width:abc\nstyle A\nstyle  C fill:#1\nclassDefx y z:1\nlinkStyle 0 stroke:#f00\nA --> B",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "node \"x\" id=\"x\" order=0 label=\"x\" shape=RoundRect value=- icon=-",
+      "node \"y\" id=\"y\" order=1 label=\"y\" shape=RoundRect value=- icon=-",
+      "orders 2",
+      "edge \"x\" \"y\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "subgraph \"A\" label=\"A\" nodes=[\"x\",\"y\"] direction=- icon=-",
+      "subgraph \"B:::hot\" label=\"B:::hot\" nodes=[] direction=- icon=-",
+      "classDef \"hot\" fill=\"#f96\" stroke=- text=- width=- dash=- line=-",
+      "nodeClasses \"A\" [\"hot\"]",
+      "nodeStyle \"A\" fill=\"#eee\" stroke=- text=- width=- dash=- line=-",
+      "subgraphStyle \"A\" fill=\"#eee\" stroke=- text=- width=- dash=- line=-",
+      "subgraphClasses \"A\" [\"hot\"]",
+      "other 0",
+      "init -"
+    ],
+    "name": "state styling on composite",
+    "parse": "ok",
+    "source": "stateDiagram-v2\nstate A {\nx --> y\n}\nclass A hot\nstyle A fill:#eee\nclassDef hot fill:#f96\nstate B:::hot {\n}",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "node \"A\" id=\"A\" order=3 label=\"A\" shape=RoundRect value=- icon=-",
+      "node \"B\" id=\"B\" order=4 label=\"B\" shape=RoundRect value=- icon=-",
+      "node \"accDescr\" id=\"accDescr\" order=2 label=\"accDescr\\u{a}---\\u{a}D\" shape=RoundRect value=- icon=-",
+      "node \"accTitle\" id=\"accTitle\" order=1 label=\"accTitle\\u{a}---\\u{a}T\" shape=RoundRect value=- icon=-",
+      "node \"click A \\\"https\" id=\"click A \\\"https\" order=0 label=\"click A \\\"https\\u{a}---\\u{a}//x.y\\\"\" shape=RoundRect value=- icon=-",
+      "orders 5",
+      "edge \"A\" \"B\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "other 0",
+      "init -"
+    ],
+    "name": "state interaction",
+    "parse": "ok",
+    "source": "stateDiagram-v2\nclick A \"https://x.y\"\naccTitle: T\naccDescr: D\ntitle X\nhide empty description\nscale 350 width\nA --> B",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "node \"A\" id=\"A\" order=0 label=\"A\\u{a}---\\u{a}%% f\" shape=RoundRect value=- icon=-",
+      "node \"B\" id=\"B\" order=1 label=\"B\" shape=RoundRect value=- icon=-",
+      "orders 2",
+      "edge \"A\" \"B\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "other 0",
+      "init {\"theme\":\"dark\"}"
+    ],
+    "name": "state comments",
+    "parse": "ok",
+    "source": "%% c\nstateDiagram-v2\nA --> B %% d\n%% e\nA : \"%% f\"\n%%{init: {\"theme\":\"dark\"}}%%",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "node \"A\" id=\"A\" order=0 label=\"A\" shape=RoundRect value=- icon=-",
+      "node \"B\" id=\"B\" order=1 label=\"B\" shape=RoundRect value=- icon=-",
+      "orders 2",
+      "edge \"A\" \"B\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "other 0",
+      "init -"
+    ],
+    "name": "state front matter",
+    "parse": "ok",
+    "source": "---\ntitle: T\n---\nstateDiagram-v2\nA --> B",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "node \"A\" id=\"A\" order=0 label=\"A\" shape=RoundRect value=- icon=-",
+      "node \"B\" id=\"B\" order=1 label=\"B\" shape=RoundRect value=- icon=-",
+      "node \"C\" id=\"C\" order=2 label=\"C\" shape=RoundRect value=- icon=-",
+      "node \"D\" id=\"D\" order=3 label=\"D\" shape=RoundRect value=- icon=-",
+      "node \"E\" id=\"E\" order=4 label=\"E\\u{a}---\\u{a}x\" shape=RoundRect value=- icon=-",
+      "orders 5",
+      "edge \"A\" \"B\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"B\" \"C\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "other 0",
+      "init -"
+    ],
+    "name": "state semicolons",
+    "parse": "ok",
+    "source": "stateDiagram-v2\nA --> B; B --> C;; state D ; E : x;y",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "node \"A\" id=\"A\" order=0 label=\"A\\u{a}---\\u{a}\\\\\\\"x\" shape=RoundRect value=- icon=-",
+      "node \"B\" id=\"B\" order=1 label=\"B\\u{a}---\\u{a}x; y\" shape=RoundRect value=- icon=-",
+      "node \"C\" id=\"C\" order=2 label=\"C\\u{a}---\\u{a}\\\\; z\" shape=RoundRect value=- icon=-",
+      "node \"D\" id=\"D\" order=3 label=\"D\\u{a}---\\u{a}(a; b)\" shape=RoundRect value=- icon=-",
+      "orders 4",
+      "other 0",
+      "init -"
+    ],
+    "name": "state escapes",
+    "parse": "ok",
+    "source": "stateDiagram-v2\nA : \\\"x; y\nB : \"x; y\"\nC : \\; z\nD : (a; b)",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "node \"e\\u{301}\" id=\"e\\u{301}\" order=2 label=\"e\\u{301}\" shape=RoundRect value=- icon=-",
+      "node \"q\" id=\"q\" order=6 label=\"q\" shape=RoundRect value=- icon=-",
+      "node \"x\" id=\"x\" order=4 label=\"x\" shape=RoundRect value=- icon=-",
+      "node \"y\" id=\"y\" order=5 label=\"y\" shape=RoundRect value=- icon=-",
+      "node \"\\u{dc}\" id=\"\\u{dc}\" order=0 label=\"Zustand \\u{fc}\" shape=RoundRect value=- icon=-",
+      "node \"\\u{65e5}\\u{672c}\" id=\"\\u{65e5}\\u{672c}\" order=1 label=\"\\u{65e5}\\u{672c}\" shape=RoundRect value=- icon=-",
+      "node \"\\u{1f469}\\u{200d}\\u{1f469}\\u{200d}\\u{1f467}\" id=\"\\u{1f469}\\u{200d}\\u{1f469}\\u{200d}\\u{1f467}\" order=3 label=\"\\u{1f469}\\u{200d}\\u{1f469}\\u{200d}\\u{1f467}\" shape=RoundRect value=- icon=-",
+      "orders 7",
+      "edge \"\\u{dc}\" \"\\u{65e5}\\u{672c}\" label=\"\\u{e9}\" start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"e\\u{301}\" \"\\u{1f469}\\u{200d}\\u{1f469}\\u{200d}\\u{1f467}\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"x\" \"y\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "other 0",
+      "init -"
+    ],
+    "name": "state unicode",
+    "parse": "ok",
+    "source": "stateDiagram-v2\nstate \"Zustand ü\" as Ü\nÜ --> 日本 : é\né --> 👩‍👩‍👧\n x  --> y\nstate   q",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "node \"x\" id=\"x\" order=0 label=\"x\" shape=RoundRect value=- icon=-",
+      "node \"y\" id=\"y\" order=1 label=\"y\" shape=RoundRect value=- icon=-",
+      "orders 2",
+      "edge \"x\" \"y\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "subgraph \"A\" label=\"A\" nodes=[\"x\",\"y\"] direction=- icon=-",
+      "other 0",
+      "init -"
+    ],
+    "name": "state crlf",
+    "parse": "ok",
+    "source": "stateDiagram-v2\r\nstate A {\r\nx --> y\r\n}\r\n",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "orders 0",
+      "other 0",
+      "init -"
+    ],
+    "name": "state empty",
+    "parse": "ok",
+    "source": "stateDiagram-v2",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "node \"A\" id=\"A\" order=0 label=\"A\" shape=RoundRect value=- icon=-",
+      "orders 1",
+      "edge \"A\" \"A\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"A\" \"A\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "subgraph \"A\" label=\"A\" nodes=[\"A\"] direction=- icon=-",
+      "other 0",
+      "init -"
+    ],
+    "name": "state self transition",
+    "parse": "ok",
+    "source": "stateDiagram-v2\nA --> A\nstate A {\nA --> A\n}",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "node \"--> B\" id=\"--> B\" order=4 label=\"--> B\" shape=RoundRect value=- icon=-",
+      "node \"A\" id=\"A\" order=3 label=\"A\" shape=RoundRect value=- icon=-",
+      "node \"A -\" id=\"A -\" order=0 label=\"A -\" shape=RoundRect value=- icon=-",
+      "node \"A --\" id=\"A --\" order=2 label=\"A --\" shape=RoundRect value=- icon=-",
+      "node \"B\" id=\"B\" order=1 label=\"B\" shape=RoundRect value=- icon=-",
+      "orders 5",
+      "edge \"A -\" \"B\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"A --\" \"B\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"A\" \"--> B\" label=- start=- end=- directed=true arrows=true,false kinds=-,- decorations=-,- style=Solid",
+      "other 0",
+      "init -"
+    ],
+    "name": "state long arrow",
+    "parse": "ok",
+    "source": "stateDiagram-v2\nA ---> B\nA ----> B\nA -----\nA <----> B",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "node \"A -- x\" id=\"A -- x\" order=0 label=\"A -- x\" shape=RoundRect value=- icon=-",
+      "node \"A -> B\" id=\"A -> B\" order=2 label=\"A -> B\" shape=RoundRect value=- icon=-",
+      "node \"A <- B\" id=\"A <- B\" order=4 label=\"A <- B\" shape=RoundRect value=- icon=-",
+      "node \"B\" id=\"B\" order=1 label=\"B\" shape=RoundRect value=- icon=-",
+      "node \"C\" id=\"C\" order=3 label=\"C\" shape=RoundRect value=- icon=-",
+      "orders 5",
+      "edge \"A -- x\" \"B\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"A -> B\" \"C\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"A <- B\" \"C\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "other 0",
+      "init -"
+    ],
+    "name": "state arrow before dashes",
+    "parse": "ok",
+    "source": "stateDiagram-v2\nA -- x --> B\nA -> B --> C\nA <- B --> C",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "node \"\\\"__end_root__\\\"C c\\\" as\" id=\"\\\"__end_root__\\\"C c\\\" as\" order=0 label=\"\\\"__end_root__\\\"C c\\\" as\" shape=RoundRect value=- icon=-",
+      "node \"};\\u{e9}\\\"C c\\\"-->\" id=\"};\\u{e9}\\\"C c\\\"-->\" order=1 label=\"};\\u{e9}\\\"C c\\\"-->\" shape=RoundRect value=- icon=-",
+      "orders 2",
+      "edge \"\\\"__end_root__\\\"C c\\\" as\" \"};\\u{e9}\\\"C c\\\"-->\" label=\"B\" start=- end=- directed=true arrows=true,false kinds=-,- decorations=-,- style=Solid",
+      "other 0",
+      "init -"
+    ],
+    "name": "random 0",
+    "parse": "ok",
+    "source": "stateDiagram-v2\n\"__end_root__\"C c\" as <--};é\"C c\"--> : B",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "node \"<<choice>>..>direction LR->\" id=\"<<choice>>..>direction LR->\" order=1 label=\"<<choice>>..>direction LR->\" shape=RoundRect value=- icon=-",
+      "node \"as\" id=\"as\" order=0 label=\"as\" shape=RoundRect value=- icon=-",
+      "orders 2",
+      "edge \"as\" \"<<choice>>..>direction LR->\" label=- start=- end=- directed=true arrows=true,false kinds=-,- decorations=-,- style=Solid",
+      "nodeClasses \"as\" [\"k {-> \\\"C c\\\"..><<choice>>:__start_A____start_A__\\u{e9}\\\"C c\\\"..>\\u{e9}\\\"\\\"C c\\\":B-><<fork>>note left of %%<<\"]",
+      "other 0",
+      "init -"
+    ],
+    "name": "random 1",
+    "parse": "ok",
+    "source": "stateDiagram-v2\n as :::k {-> \"C c\"..><<choice>>:__start_A____start_A__é\"C c\"..>é\"\"C c\":B-><<fork>>note left of %%<<<--<<choice>>..>direction LR->",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "node \"A => B\" id=\"A => B\" order=0 label=\"A => B\\u{a}---\\u{a}l\" shape=RoundRect value=- icon=-",
+      "orders 1",
+      "other 0",
+      "init -"
+    ],
+    "name": "random 2",
+    "parse": "ok",
+    "source": "stateDiagram-v2\nA => B : l\nC=>D\n[*] => [*]\nE => [*]\n;",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "node \"..>classDef k fill\" id=\"..>classDef k fill\" order=0 label=\"..>classDef k fill\\u{a}---\\u{a}#f00<<fork>>\\\\-->\" shape=RoundRect value=- icon=-",
+      "orders 1",
+      "other 0",
+      "init -"
+    ],
+    "name": "random 7",
+    "parse": "ok",
+    "source": "stateDiagram-v2\nstate \n--\né[*]:::note left of state <<%%<--;\r\n..>classDef k fill:#f00<<fork>>\\-->",
+    "strict": "unexpected token '..>classDef' at 5:1; expected node identifier",
+    "validate": "unexpected token '..>classDef' at 5:1; expected node identifier"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "node \"A\" id=\"A\" order=4 label=\"A\" shape=RoundRect value=- icon=-",
+      "node \"A -- x\" id=\"A -- x\" order=0 label=\"A -- x\" shape=RoundRect value=- icon=-",
+      "node \"A -> B\" id=\"A -> B\" order=2 label=\"A -> B\" shape=RoundRect value=- icon=-",
+      "node \"B\" id=\"B\" order=1 label=\"B\" shape=RoundRect value=- icon=-",
+      "node \"C\" id=\"C\" order=3 label=\"C\" shape=RoundRect value=- icon=-",
+      "orders 5",
+      "edge \"A -- x\" \"B\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"A -> B\" \"C\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"A\" \"C\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "other 0",
+      "init -"
+    ],
+    "name": "random 8",
+    "parse": "ok",
+    "source": "stateDiagram-v2\nA -- x --> B\nA -> B --> C\nA -> C",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "node \"\\\"T\\\" as Q\" id=\"\\\"T\\\" as Q\" order=3 label=\"\\\"T\\\" as Q\" shape=RoundRect value=- icon=-",
+      "node \"A\" id=\"A\" order=0 label=\"A\" shape=RoundRect value=- icon=-",
+      "node \"of Q\" id=\"of Q\" order=1 label=\"of Q\\u{a}---\\u{a}out\" shape=RoundRect value=- icon=-",
+      "node \"state\" id=\"state\" order=2 label=\"state\" shape=RoundRect value=- icon=-",
+      "orders 4",
+      "edge \"state\" \"\\\"T\\\" as Q\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Dotted",
+      "subgraph \"X\" label=\"X\" nodes=[\"A\",\"of Q\"] direction=- icon=-",
+      "subgraph \"__region_0__\" label=\"\" nodes=[\"A\"] direction=- icon=-",
+      "subgraph \"__region_1__\" label=\"\" nodes=[\"of Q\"] direction=- icon=-",
+      "subgraphStyle \"__region_0__\" fill=\"none\" stroke=\"none\" text=- width=00000000 dash=- line=-",
+      "subgraphStyle \"__region_1__\" fill=\"none\" stroke=\"none\" text=- width=00000000 dash=- line=-",
+      "other 0",
+      "init -"
+    ],
+    "name": "random 9",
+    "parse": "ok",
+    "source": "stateDiagram-v2\nstate X {\nstate A\nnote riclass A k of A : in\n--\nnote le\nof Q : out\n}\nstate ..>\"T\" as Q\nno as left of Q : again",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "node \"a\" id=\"a\" order=0 label=\"a\" shape=RoundRect value=- icon=-",
+      "node \"b\" id=\"b\" order=1 label=\"b\" shape=RoundRect value=- icon=-",
+      "node \"c\" id=\"c\" order=5 label=\"c\" shape=RoundRect value=- icon=-",
+      "node \"d\" id=\"d\" order=3 label=\"d\" shape=RoundRect value=- icon=-",
+      "node \"e\" id=\"e\" order=4 label=\"e\" shape=RoundRect value=- icon=-",
+      "node \"f\" id=\"f\" order=6 label=\"f\" shape=RoundRect value=- icon=-",
+      "node \"g\" id=\"g\" order=7 label=\"g\" shape=RoundRect value=- icon=-",
+      "node \"h\" id=\"h\" order=8 label=\"h\" shape=RoundRect value=- icon=-",
+      "node \"i\" id=\"i\" order=9 label=\"i\" shape=RoundRect value=- icon=-",
+      "node \"state (c\" id=\"state (c\" order=2 label=\"state (c\" shape=RoundRect value=- icon=-",
+      "orders 10",
+      "edge \"a\" \"b\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"state (c\" \"d\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"e\" \"c\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"f\" \"c\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"h\" \"i\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "subgraph \"A\" label=\"A\" nodes=[\"a\",\"b\",\"state (c\",\"d\",\"e\",\"c\"] direction=- icon=-",
+      "subgraph \"__region_0__\" label=\"\" nodes=[\"a\",\"b\",\"state (c\",\"d\"] direction=- icon=-",
+      "subgraph \"__region_1__\" label=\"\" nodes=[\"e\",\"c\"] direction=- icon=-",
+      "subgraphStyle \"__region_0__\" fill=\"none\" stroke=\"none\" text=- width=00000000 dash=- line=-",
+      "subgraphStyle \"__region_1__\" fill=\"none\" stroke=\"none\" text=- width=00000000 dash=- line=-",
+      "other 0",
+      "init -"
+    ],
+    "name": "random 14",
+    "parse": "ok",
+    "source": "stateDiagram-v2\nstate A {\na --> b\nstate (c --> d\n--\ne --> c\n}\n--\nf --> c\nstate g\n}\n--\nh --> i",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "node \"(style A fill\" id=\"(style A fill\" order=1 label=\"(style A fill\\u{a}---\\u{a}#0f0; {:}:\" shape=RoundRect value=- icon=-",
+      "node \"\\\\\\u{a0}style A fill\" id=\"\\\\\\u{a0}style A fill\" order=0 label=\"\\\\\\u{a0}style A fill\\u{a}---\\u{a}#0f0\" shape=RoundRect value=- icon=-",
+      "orders 2",
+      "other 0",
+      "init -"
+    ],
+    "name": "random 15",
+    "parse": "ok",
+    "source": "stateDiagram-v2\n\\ style A fill:#0f0\n(style A fill:#0f0; {:}:\n*class A k : ",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "node \"__end_root__style A fill\" id=\"__end_root__style A fill\" order=0 label=\"__end_root__style A fill\\u{a}---\\u{a}#0f0\" shape=RoundRect value=- icon=-",
+      "orders 1",
+      "other 0",
+      "init -"
+    ],
+    "name": "random 16",
+    "parse": "ok",
+    "source": "stateDiagram-v2\n\n__end_root__style A fill:#0f0",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "node \"(<<choice>>->\\\"C c\\\"classDef k fill:#f00statediagram\" id=\"(<<choice>>->\\\"C c\\\"classDef k fill:#f00statediagram\" order=0 label=\"(<<choice>>->\\\"C c\\\"classDef k fill:#f00statediagram\" shape=RoundRect value=- icon=-",
+      "node \"--> ->\" id=\"--> ->\" order=1 label=\"--> ->\" shape=RoundRect value=- icon=-",
+      "orders 2",
+      "edge \"(<<choice>>->\\\"C c\\\"classDef k fill:#f00statediagram\" \"--> ->\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "classDef \"k\" fill=\"#f00:::<--\" stroke=- text=- width=- dash=- line=-",
+      "other 0",
+      "init -"
+    ],
+    "name": "random 21",
+    "parse": "ok",
+    "source": "stateDiagram-v2\nclassDef k fill:#f00:::<--%%<<fork>>\"C c\"style A fill:#0f0\n__region_0__é --> %%--><<fork>><--<< --> -->A\n[*] state <<[*]<<\n\r\n(<<choice>>->\"C c\"classDef k fill:#f00statediagram -->  --> ->\n}->",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "node \"-\" id=\"-\" order=0 label=\"-\" shape=RoundRect value=- icon=-",
+      "node \"-->*\" id=\"-->*\" order=1 label=\"-->*\" shape=RoundRect value=- icon=-",
+      "orders 2",
+      "edge \"-\" \"-->*\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "classDef \"k\" fill=\"#f00\" stroke=- text=- width=- dash=- line=-",
+      "other 0",
+      "init -"
+    ],
+    "name": "random 22",
+    "parse": "ok",
+    "source": "stateDiagram-v2\nnote right of B}-->\n->A as \nclassDef k fill:#f00\r\n--> -->*",
+    "strict": "unexpected token '->A' at 3:1; expected node identifier",
+    "validate": "unexpected token '->A' at 3:1; expected node identifier"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "node \"__end_root__\" id=\"__end_root__\" order=3 label=\"\" shape=DoubleCircle value=- icon=-",
+      "node \"__enot__\" id=\"__enot__\" order=4 label=\"__enot__\" shape=RoundRect value=- icon=-",
+      "node \"__start_A__\" id=\"__start_A__\" order=0 label=\"n\" shape=RoundRect value=- icon=-",
+      "node \"__start_root__\" id=\"__start_root__\" order=5 label=\"\" shape=Circle value=- icon=-",
+      "node \"__strt___\" id=\"__strt___\" order=6 label=\"__strt___\" shape=RoundRect value=- icon=-",
+      "node \"x\" id=\"x\" order=2 label=\"x\" shape=RoundRect value=- icon=-",
+      "node \"y\" id=\"y\" order=1 label=\"y\" shape=RoundRect value=- icon=-",
+      "orders 7",
+      "edge \"__start_A__\" \"y\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"x\" \"__end_root__\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"__enot__\" \"__end_root__\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"__start_root__\" \"__strt___\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "subgraph \"A\" label=\"A\" nodes=[\"__start_A__\",\"y\"] direction=- icon=-",
+      "other 0",
+      "init -"
+    ],
+    "name": "random 23",
+    "parse": "ok",
+    "source": "stateDiagram-v2\nstate A {\n[*] --\n\n__start_A__ --> y\n}\nx --> __end_root__\nstate \"n\" as __start_A__\n__enot__ --> [*]\n[*] --> __strt___",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "node \"__end_A__\" id=\"__end_A__\" order=3 label=\"\" shape=ForkJoin value=- icon=-",
+      "node \"__start_A__\" id=\"__start_A__\" order=0 label=\"\" shape=Circle value=- icon=-",
+      "node \"x\" id=\"x\" order=2 label=\"x\" shape=RoundRect value=- icon=-",
+      "node \"y\" id=\"y\" order=1 label=\"y\" shape=RoundRect value=- icon=-",
+      "orders 4",
+      "edge \"__start_A__\" \"y\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"x\" \"__end_A__\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"y\" \"__end_A__\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "subgraph \"A\" label=\"A\" nodes=[] direction=- icon=-",
+      "subgraph \"A\" label=\"A\" nodes=[\"__start_A__\",\"y\",\"x\",\"__end_A__\"] direction=- icon=-",
+      "other 0",
+      "init -"
+    ],
+    "name": "random 28",
+    "parse": "ok",
+    "source": "stateDiagram-v2\nstate A {\n > x\n}\nstate A {\n[*] --> y\nx --> [*]\ny --> [*]\n}",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "node \"k\" id=\"k\" order=1 label=\"k\" shape=RoundRect value=- icon=-",
+      "node \"state\" id=\"state\" order=0 label=\"state\" shape=RoundRect value=- icon=-",
+      "orders 2",
+      "edge \"state\" \"k\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "other 0",
+      "init -"
+    ],
+    "name": "random 29",
+    "parse": "ok",
+    "source": "stateDiagram-v2\nstate ->k <<fork>>\n[*] --BFork",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "node \"\" id=\"\" order=1 label=\"\" shape=RoundRect value=- icon=-",
+      "node \"*direction LR__start_A__direction LR\" id=\"*direction LR__start_A__direction LR\" order=0 label=\"*direction LR__start_A__direction LR\" shape=RoundRect value=- icon=-",
+      "node \"-\" id=\"-\" order=2 label=\"-\" shape=RoundRect value=- icon=-",
+      "node \"statediagram[*]note right of style A fill\" id=\"statediagram[*]note right of style A fill\" order=3 label=\"statediagram[*]note right of style A fill\" shape=RoundRect value=- icon=-",
+      "orders 4",
+      "edge \"*direction LR__start_A__direction LR\" \"\" label=\"note left of\" start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"-\" \"statediagram[*]note right of style A fill\" label=\"#0f0A\" start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "other 0",
+      "init -"
+    ],
+    "name": "random 30",
+    "parse": "ok",
+    "source": "stateDiagram-v2\n*direction LR__start_A__direction LR -->  : note left of \n-->statediagram[*]note right of style A fill:#0f0A",
+    "strict": "unexpected token '-->statediagram[*]note' at 3:1; expected node identifier",
+    "validate": "unexpected token '-->statediagram[*]note' at 3:1; expected node identifier"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "orders 0",
+      "nodeClasses \"A k->classDef k fill:#f00:::kBdirection LR : style A\" [\"fill:#0f0\"]",
+      "subgraphClasses \"A k->classDef k fill:#f00:::kBdirection LR : style A\" [\"fill:#0f0\"]",
+      "other 0",
+      "init -"
+    ],
+    "name": "random 35",
+    "parse": "ok",
+    "source": "stateDiagram-v2\n>>note right of \nstate :::;class A k->classDef k fill:#f00:::kBdirection LR : style A fill:#0f0",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "node \"__end_root__*\" id=\"__end_root__*\" order=1 label=\"__end_root__*\" shape=RoundRect value=- icon=-",
+      "node \"note right of\" id=\"note right of\" order=0 label=\"note right of\" shape=RoundRect value=- icon=-",
+      "orders 2",
+      "edge \"note right of\" \"__end_root__*\" label=\"::k-->state  {::: {<<\\\"\\u{e9}B\\\"Adirection LRdirection LR__start_A__: {\" start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "other 0",
+      "init -"
+    ],
+    "name": "random 36",
+    "parse": "ok",
+    "source": "stateDiagram-v2\n' {\nnote right of -->__end_root__*:::k-->state  {::: {<<\"éB\"Adirection LRdirection LR__start_A__: {",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "node \"'\" id=\"'\" order=2 label=\"'\" shape=RoundRect value=- icon=-",
+      "node \"A\" id=\"A\" order=0 label=\"A\" shape=RoundRect value=- icon=-",
+      "node \"B\" id=\"B\" order=3 label=\"B\" shape=RoundRect value=- icon=-",
+      "node \"C\" id=\"C\" order=4 label=\"C\" shape=RoundRect value=- icon=-",
+      "node \"D E\" id=\"D E\" order=6 label=\"D E\" shape=RoundRect value=- icon=-",
+      "node \"q\" id=\"q\" order=1 label=\"q\" shape=RoundRect value=- icon=-",
+      "node \"state\" id=\"state\" order=5 label=\"state\" shape=RoundRect value=- icon=-",
+      "orders 7",
+      "nodeClasses \"A\" [\"k\"]",
+      "other 0",
+      "init -"
+    ],
+    "name": "random 37",
+    "parse": "ok",
+    "source": "stateDiagram-v2\nstate A\nstate A:::k\nstate \"q\"\nstate '\nstate  B  \nstate\nstate state C\nstate state\nstate D E\nState\n--\nted G\nstate :::k\nstate \"\"",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "node \"L\" id=\"L\" order=5 label=\"Long name\" shape=RoundRect value=- icon=-",
+      "node \"__start_L__\" id=\"__start_L__\" order=0 label=\"\" shape=Circle value=- icon=-",
+      "node \"__start_root__\" id=\"__start_root__\" order=2 label=\"\" shape=Circle value=- icon=-",
+      "node \"id\" id=\"id\" order=6 label=\"as\" shape=RoundRect value=- icon=-",
+      "node \"x\" id=\"x\" order=1 label=\"x\" shape=RoundRect value=- icon=-",
+      "node \"y\" id=\"y\" order=3 label=\"y\" shape=RoundRect value=- icon=-",
+      "node \"z\" id=\"z\" order=4 label=\"z\" shape=RoundRect value=- icon=-",
+      "orders 7",
+      "edge \"__start_L__\" \"x\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"__start_root__\" \"y\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"L\" \"id\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "subgraph \"L\" label=\"Long name\" nodes=[\"__start_L__\",\"x\"] direction=- icon=-",
+      "subgraph - label=\"No id\" nodes=[\"__start_root__\",\"y\"] direction=- icon=-",
+      "subgraph \"id\" label=\"as\" nodes=[\"z\"] direction=- icon=-",
+      "other 0",
+      "init -"
+    ],
+    "name": "random 42",
+    "parse": "ok",
+    "source": "stateDiagram-v2\nstate \"Long name\" as L {\n[*] --> x\n}\nstate \"No id\" {\n[*] --> y\n}\nstate id as  as  {\nz\nstate z\n}\nL --> id",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "node \"qstate tate C { r --> s statediagram}\" id=\"qstate tate C { r --> s statediagram}\" order=1 label=\"qstate tate C { r --> s statediagram}\" shape=RoundRect value=- icon=-",
+      "node \"t\" id=\"t\" order=2 label=\"t\" shape=RoundRect value=- icon=-",
+      "node \"u\" id=\"u\" order=3 label=\"u\" shape=RoundRect value=- icon=-",
+      "node \"y } state B { p\" id=\"y } state B { p\" order=0 label=\"y } state B { p\" shape=RoundRect value=- icon=-",
+      "orders 4",
+      "edge \"y } state B { p\" \"qstate tate C { r --> s statediagram}\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"t\" \"u\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "subgraph \"A\" label=\"A\" nodes=[\"y } state B { p\",\"qstate tate C { r --> s statediagram}\",\"t\",\"u\"] direction=- icon=-",
+      "other 0",
+      "init -"
+    ],
+    "name": "random 43",
+    "parse": "ok",
+    "source": "stateDiagram-v2\nstate A { x\n--\ny } state B { p --> qstate tate C { r --> s statediagram}\nt --> u",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "node \"\" id=\"\" order=3 label=\"\" shape=RoundRect value=- icon=-",
+      "node \"*direction LR {\" id=\"*direction LR {\" order=1 label=\"*direction LR {\" shape=RoundRect value=- icon=-",
+      "node \"<<choice>>\" id=\"<<choice>>\" order=0 label=\"<<choice>>\" shape=RoundRect value=- icon=-",
+      "node \"note right of ' :  :  as \\u{e9} {<<\" id=\"note right of ' :  :  as \\u{e9} {<<\" order=2 label=\"note right of ' :  :  as \\u{e9} {<<\" shape=RoundRect value=- icon=-",
+      "orders 4",
+      "edge \"<<choice>>\" \"*direction LR {\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"note right of ' :  :  as \\u{e9} {<<\" \"\" label=\"::;<<fork>>\\u{a0}__start_A__-->note right of <<choice>>{;:\" start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "other 0",
+      "init -"
+    ],
+    "name": "random 44",
+    "parse": "ok",
+    "source": "stateDiagram-v2\nnote left of \n\n\n<<choice>>->*direction LR {\nAnote left of \n as -->\nnote right of ' :  :  as é {<< --> :::;<<fork>> __start_A__-->note right of <<choice>>{;:",
+    "strict": "unexpected token '<<choice>>->*direction' at 5:1; expected node identifier",
+    "validate": "unexpected token '<<choice>>->*direction' at 5:1; expected node identifier"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "node \"__end_A__\" id=\"__end_A__\" order=5 label=\"\" shape=DoubleCircle value=- icon=-",
+      "node \"__end_root__\" id=\"__end_root__\" order=4 label=\"__end_root__\" shape=RoundRect value=- icon=-",
+      "node \"__start_A__\" id=\"__start_A__\" order=0 label=\"\" shape=ForkJoin value=- icon=-",
+      "node \"__start_root__\" id=\"__start_root__\" order=6 label=\"__start_root__\" shape=RoundRect value=- icon=-",
+      "node \"_classDef k fill\" id=\"_classDef k fill\" order=2 label=\"_classDef k fill\\u{a}---\\u{a}#f00tart_A__ -- {}\" shape=RoundRect value=- icon=-",
+      "node \"x\" id=\"x\" order=1 label=\"x\" shape=RoundRect value=- icon=-",
+      "node \"x --\" id=\"x --\" order=3 label=\"x --\" shape=RoundRect value=- icon=-",
+      "orders 7",
+      "edge \"__start_A__\" \"x\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"x --\" \"__end_root__\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Dotted",
+      "edge \"__end_root__\" \"__end_A__\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"__start_A__\" \"__start_root__\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "subgraph \"A\" label=\"A\" nodes=[\"__start_A__\",\"x\",\"_classDef k fill\",\"x --\",\"__end_root__\",\"__end_A__\",\"__start_root__\"] direction=- icon=-",
+      "other 0",
+      "init -"
+    ],
+    "name": "random 49",
+    "parse": "ok",
+    "source": "stateDiagram-v2\nstate A {\n[*] --> x\n_classDef k fill:#f00tart_A__ -- {}\nx --..>__end_root__\nstate \"n\" as __start_A__\n__end_root__ --> [*]\n[*] --> __start_root__",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "node \"\" id=\"\" order=1 label=\"\" shape=RoundRect value=- icon=-",
+      "node \"-\" id=\"-\" order=0 label=\"-\" shape=RoundRect value=- icon=-",
+      "node \"--> __start_A__\" id=\"--> __start_A__\" order=3 label=\"--> __start_A__\" shape=RoundRect value=- icon=-",
+      "node \"<<fork>>statediagram\" id=\"<<fork>>statediagram\" order=2 label=\"<<fork>>statediagram\" shape=RoundRect value=- icon=-",
+      "orders 4",
+      "edge \"-\" \"\" label=\"'note right of class A k\\\"C c\\\"\" start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"<<fork>>statediagram\" \"--> __start_A__\" label=\"{note right of :::k'\\\"__end_root__\" start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "other 0",
+      "init -"
+    ],
+    "name": "random 50",
+    "parse": "ok",
+    "source": "stateDiagram-v2\n -->  : 'note right of class A k\"C c\"\n--\nnote right of ..>;<<fork>>statediagram--> --> __start_A__ :  {note right of :::k'\"__end_root__\n direction LRA<<fork>>B ",
+    "strict": "unexpected token '-->' at 2:2; expected node identifier",
+    "validate": "unexpected token '-->' at 2:2; expected node identifier"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "node \"<e>>\" id=\"<e>>\" order=1 label=\"<e>>\" shape=RoundRect value=- icon=-",
+      "node \"a\" id=\"a\" order=0 label=\"a\" shape=Diamond value=- icon=-",
+      "node \"b cstatediagramstate d <<choice\" id=\"b cstatediagramstate d <<choice\" order=2 label=\"b cstatediagramstate d <<choice\" shape=Diamond value=- icon=-",
+      "node \"f\" id=\"f\" order=4 label=\"f\" shape=RoundRect value=- icon=-",
+      "node \"g >> h\" id=\"g >> h\" order=5 label=\"g >> h\" shape=RoundRect value=- icon=-",
+      "node \"state e\" id=\"state e\" order=3 label=\"state e\" shape=RoundRect value=- icon=-",
+      "orders 6",
+      "edge \"state e\" \"f\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "subgraph \"i\" label=\"i\" nodes=[] direction=- icon=-",
+      "other 0",
+      "init -"
+    ],
+    "name": "random 51",
+    "parse": "ok",
+    "source": "stateDiagram-v2\nstate <<choice>> a\nstate <e>>\nstate b <<choice>> cstatediagramstate d <<choice\nstate e <<choice>> --> f\nstate g >> h <<fork}<<c --> hoice>>\nstate i <<fork>> {\nx -->",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "node \"{classDef k fill\" id=\"{classDef k fill\" order=0 label=\"{classDef k fill\\u{a}---\\u{a}#f00(<<choice>> {\" shape=RoundRect value=- icon=-",
+      "orders 1",
+      "other 0",
+      "init -"
+    ],
+    "name": "random 56",
+    "parse": "ok",
+    "source": "stateDiagram-v2\n%%\"C c\"{\"C c\"[*]\"\n{classDef k fill:#f00(<<choice>> {",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "node \"q } state C { r --> s }\" id=\"q } state C { r --> s }\" order=3 label=\"q } state C { r --> s }\" shape=RoundRect value=- icon=-",
+      "node \"st { p\" id=\"st { p\" order=2 label=\"st { p\" shape=RoundRect value=- icon=-",
+      "node \"t -(\" id=\"t -(\" order=4 label=\"t -(\" shape=RoundRect value=- icon=-",
+      "node \"u\" id=\"u\" order=5 label=\"u\" shape=RoundRect value=- icon=-",
+      "node \"x\" id=\"x\" order=0 label=\"x\" shape=RoundRect value=- icon=-",
+      "node \"y\" id=\"y\" order=1 label=\"y\" shape=RoundRect value=- icon=-",
+      "orders 6",
+      "edge \"x\" \"y\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"st { p\" \"q } state C { r --> s }\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"t -(\" \"u\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "subgraph \"A\" label=\"A\" nodes=[\"x\",\"y\"] direction=- icon=-",
+      "other 0",
+      "init -"
+    ],
+    "name": "random 57",
+    "parse": "ok",
+    "source": "stateDiagram-v2\nstate A { x --> y } st { p --> q } state C { r --> s }\nt -(-> u",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "node \">>}state  {note right of  {style A fill\" id=\">>}state  {note right of  {style A fill\" order=0 label=\">>}state  {note right of  {style A fill\\u{a}---\\u{a}#0f0\" shape=RoundRect value=- icon=-",
+      "orders 1",
+      "nodeClasses \"A\" [\"k\"]",
+      "subgraphClasses \"A\" [\"k\"]",
+      "other 0",
+      "init -"
+    ],
+    "name": "random 58",
+    "parse": "ok",
+    "source": "stateDiagram-v2\nclass A k\n>>}state  {note right of  {style A fill:#0f0%%<<choice>>-> : 'style A fill:#0f0direction LR  {\"C c\"{\n*;<--\n*",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "node \"\" id=\"\" order=0 label=\"\" shape=RoundRect value=- icon=-",
+      "node \"-->\" id=\"-->\" order=1 label=\"-->\" shape=RoundRect value=- icon=-",
+      "node \"Bnote left of\" id=\"Bnote left of\" order=2 label=\"Bnote left of\\u{a}---\\u{a}<<choice>>\\\"C c\\\"*\" shape=RoundRect value=- icon=-",
+      "orders 3",
+      "edge \"\" \"-->\" label=\"__end_root__}__end_root__\" start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "nodeClasses \"\" [\"k[*]\",\"k\",\"k<<note left of \\u{e9}*classDef k fill:#f00 as \\\"\",\"k\"]",
+      "other 0",
+      "init -"
+    ],
+    "name": "random 63",
+    "parse": "ok",
+    "source": "stateDiagram-v2\nnote right of ;::::::*\n:::k[*]:::k:::k<<note left of é*classDef k fill:#f00 as \"::::::k--> --> :__end_root__}__end_root__\nB}state \n:\n;Bnote left of :<<choice>>\"C c\"*",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "node \"class__region_0__hot fill\" id=\"class__region_0__hot fill\" order=2 label=\"class__region_0__hot fill\\u{a}---\\u{a}#f96\" shape=RoundRect value=- icon=-",
+      "node \"state A [*]x\" id=\"state A [*]x\" order=0 label=\"state A [*]x\" shape=RoundRect value=- icon=-",
+      "node \"y\" id=\"y\" order=1 label=\"y\" shape=RoundRect value=- icon=-",
+      "orders 3",
+      "edge \"state A [*]x\" \"y\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "subgraph \"B:::hot\" label=\"B:::hot\" nodes=[] direction=- icon=-",
+      "nodeClasses \"A\" [\"hot\"]",
+      "nodeStyle \"A\" fill=\"#eee\" stroke=- text=- width=- dash=- line=-",
+      "subgraphStyle \"A\" fill=\"#eee\" stroke=- text=- width=- dash=- line=-",
+      "subgraphClasses \"A\" [\"hot\"]",
+      "other 0",
+      "init -"
+    ],
+    "name": "random 64",
+    "parse": "ok",
+    "source": "stateDiagram-v2\nstate A [*]x --> y\n}\nclass A hot\nstyle A fill:#eee\nclass__region_0__hot fill:#f96\nstate B:::hot {\n}",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "node \"00:\" id=\"00:\" order=3 label=\"00:\" shape=RoundRect value=- icon=-",
+      "node \"A B\" id=\"A B\" order=0 label=\"A B\\u{a}---\\u{a}l\" shape=RoundRect value=- icon=-",
+      "node \"C\" id=\"C\" order=1 label=\"C\" shape=RoundRect value=- icon=-",
+      "node \"E\" id=\"E\" order=5 label=\"E\" shape=RoundRect value=- icon=-",
+      "node \"[*;\" id=\"[*;\" order=6 label=\"[*;\" shape=RoundRect value=- icon=-",
+      "node \"__end_root__\" id=\"__end_root__\" order=4 label=\"\" shape=DoubleCircle value=- icon=-",
+      "node \"classDef k fi\" id=\"classDef k fi\" order=2 label=\"classDef k fi\" shape=RoundRect value=- icon=-",
+      "orders 7",
+      "edge \"C\" \"classDef k fi\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"00:\" \"__end_root__\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"E\" \"[*;\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "other 0",
+      "init -"
+    ],
+    "name": "random 65",
+    "parse": "ok",
+    "source": "stateDiagram-v2\nA B : l\nC-->classDef k fi\r\n00: --> [*]\nE --> [*;",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "node \"f\" id=\"f\" order=2 label=\"f\" shape=RoundRect value=- icon=-",
+      "node \"f [[\" id=\"f [[\" order=0 label=\"f [[\" shape=RoundRect value=- icon=-",
+      "node \"j\" id=\"j\" order=1 label=\"j\" shape=RoundRect value=- icon=-",
+      "orders 3",
+      "edge \"f\" \"j\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "other 0",
+      "init -"
+    ],
+    "name": "random 70",
+    "parse": "ok",
+    "source": "stateDiagram-v2\nstate f [[\n--\nfork]]\nstate j\nin]]\nf --> j\n",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "node \"<<fork>>style A fill\" id=\"<<fork>>style A fill\" order=0 label=\"<<fork>>style A fill\\u{a}---\\u{a}#0f0\" shape=RoundRect value=- icon=-",
+      "orders 1",
+      "other 0",
+      "init -"
+    ],
+    "name": "random 71",
+    "parse": "ok",
+    "source": "stateDiagram-v2\n<<fork>>style A fill:#0f0 ; {\n-->",
+    "strict": "unexpected token '<<fork>>style' at 2:1; expected node identifier",
+    "validate": "unexpected token '<<fork>>style' at 2:1; expected node identifier"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "node \"Done\" id=\"Done\" order=1 label=\"Done\" shape=RoundRect value=- icon=-",
+      "node \"Idle\" id=\"Idle\" order=0 label=\"Idle\\u{a}---\\u{a}Waiting\" shape=RoundRect value=- icon=-",
+      "orders 2",
+      "edge \"Idle\" \"Done\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "other 0",
+      "init -"
+    ],
+    "name": "random 72",
+    "parse": "ok",
+    "source": "stateDiagram-v2\nstate Idle : Waiting\nIdle --> Done",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "node \"\" id=\"\" order=1 label=\"\" shape=RoundRect value=- icon=-",
+      "node \"__end_root__BA\\\"C c\\\"state ..>style A fill:#0f0direction LR} --> style A fill:#0f0\" id=\"__end_root__BA\\\"C c\\\"state ..>style A fill:#0f0direction LR} --> style A fill:#0f0\" order=0 label=\"__end_root__BA\\\"C c\\\"state ..>style A fill:#0f0direction LR} --> style A fill:#0f0\" shape=RoundRect value=- icon=-",
+      "orders 2",
+      "edge \"__end_root__BA\\\"C c\\\"state ..>style A fill:#0f0direction LR} --> style A fill:#0f0\" \"\" label=- start=- end=- directed=true arrows=true,false kinds=-,- decorations=-,- style=Solid",
+      "other 0",
+      "init -"
+    ],
+    "name": "random 77",
+    "parse": "ok",
+    "source": "stateDiagram-v2\n:::direction LR__start_A__é__region_0__classDef k fill:#f00(state B:<<note left of \r\n__start_A__ %%-->;\"C c\"<<fork>>\n--\n:\r\n__end_root__BA\"C c\"state ..>style A fill:#0f0direction LR} --> style A fill:#0f0<--:",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "orders 0",
+      "other 0",
+      "init -"
+    ],
+    "name": "random 78",
+    "parse": "ok",
+    "source": "stateDiagram-v2\né<<fork>> : ;\r\n\n>><<fork>>state :::k{<<\n} as __start_A__<<__region_0__note right of \":::state ",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "node \"\" id=\"\" order=2 label=\"\" shape=RoundRect value=- icon=-",
+      "node \"(\" id=\"(\" order=1 label=\"(\" shape=RoundRect value=- icon=-",
+      "node \"-\" id=\"-\" order=0 label=\"-\" shape=RoundRect value=- icon=-",
+      "node \"A\\\"[*]\" id=\"A\\\"[*]\" order=3 label=\"A\\\"[*]\" shape=RoundRect value=- icon=-",
+      "orders 4",
+      "edge \"-\" \"(\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"\" \"A\\\"[*]\" label=\"::k>>\\\"C c\\\"}state\" start=- end=- directed=true arrows=true,false kinds=-,- decorations=-,- style=Solid",
+      "nodeClasses \"\" [\"k>>state B\\\"C c\\\"\"]",
+      "nodeStyle \"A\" fill=\"#0f0\\u{a0}__end_root__\\u{e9}\" stroke=- text=- width=- dash=- line=-",
+      "subgraphStyle \"A\" fill=\"#0f0\\u{a0}__end_root__\\u{e9}\" stroke=- text=- width=- dash=- line=-",
+      "other 0",
+      "init -"
+    ],
+    "name": "random 79",
+    "parse": "ok",
+    "source": "stateDiagram-v2\nstyle A fill:#0f0 __end_root__é\n  --> (\n--\n:::k>>state B\"C c\"<--A\"[*]:::k>>\"C c\"}state \r\n->__region_0__*<<%%* -->  __end_root__-->__end_root____end_root__%%\r\n",
+    "strict": "unexpected token '-->' at 3:3; expected node identifier",
+    "validate": "unexpected token '-->' at 3:3; expected node identifier"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "node \"Done\" id=\"Done\" order=2 label=\"Done\" shape=RoundRect value=- icon=-",
+      "node \"Idle\" id=\"Idle\" order=0 label=\"Idle\\u{a}---\\u{a}Waiting\" shape=RoundRect value=- icon=-",
+      "node \"Ile\" id=\"Ile\" order=1 label=\"Ile\" shape=RoundRect value=- icon=-",
+      "orders 3",
+      "edge \"Ile\" \"Done\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "other 0",
+      "init -"
+    ],
+    "name": "random 84",
+    "parse": "ok",
+    "source": "stateDiagram-v2\nstate Idle : Waiting\nIle --> Done",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "node \"Fo}\" id=\"Fo}\" order=1 label=\"Fo}\" shape=RoundRect value=- icon=-",
+      "node \"__start_root__\" id=\"__start_root__\" order=0 label=\"\" shape=Circle value=- icon=-",
+      "orders 2",
+      "edge \"__start_root__\" \"Fo}\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "other 0",
+      "init -"
+    ],
+    "name": "random 85",
+    "parse": "ok",
+    "source": "stateDiagram-v2\nstate<<choice>>Fork <<fork>>\n[*] --> Fo}",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "node \"classDef k fill\" id=\"classDef k fill\" order=0 label=\"classDef k fill\" shape=RoundRect value=- icon=-",
+      "orders 1",
+      "other 0",
+      "init -",
+      "stateNote LeftOf \"classDef k fill\" label=\"#f00class A k :::Astyle A fill:#0f0:::note left of \\\"C c\\\"{;classDef k fill:#f00\\u{a0}-->\""
+    ],
+    "name": "random 86",
+    "parse": "ok",
+    "source": "stateDiagram-v2\nnote left of classDef k fill:#f00class A k :::Astyle A fill:#0f0:::note left of \"C c\"{;classDef k fill:#f00 -->\n",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "node \"- C<-D\" id=\"- C<-D\" order=1 label=\"- C<-D\" shape=RoundRect value=- icon=-",
+      "node \"A\" id=\"A\" order=0 label=\"A\" shape=RoundRect value=- icon=-",
+      "orders 2",
+      "edge \"A\" \"- C<-D\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "other 0",
+      "init -"
+    ],
+    "name": "random 91",
+    "parse": "ok",
+    "source": "stateDiagram-v2\nA --> - C<-D\n[*class A k\\[*] [*]\n",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "node \"<<(<<\" id=\"<<(<<\" order=0 label=\"<<(<<\" shape=RoundRect value=- icon=-",
+      "node \"style A fill\" id=\"style A fill\" order=1 label=\"style A fill\" shape=RoundRect value=- icon=-",
+      "orders 2",
+      "edge \"<<(<<\" \"style A fill\" label=\"#0f0>>:::k\" start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "nodeClasses \"<<(<<\" [\"k(classDef k fill:#f00\"]",
+      "other 0",
+      "init -"
+    ],
+    "name": "random 92",
+    "parse": "ok",
+    "source": "stateDiagram-v2\nnote right of direction LR{\r\n<<(<<:::k(classDef k fill:#f00  --> style A fill:#0f0>>:::k",
+    "strict": "unexpected token '<<(<<:::k(classDef' at 3:1; expected node identifier",
+    "validate": "unexpected token '<<(<<:::k(classDef' at 3:1; expected node identifier"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "orders 0",
+      "other 0",
+      "init -"
+    ],
+    "name": "random 93",
+    "parse": "ok",
+    "source": "stateDiagram-v2\n:::(}>>__region_0__}*'<<<<direction LR(direction LR note right of ",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "node \"A\" id=\"A\" order=0 label=\"A\" shape=RoundRect value=- icon=-",
+      "node \"B\" id=\"B\" order=1 label=\"B\" shape=RoundRect value=- icon=-",
+      "node \"C--{*]\" id=\"C--{*]\" order=2 label=\"C--{*]\" shape=RoundRect value=- icon=-",
+      "node \"E\" id=\"E\" order=4 label=\"E\" shape=RoundRect value=- icon=-",
+      "node \"__end_root__\" id=\"__end_root__\" order=3 label=\"\" shape=DoubleCircle value=- icon=-",
+      "orders 5",
+      "edge \"A\" \"B\" label=\"l\" start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"C--{*]\" \"__end_root__\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"E\" \"__end_root__\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "other 0",
+      "init -"
+    ],
+    "name": "random 98",
+    "parse": "ok",
+    "source": "stateDiagram-v2\nA --> B : l\nC--{*] --> [*]\nE --> [*]\n",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "orders 0",
+      "other 0",
+      "init -"
+    ],
+    "name": "random 99",
+    "parse": "ok",
+    "source": "stateDiagram\nA --->",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "node \"A\" id=\"A\" order=0 label=\"A\" shape=RoundRect value=- icon=-",
+      "node \"B\" id=\"B\" order=1 label=\"B\" shape=RoundRect value=- icon=-",
+      "node \"C\" id=\"C\" order=2 label=\"C\" shape=RoundRect value=- icon=-",
+      "node \"D\" id=\"D\" order=3 label=\"D\" shape=RoundRect value=- icon=-",
+      "node \"E\" id=\"E\" order=6 label=\"E\" shape=RoundRect value=- icon=-",
+      "node \"[*\" id=\"[*\" order=4 label=\"[*\" shape=RoundRect value=- icon=-",
+      "node \"__end_root__\" id=\"__end_root__\" order=7 label=\"\" shape=DoubleCircle value=- icon=-",
+      "node \"tatediagramight of\" id=\"tatediagramight of\" order=5 label=\"tatediagramight of\" shape=RoundRect value=- icon=-",
+      "orders 8",
+      "edge \"A\" \"B\" label=\"l\" start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"C\" \"D\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"[*\" \"tatediagramight of\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"E\" \"__end_root__\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "other 0",
+      "init -"
+    ],
+    "name": "random 100",
+    "parse": "ok",
+    "source": "stateDiagram-v2\nA -> B : l\nC->D\n[* --> tatediagramight of \nE -> [*]\n",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "node \"__region_0__\" id=\"__region_0__\" order=0 label=\"__region_0__\" shape=RoundRect value=- icon=-",
+      "node \"__start_A__direction LR*\" id=\"__start_A__direction LR*\" order=1 label=\"__start_A__direction LR*\" shape=RoundRect value=- icon=-",
+      "orders 2",
+      "edge \"__region_0__\" \"__start_A__direction LR*\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "other 0",
+      "init -"
+    ],
+    "name": "random 105",
+    "parse": "ok",
+    "source": "stateDiagram-v2\n__region_0__->__start_A__direction LR*\n--\n\\ : ",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "node \"\" id=\"\" order=6 label=\"\" shape=RoundRect value=- icon=-",
+      "node \"A\" id=\"A\" order=5 label=\"A\" shape=RoundRect value=- icon=-",
+      "node \"B\" id=\"B\" order=7 label=\"B\" shape=RoundRect value=- icon=-",
+      "node \"__end_A__\" id=\"__end_A__\" order=3 label=\"\" shape=ForkJoin value=- icon=-",
+      "node \"__end_root__\" id=\"__end_root__\" order=8 label=\"\" shape=DoubleCircle value=- icon=-",
+      "node \"__start_A__\" id=\"__start_A__\" order=0 label=\"\" shape=ForkJoin value=- icon=-",
+      "node \"__start_root__\" id=\"__start_root__\" order=4 label=\"\" shape=Circle value=- icon=-",
+      "node \"x\" id=\"x\" order=1 label=\"x\" shape=RoundRect value=- icon=-",
+      "node \"y\" id=\"y\" order=2 label=\"y\" shape=RoundRect value=- icon=-",
+      "orders 9",
+      "edge \"__start_A__\" \"x\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"__start_A__\" \"y\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"x\" \"__end_A__\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"y\" \"__end_A__\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"__start_root__\" \"A\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"__start_root__\" \"\" label=\"B\" start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"B\" \"__end_root__\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"A\" \"__end_root__\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "subgraph \"A\" label=\"A\" nodes=[\"__start_A__\",\"x\",\"y\",\"__end_A__\"] direction=- icon=-",
+      "other 0",
+      "init -"
+    ],
+    "name": "random 106",
+    "parse": "ok",
+    "source": "stateDiagram-v2\nstate A {\n[*] --> x\n[*] --> y\nx --> [*]\ny --> [*]\n}\n[*] --> A\n[*] --> :B\nB --> [*]\nA --> [*]",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "node \"<<c\" id=\"<<c\" order=5 label=\"<<c\" shape=RoundRect value=- icon=-",
+      "node \"a\" id=\"a\" order=0 label=\"a\" shape=Diamond value=- icon=-",
+      "node \"d <<choice\" id=\"d <<choice\" order=1 label=\"d <<choice\" shape=RoundRect value=- icon=-",
+      "node \"f\" id=\"f\" order=3 label=\"f\" shape=RoundRect value=- icon=-",
+      "node \"g >> h\" id=\"g >> h\" order=4 label=\"\" shape=ForkJoin value=- icon=-",
+      "node \"oice>>\" id=\"oice>>\" order=6 label=\"oice>>\" shape=RoundRect value=- icon=-",
+      "node \"state e\" id=\"state e\" order=2 label=\"state e\" shape=RoundRect value=- icon=-",
+      "node \"state i\" id=\"state i\" order=7 label=\"state i\" shape=RoundRect value=- icon=-",
+      "node \"y\" id=\"y\" order=8 label=\"y\" shape=RoundRect value=- icon=-",
+      "orders 9",
+      "edge \"state e\" \"f\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"<<c\" \"oice>>\" label=- start=- end=- directed=true arrows=true,false kinds=-,- decorations=-,- style=Solid",
+      "edge \"state i\" \"y\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "other 0",
+      "init -"
+    ],
+    "name": "random 107",
+    "parse": "ok",
+    "source": "stateDiagram-v2\nstate <<choice>> a\nstate <<choice>>\nstat\\choice>> c\nstate d <<choice\nstate e <<choice>> --> f\nstate g >> h <<fork>>\n<<c<--oice>>\nstate i <<<<fork>>-> y\n}",
+    "strict": "unexpected token '<<c<--oice>>' at 8:1; expected node identifier",
+    "validate": "unexpected token '<<c<--oice>>' at 8:1; expected node identifier"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "node \"..>\" id=\"..>\" order=0 label=\"..>\" shape=RoundRect value=- icon=-",
+      "node \"B<<choice>>\" id=\"B<<choice>>\" order=1 label=\"B<<choice>>\" shape=RoundRect value=- icon=-",
+      "orders 2",
+      "edge \"..>\" \"B<<choice>>\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "other 0",
+      "init -"
+    ],
+    "name": "random 112",
+    "parse": "ok",
+    "source": "stateDiagram-v2\n__start_A__[*]}__region_0__[*]B%%}__end_root__state ;<<fork>>direction LR->{:::direction LR[*]%%BclassDef k fill:#f00A ..>__end_root__é\"C c\"\n--\n..> --> B<<choice>>",
+    "strict": "unexpected token '..>' at 4:1; expected node identifier",
+    "validate": "unexpected token '..>' at 4:1; expected node identifier"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "node \"A\" id=\"A\" order=2 label=\"A\" shape=RoundRect value=- icon=-",
+      "node \"B\" id=\"B\" order=3 label=\"B\" shape=RoundRect value=- icon=-",
+      "node \"[\" id=\"[\" order=1 label=\"[\" shape=RoundRect value=- icon=-",
+      "node \"__end_root__\" id=\"__end_root__\" order=5 label=\"\" shape=DoubleCircle value=- icon=-",
+      "node \"f\" id=\"f\" order=0 label=\"\" shape=ForkJoin value=- icon=-",
+      "node \"j\" id=\"j\" order=4 label=\"j\" shape=RoundRect value=- icon=-",
+      "orders 6",
+      "edge \"[\" \"f\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"f\" \"A\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"f\" \"B\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"A\" \"j\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"B\" \"j\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"j\" \"__end_root__\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "other 0",
+      "init -"
+    ],
+    "name": "random 113",
+    "parse": "ok",
+    "source": "stateDiagram-v2\nstate f <<fork>>\n[--> f\nf  -> A\nf --> B\nstate__region_0__atediagramjo\nin>>\nA --> j\nB --> j\nj --> [*]",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "node \"\" id=\"\" order=2 label=\"\" shape=RoundRect value=- icon=-",
+      "node \"Anote right of (\" id=\"Anote right of (\" order=1 label=\"Anote right of (\" shape=RoundRect value=- icon=-",
+      "node \"{\" id=\"{\" order=0 label=\"{\\u{a}---\\u{a}<<choice>><<fork>>\" shape=RoundRect value=- icon=-",
+      "orders 3",
+      "edge \"Anote right of (\" \"\" label=\"::k\" start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Dotted",
+      "other 0",
+      "init -"
+    ],
+    "name": "random 114",
+    "parse": "ok",
+    "source": "stateDiagram-v2\n { : <<choice>><<fork>>\nAnote right of (..>:::k",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "node \"--> Idle\" id=\"--> Idle\" order=1 label=\"--> Idle\" shape=RoundRect value=- icon=-",
+      "node \"Active\" id=\"Active\" order=3 label=\"Active\" shape=RoundRect value=- icon=-",
+      "node \"Idle\" id=\"Idle\" order=2 label=\"Idle\" shape=RoundRect value=- icon=-",
+      "node \"__end_root__\" id=\"__end_root__\" order=5 label=\"\" shape=DoubleCircle value=- icon=-",
+      "node \"__start_root__\" id=\"__start_root__\" order=0 label=\"\" shape=Circle value=- icon=-",
+      "node \"right of Active: Runninstyle A : l:#0f0tive\" id=\"right of Active: Runninstyle A : l:#0f0tive\" order=4 label=\"right of Active: Runninstyle A : l:#0f0tive\" shape=RoundRect value=- icon=-",
+      "orders 6",
+      "edge \"__start_root__\" \"--> Idle\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"Idle\" \"Active\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"right of Active: Runninstyle A : l:#0f0tive\" \"__end_root__\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "other 0",
+      "init -"
+    ],
+    "name": "random 119",
+    "parse": "ok",
+    "source": "stateDiagram-v2\n[*] --> --> Idle\nIdle --> Active\nright of Active: Runninstyle A : l:#0f0tive --> [*]\n",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "node \"..>..>style A fill:#0f0\\\"\" id=\"..>..>style A fill:#0f0\\\"\" order=0 label=\"..>..>style A fill:#0f0\\\"\" shape=RoundRect value=- icon=-",
+      "node \"<<\" id=\"<<\" order=1 label=\"<<\" shape=RoundRect value=- icon=-",
+      "orders 2",
+      "edge \"..>..>style A fill:#0f0\\\"\" \"<<\" label=\"::kB\" start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "other 0",
+      "init -"
+    ],
+    "name": "random 120",
+    "parse": "ok",
+    "source": "stateDiagram-v2\n\\note left of ;..>..>style A fill:#0f0\" --> <<:::kB\n--\n;}",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "node \"\" id=\"\" order=3 label=\"\" shape=RoundRect value=- icon=-",
+      "node \"A}B\" id=\"A}B\" order=1 label=\"A}B\" shape=RoundRect value=- icon=-",
+      "node \"{<<classDef k fill:#f00\\u{a0}Astyle A fill:#0f0note right of\" id=\"{<<classDef k fill:#f00\\u{a0}Astyle A fill:#0f0note right of\" order=0 label=\"{<<classDef k fill:#f00\\u{a0}Astyle A fill:#0f0note right of\" shape=RoundRect value=- icon=-",
+      "node \"\\u{e9}\" id=\"\\u{e9}\" order=2 label=\"\\u{e9}\" shape=RoundRect value=- icon=-",
+      "orders 4",
+      "edge \"{<<classDef k fill:#f00\\u{a0}Astyle A fill:#0f0note right of\" \"A}B\" label=\"..>\" start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"\\u{e9}\" \"\" label=\":::note right of  }\" start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Dotted",
+      "other 0",
+      "init -"
+    ],
+    "name": "random 121",
+    "parse": "ok",
+    "source": "stateDiagram-v2\n {<<classDef k fill:#f00 Astyle A fill:#0f0note right of  -->  A}B : ..>\n--\né..> : :::note right of  }\né <<fork>>:::Bclass A k*[*]'",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "node \"'\" id=\"'\" order=5 label=\"'\" shape=RoundRect value=- icon=-",
+      "node \"A\" id=\"A\" order=8 label=\"A\" shape=RoundRect value=- icon=-",
+      "node \"B\" id=\"B\" order=6 label=\"B\" shape=RoundRect value=- icon=-",
+      "node \"__end_A__\" id=\"__end_A__\" order=3 label=\"\" shape=ForkJoin value=- icon=-",
+      "node \"__end_root__\" id=\"__end_root__\" order=7 label=\"\" shape=DoubleCircle value=- icon=-",
+      "node \"__start_A__\" id=\"__start_A__\" order=0 label=\"\" shape=ForkJoin value=- icon=-",
+      "node \"__start_root__\" id=\"__start_root__\" order=4 label=\"\" shape=Circle value=- icon=-",
+      "node \"x\" id=\"x\" order=1 label=\"x\" shape=RoundRect value=- icon=-",
+      "node \"y\" id=\"y\" order=2 label=\"y\" shape=RoundRect value=- icon=-",
+      "orders 9",
+      "edge \"__start_A__\" \"x\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"__start_A__\" \"y\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"x\" \"__end_A__\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"y\" \"__end_A__\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"__start_root__\" \"'\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"__start_root__\" \"B\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"B\" \"__end_root__\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "edge \"A\" \"__end_root__\" label=- start=- end=- directed=true arrows=false,true kinds=-,- decorations=-,- style=Solid",
+      "subgraph \"A\" label=\"A\" nodes=[\"__start_A__\",\"x\",\"y\",\"__end_A__\"] direction=- icon=-",
+      "other 0",
+      "init -"
+    ],
+    "name": "random 126",
+    "parse": "ok",
+    "source": "stateDiagram-v2\nstate A {\n[*] --> x\n[*] --> y\nx --> [*]\ny --> [*]\n}\n[*] -->'\n[*] --> B\nB --> [*]\nA --> [*]",
+    "strict": "ok",
+    "validate": "ok"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "node \"{*B>>\" id=\"{*B>>\" order=0 label=\"{*B>>\\u{a}---\\u{a}as\" shape=RoundRect value=- icon=-",
+      "orders 1",
+      "nodeClasses \"A kclassDef k\" [\"fill:#f00:\"]",
+      "subgraphClasses \"A kclassDef k\" [\"fill:#f00:\"]",
+      "other 0",
+      "init -"
+    ],
+    "name": "random 127",
+    "parse": "ok",
+    "source": "stateDiagram-v2\n'>>\n:::k<<statediagramstate \n{*B>>: as \r\n;<<fork>>\n}'A__start_A__ as \nclass A kclassDef k fill:#f00:\n<<choice>>__start_A__;<<class A k",
+    "strict": "unexpected token '<<choice>>__start_A__;<<class' at 8:1; expected node identifier",
+    "validate": "unexpected token '<<choice>>__start_A__;<<class' at 8:1; expected node identifier"
+  },
+  {
+    "graph": [
+      "graph State TopDown",
+      "orders 0",
+      "other 0",
+      "init -"
+    ],
+    "name": "random 128",
+    "parse": "ok",
+    "source": "stateDiagram-v2\n[*]{\n-><<\n",
+    "strict": "unexpected token '-><<' at 3:1; expected node identifier",
+    "validate": "unexpected token '-><<' at 3:1; expected node identifier"
+  }
+]
