@@ -31,9 +31,9 @@ struct FlowchartGroups {
         groupOfNode = [Int?](repeating: nil, count: nodes.boxes.count)
         // Kept by id, because a subgraph can name a node that the layout does not have.
         var groupOfId: [String: Int] = [:]
-        for index in try topLevelSubgraphIndices(graph) {
+        for index in try SubgraphTree.topLevelSubgraphIndices(graph) {
             let subgraph = graph.subgraphs[index]
-            if isRegionSubgraph(subgraph) { continue }
+            if subgraph.isRegion { continue }
             for id in subgraph.nodes {
                 if let other = groupOfId.updateValue(index, forKey: id), other != index {
                     return nil
@@ -69,14 +69,14 @@ struct VisualGroup {
     static func topLevelGroups(
         graph: Graph, nodes: NodeBoxes, horizontal: Bool
     ) throws -> [VisualGroup] {
-        let topLevel = try topLevelSubgraphIndices(graph)
+        let topLevel = try SubgraphTree.topLevelSubgraphIndices(graph)
         guard topLevel.count >= 2 else { return [] }
         var seen: Set<String> = []
         for index in topLevel {
             for id in graph.subgraphs[index].nodes where !seen.insert(id).inserted { return [] }
         }
         var groups: [VisualGroup] = []
-        for index in topLevel where !isRegionSubgraph(graph.subgraphs[index]) {
+        for index in topLevel where !graph.subgraphs[index].isRegion {
             var group = VisualGroup()
             for id in graph.subgraphs[index].nodes {
                 guard let number = nodes.number(of: id), !nodes.boxes[number].isHidden
@@ -90,29 +90,4 @@ struct VisualGroup {
         }
         return LabelPlacement.sortedStably(groups, by: \.main.min)
     }
-}
-
-/// Whether a subgraph is one of the concurrent regions of a composite state, which the
-/// parser names itself and which have no title.
-private func isRegionSubgraph(_ subgraph: Subgraph) -> Bool {
-    subgraph.label.unicodeScalars.allSatisfy(\.isSpace)
-        && subgraph.id?.utf8.starts(with: "__region_".utf8) == true
-}
-
-/// Indices of the subgraphs that are not inside another one.
-///
-/// A subgraph is inside another when that one has all of its nodes and at least one
-/// more.
-private func topLevelSubgraphIndices(_ graph: Graph) throws -> [Int] {
-    let members = graph.subgraphs.map { Set($0.nodes) }
-    let bySize = members.indices.sorted { (members[$0].count, $0) < (members[$1].count, $1) }
-    var isInside = [Bool](repeating: false, count: members.count)
-    for (position, index) in bySize.enumerated() {
-        try Task.checkCancellation()
-        isInside[index] = bySize[(position + 1)...].contains { other in
-            members[other].count > members[index].count
-                && members[index].isSubset(of: members[other])
-        }
-    }
-    return members.indices.filter { !isInside[$0] }
 }
