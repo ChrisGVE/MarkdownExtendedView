@@ -36,16 +36,19 @@ extension PathCleanup {
             perimeter: mayUsePerimeter
                 ? boxes.perimeter(pad: Float.maximum(config.nodeSpacing * 0.8, 24)) : nil
         )
-        let order = Array(0..<min(routedPoints.count, graph.edges.count))
+        let paths = 0..<min(routedPoints.count, graph.edges.count)
+        var sweeper = PathSweeper(pathCount: routedPoints.count)
+        var forward = PathSweeper.Order(paths)
+        var backward = PathSweeper.Order(paths.reversed())
         for _ in 0..<maxCrossingPasses {
-            let changedForward = try reducer.sweep(order, &routedPoints)
-            let changedBackward = try reducer.sweep(order.reversed(), &routedPoints)
+            let changedForward = try sweeper.sweep(&forward, over: &routedPoints, improve: reducer.improvedPath)
+            let changedBackward = try sweeper.sweep(&backward, over: &routedPoints, improve: reducer.improvedPath)
             if !changedForward && !changedBackward { break }
         }
     }
 }
 
-/// Replaces paths one at a time, judging each against those treated before it.
+/// Finds paths with fewer crossings.
 private struct CrossingReducer {
     let edges: [Edge]
     let boxes: PathCleanup.NodeBoxes
@@ -62,46 +65,38 @@ private struct CrossingReducer {
     /// Overlaps that differ by less than this count as equal.
     private static let overlapTolerance: Float = 0.05
 
-    /// Treat the paths in `order` and return whether any changed.
-    func sweep(_ order: [Int], _ routedPoints: inout [[LayoutPoint]]) throws -> Bool {
-        var changed = false
-        var existing: [Routing.Segment] = []
-        for index in order {
-            try Task.checkCancellation()
-            if let improved = improvedPath(for: routedPoints[index], edge: edges[index], existing: existing) {
-                routedPoints[index] = improved
-                changed = true
-            }
-            existing.append(contentsOf: Routing.PathSegments(routedPoints[index]))
-        }
-        return changed
-    }
-
-    private func improvedPath(
-        for points: [LayoutPoint], edge: Edge, existing: [Routing.Segment]
+    /// A path to replace `points`, the path of the edge at `edgeIndex`, by one that crosses
+    /// the `earlier` paths less, or `nil` when there is none.
+    func improvedPath(
+        forEdgeAt edgeIndex: Int, points: [LayoutPoint], earlier: PathCleanup.SegmentIndex
     ) -> [LayoutPoint]? {
-        let baseline = PathCleanup.MeasuredPath(points, among: existing)
-        guard baseline.crossings > 0 else { return nil }
+        let meter = PathCleanup.ConflictMeter(for: points, among: earlier)
+        guard let baseline = meter.measure(points, among: earlier), baseline.crossings > 0 else { return nil }
+        let edge = edges[edgeIndex]
         let obstacles = boxes.others(fromId: edge.from, toId: edge.to)
+        let hits = PathCleanup.SegmentNotes(points) { obstacles.areHit(by: $0) }
         var best = baseline
+
+        /// The conflicts of a candidate, or `nil` when it is out of the question.
+        func measure(_ candidate: [LayoutPoint]) -> PathCleanup.MeasuredPath? {
+            if obstacles.areHit(by: candidate, known: hits)
+                || Routing.pathLength(candidate) > baseline.length * Self.maxLengthRatioHard { return nil }
+            return meter.measure(candidate, among: earlier, maxCrossings: best.crossings)
+        }
 
         for index in 0..<(points.count - 1) {
             for delta in deltas {
                 guard let candidate = PathCleanup.bumpOrthogonalSegment(points, at: index, by: delta),
-                      !PathCleanup.hitsAny(candidate, obstacles)
+                      let measured = measure(candidate)
                 else { continue }
-                let measured = PathCleanup.MeasuredPath(candidate, among: existing)
-                if measured.length > baseline.length * Self.maxLengthRatioHard { continue }
                 if isBetter(measured, than: best) { best = measured }
             }
         }
         if let perimeter, let start = points.first, let end = points.last {
             for route in PathCleanup.perimeterRouteCandidates(from: start, to: end, around: perimeter) {
-                let candidate = Routing.compressPath(route)
-                if PathCleanup.hitsAny(candidate, obstacles) { continue }
-                let measured = PathCleanup.MeasuredPath(candidate, among: existing)
-                if measured.length > baseline.length * Self.maxLengthRatioHard
-                    || !isAcceptable(measured, insteadOf: baseline) { continue }
+                guard let measured = measure(Routing.compressPath(route)),
+                      isAcceptable(measured, insteadOf: baseline)
+                else { continue }
                 if isBetter(measured, than: best) { best = measured }
             }
         }

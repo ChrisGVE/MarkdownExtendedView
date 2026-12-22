@@ -34,7 +34,7 @@ extension PathCleanup {
                 var best: [LayoutPoint]?
                 var bestCost = Float.infinity
                 for candidate in nodeDetourCandidates(points, around: hit, clearance: clearance)
-                where !hitsAny(candidate, obstacles) {
+                where !obstacles.areHit(by: candidate) {
                     let cost = Routing.pathLength(candidate) + Float(Routing.pathBendCount(candidate)) * clearance
                     if cost < bestCost {
                         bestCost = cost
@@ -55,11 +55,10 @@ extension PathCleanup {
         var box: LayoutRect
     }
 
-    private static func firstNodeHit(_ path: [LayoutPoint], _ obstacles: [LayoutRect]) -> NodeHit? {
+    private static func firstNodeHit(_ path: [LayoutPoint], _ obstacles: Obstacles) -> NodeHit? {
         var hit: NodeHit?
         for (index, segment) in Routing.PathSegments(path).enumerated() {
-            for box in obstacles
-            where Routing.segmentIntersectsRect(from: segment.start, to: segment.end, box) {
+            for box in obstacles.hit(by: segment) {
                 // The first box is also merged with itself. This is not idle: it rounds
                 // the size in the same way as every other merge does.
                 let merged = merge(hit?.box ?? box, box)

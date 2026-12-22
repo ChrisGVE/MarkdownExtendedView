@@ -100,16 +100,19 @@ extension Routing {
         for segment in PathSegments(points) {
             let a = segment.start
             let b = segment.end
-            for other in existing {
-                if isSamePoint(a, other.start) || isSamePoint(a, other.end)
-                    || isSamePoint(b, other.start) || isSamePoint(b, other.end) {
-                    continue
-                }
+            for other in existing where !shareEndPoint(segment, other) {
                 overlap += collinearOverlapLength(a, b, other.start, other.end)
                 if segmentsIntersect(a, b, other.start, other.end) { crossings += 1 }
             }
         }
         return (crossings, overlap)
+    }
+
+    /// Whether an end of `segment` is also an end of `other`.
+    @inline(__always)
+    static func shareEndPoint(_ segment: Segment, _ other: Segment) -> Bool {
+        isSamePoint(segment.start, other.start) || isSamePoint(segment.start, other.end)
+            || isSamePoint(segment.end, other.start) || isSamePoint(segment.end, other.end)
     }
 
     @inline(__always)

@@ -32,46 +32,45 @@ extension PathCleanup {
         let minSegmentLength = Float.maximum(baseDelta * 1.2, 6)
         let boxes = NodeBoxes(nodes)
 
+        var sweeper = PathSweeper(pathCount: routedPoints.count)
+        var order = PathSweeper.Order(0..<min(routedPoints.count, graph.edges.count))
         for _ in 0..<maxOverlapPasses {
-            var changed = false
-            // The segments of all paths before the current one.
-            var prior: [Routing.Segment] = []
-            for (index, edge) in zip(routedPoints.indices, graph.edges) {
-                try Task.checkCancellation()
-                let points = routedPoints[index]
-                let currentOverlap = overlap(of: points, with: prior)
-                if currentOverlap >= overlapThreshold, let separated = separatedPath(
-                    points, overlap: currentOverlap, prior: prior, deltas: deltas,
+            let changed = try sweeper.sweep(&order, over: &routedPoints) { index, points, earlier in
+                let meter = OverlapMeter(for: points, on: earlier)
+                let overlap = meter.overlap(of: points, on: earlier)
+                guard overlap >= overlapThreshold else { return nil }
+                let edge = graph.edges[index]
+                return separatedPath(
+                    points, overlap: overlap, meter: meter, earlier: earlier, deltas: deltas,
                     minSegmentLength: minSegmentLength,
                     obstacles: boxes.others(fromId: edge.from, toId: edge.to)
-                ) {
-                    routedPoints[index] = separated
-                    changed = true
-                }
-                prior.append(contentsOf: Routing.PathSegments(routedPoints[index]))
+                )
             }
             if !changed { break }
         }
     }
 
-    /// The path with one segment moved so that it shares the least length with
-    /// `prior`, less than the `overlap` it has now, or `nil` when no move helps. Long
-    /// segments are tried first.
+    /// The path with one segment moved so that it shares the least length with the
+    /// `earlier` paths, less than the `overlap` it has now, or `nil` when no move helps.
+    /// Long segments are tried first.
     private static func separatedPath(
-        _ points: [LayoutPoint], overlap currentOverlap: Float, prior: [Routing.Segment], deltas: [Float],
-        minSegmentLength: Float, obstacles: [LayoutRect]
+        _ points: [LayoutPoint], overlap currentOverlap: Float, meter: OverlapMeter, earlier: SegmentIndex,
+        deltas: [Float], minSegmentLength: Float, obstacles: Obstacles
     ) -> [LayoutPoint]? {
         var bestOverlap = currentOverlap
         var best: [LayoutPoint]?
+        let hits = SegmentNotes(points) { obstacles.areHit(by: $0) }
         let segments = Routing.PathSegments(points).enumerated()
             .map { (index: $0.offset, length: Routing.length(of: $0.element)) }
             .sorted { $0.length != $1.length ? $0.length > $1.length : $0.index < $1.index }
         for segment in segments where segment.length >= minSegmentLength {
             for delta in deltas {
                 guard let candidate = bumpOrthogonalSegment(points, at: segment.index, by: delta),
-                      !hitsAny(candidate, obstacles)
+                      !obstacles.areHit(by: candidate, known: hits)
                 else { continue }
-                let candidateOverlap = overlap(of: candidate, with: prior)
+                // The overlap only grows as segments are added, so counting can stop as
+                // soon as the candidate has lost.
+                let candidateOverlap = meter.overlap(of: candidate, on: earlier) { $0 + overlapGain >= bestOverlap }
                 if candidateOverlap + overlapGain < bestOverlap {
                     bestOverlap = candidateOverlap
                     best = candidate
@@ -81,14 +80,29 @@ extension PathCleanup {
         return best
     }
 
-    /// Length over which `path` runs on top of `prior`.
-    private static func overlap(of path: [LayoutPoint], with prior: [Routing.Segment]) -> Float {
-        var overlap: Float = 0
-        for segment in Routing.PathSegments(path) {
-            for other in prior {
-                overlap += Routing.collinearOverlapLength(segment.start, segment.end, other.start, other.end)
-            }
+    /// Measures the length over which a path, and the candidates to replace it, run on
+    /// top of others.
+    private struct OverlapMeter {
+        /// Lengths of the overlaps, in the order in which they are added.
+        private let known: SegmentNotes<[Float]>
+
+        init(for points: [LayoutPoint], on others: SegmentIndex) {
+            known = SegmentNotes(points) { others.overlaps(of: $0, skippingSharedEnds: false) }
         }
-        return overlap
+
+        /// The overlap of `path` with `others`, or of a first part of it for which
+        /// `isEnough` holds.
+        func overlap(
+            of path: [LayoutPoint], on others: SegmentIndex, until isEnough: (Float) -> Bool = { _ in false }
+        ) -> Float {
+            var overlap: Float = 0
+            for (index, segment) in Routing.PathSegments(path).enumerated() {
+                let lengths = known.note(ofSegment: index, in: path)
+                    ?? others.overlaps(of: segment, skippingSharedEnds: false)
+                for length in lengths { overlap += length }
+                if isEnough(overlap) { break }
+            }
+            return overlap
+        }
     }
 }
