@@ -157,6 +157,24 @@ final class SVGHostileDocumentTests: XCTestCase {
         )
     }
 
+    /// A long label in a circle makes one of this size, with the dashes of the author.
+    func testDashesTooSmallToBeSeenAreDrawnAsALine() async throws {
+        func document(radius: Int, dash: String) -> String {
+            let size = 2 * radius
+            return """
+                <svg viewBox="0 0 \(size) \(size)"><circle cx="\(radius)" cy="\(radius)" r="\(radius)" \
+                stroke="red" stroke-dasharray="\(dash)"/><path style="stroke-dasharray:\(dash)"/></svg>
+                """
+        }
+        let start = Date()
+        try await draw(document(radius: 138_466, dash: "1"))
+        XCTAssertLessThan(Date().timeIntervalSince(start), 5)
+        XCTAssertFalse(SVGSanitizer.sanitize(document(radius: 138_466, dash: "1")).contains("dasharray"))
+
+        let ordinary = document(radius: 1000, dash: "3,3")
+        XCTAssertEqual(SVGSanitizer.sanitize(ordinary), ordinary)
+    }
+
     func testDrawingValuesThatStoppedOrHungSVGView() async throws {
         let digits = String(repeating: "1", count: 60)
         for content in [

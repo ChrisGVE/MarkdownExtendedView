@@ -44,13 +44,23 @@ enum SVGNumberList {
         return [whole, leading].allSatisfy { $0.map(isUsable) ?? true }
     }
 
-    /// Whether `value` describes dashes that can be drawn. Dashes of almost no length
-    /// would have to be drawn in huge numbers.
-    static func isDashPattern(_ value: String) -> Bool {
+    /// The shortest dash pattern worth drawing in a document with these root attributes.
+    ///
+    /// Drawing takes time for each dash, and a long label can make a shape so large that
+    /// a line of short dashes blocks the app for a minute. A diagram is shown at the
+    /// width of a page, where 5000 patterns side by side are too small to be seen.
+    static func shortestDash(in attributes: [String: String]) -> Double {
+        let size = SVGSizing.intrinsicSize(fromAttributes: attributes)
+        return max(0.1, Double(max(size?.width ?? 0, size?.height ?? 0)) / 5000)
+    }
+
+    /// Whether `value` describes dashes that can be drawn, and that are together at
+    /// least as long as `shortest`.
+    static func isDashPattern(_ value: String, shortest: Double) -> Bool {
         let lengths = value.components(separatedBy: CharacterSet(charactersIn: " ,")).filter { !$0.isEmpty }
         guard lengths.allSatisfy(isUsableNumber) else { return false }
         let numbers = lengths.compactMap { Scanner(string: $0).scanDouble() }
-        return numbers.isEmpty || numbers.allSatisfy { $0 >= 0 } && numbers.reduce(0, +) >= 0.1
+        return numbers.isEmpty || numbers.allSatisfy { $0 >= 0 } && numbers.reduce(0, +) >= shortest
     }
 
     // MARK: - Lists

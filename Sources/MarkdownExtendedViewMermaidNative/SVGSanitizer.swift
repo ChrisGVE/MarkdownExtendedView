@@ -88,6 +88,8 @@ private final class SVGTreeReader: NSObject, XMLParserDelegate {
     private(set) var hasChanges = false
 
     private var open: [XMLElement] = []
+    /// Set by the root, see `SVGNumberList.shortestDash`.
+    private var shortestDash = 0.0
     /// The number of open elements that are dropped, with all they contain.
     private var droppedDepth = 0
 
@@ -101,7 +103,8 @@ private final class SVGTreeReader: NSObject, XMLParserDelegate {
             hasChanges = true
             return
         }
-        let cleaned = SVGAttributeGuard.clean(attributes, of: name)
+        if root == nil { shortestDash = SVGNumberList.shortestDash(in: attributes) }
+        let cleaned = SVGAttributeGuard.clean(attributes, of: name, shortestDash: shortestDash)
         hasChanges = hasChanges || cleaned != attributes
         let element = XMLElement(name: name, attributes: cleaned)
         open.last?.contents.append(element)
@@ -118,7 +121,7 @@ private final class SVGTreeReader: NSObject, XMLParserDelegate {
         }
         guard let element = open.popLast(), element.name == "style" else { return }
         for case let sheet as XMLText in element.contents {
-            let cleaned = SVGStyleGuard.clean(sheet.text)
+            let cleaned = SVGStyleGuard.clean(sheet.text, shortestDash: shortestDash)
             hasChanges = hasChanges || cleaned != sheet.text
             sheet.text = cleaned
         }

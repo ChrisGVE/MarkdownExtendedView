@@ -31,7 +31,7 @@ enum SVGStyleGuard {
     // MARK: - Style sheets and style attributes
 
     /// `css` without the declarations that are not safe. What is safe stays as written.
-    static func clean(_ css: String) -> String {
+    static func clean(_ css: String, shortestDash: Double) -> String {
         // A `Character` would hide a semicolon that an accent follows.
         let scalars = css.unicodeScalars
         var output = ""
@@ -39,7 +39,9 @@ enum SVGStyleGuard {
         while start < scalars.endIndex {
             let end = scalars[start...].firstIndex { $0 == ";" || $0 == "{" || $0 == "}" } ?? scalars.endIndex
             let isSelector = end < scalars.endIndex && scalars[end] == "{"
-            output += clean(declaration: css[start..<end], isSelector: isSelector)
+            output += clean(
+                declaration: css[start..<end], isSelector: isSelector, shortestDash: shortestDash
+            )
             guard end < scalars.endIndex else { break }
             output += css[end..<scalars.index(after: end)]
             start = scalars.index(after: end)
@@ -47,7 +49,9 @@ enum SVGStyleGuard {
         return output
     }
 
-    private static func clean(declaration: Substring, isSelector: Bool) -> String {
+    private static func clean(
+        declaration: Substring, isSelector: Bool, shortestDash: Double
+    ) -> String {
         if declaration.range(of: "@import", options: .caseInsensitive) != nil { return "" }
         // An escape can spell any word, `url` included. Diagrams have none.
         let scalars = declaration.unicodeScalars
@@ -59,7 +63,7 @@ enum SVGStyleGuard {
         let written = String(declaration[scalars.index(after: colon)...])
         let value = removingForeignURLs(from: written)
         // SVGView removes the blanks of a style before it reads the values.
-        switch clean(withoutBlanks(value), of: property) {
+        switch clean(withoutBlanks(value), of: property, shortestDash: shortestDash) {
         case nil: return ""
         case withoutBlanks(value): return "\(declaration[..<colon]):\(value)"
         case let replacement?: return "\(name):\(replacement)"
@@ -73,14 +77,16 @@ enum SVGStyleGuard {
     // MARK: - One property
 
     /// A safe value for `property`, given in lowercase, or nil when it has to go.
-    static func clean(_ value: String, of property: String) -> String? {
+    static func clean(_ value: String, of property: String, shortestDash: Double) -> String? {
         if SVGPaintGuard.properties.contains(property) {
             let inside = removingForeignURLs(from: value)
             let isSafe = [value, inside].allSatisfy { SVGPaintGuard.isSafe($0, for: property) }
             return isSafe ? inside : SVGPaintGuard.replacement
         }
         if referring.contains(property) { return removingForeignURLs(from: value) }
-        if property == "stroke-dasharray" { return SVGNumberList.isDashPattern(value) ? value : nil }
+        if property == "stroke-dasharray" { 
+            return SVGNumberList.isDashPattern(value, shortest: shortestDash) ? value : nil
+        }
         if SVGNumberList.numericProperties.contains(property) {
             return SVGNumberList.isUsableNumber(value) ? value : nil
         }

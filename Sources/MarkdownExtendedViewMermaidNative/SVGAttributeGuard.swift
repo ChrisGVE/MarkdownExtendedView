@@ -23,27 +23,31 @@ import Foundation
 /// regard to case and namespace prefix, which covers more than SVGView reads.
 enum SVGAttributeGuard {
     /// The attributes of an element called `element` that may stay, with safe values.
-    static func clean(_ attributes: [String: String], of element: String) -> [String: String] {
+    static func clean(
+        _ attributes: [String: String], of element: String, shortestDash: Double
+    ) -> [String: String] {
         var cleaned: [String: String] = [:]
         for (name, value) in attributes {
             let property = name.split(separator: ":").last.map { $0.lowercased() } ?? ""
-            cleaned[name] = clean(value, of: property, in: element)
+            cleaned[name] = clean(value, of: property, in: element, shortestDash: shortestDash)
         }
         return cleaned
     }
 
-    private static func clean(_ value: String, of property: String, in element: String) -> String? {
+    private static func clean(
+        _ value: String, of property: String, in element: String, shortestDash: Double
+    ) -> String? {
         // Event handlers, and the address that other links are relative to.
         if property.hasPrefix("on") || property == "base" || property == "src" { return nil }
         switch property {
         case "href": return isSafeLink(value, in: element) ? value : nil
-        case "style": return SVGStyleGuard.clean(value)
+        case "style": return SVGStyleGuard.clean(value, shortestDash: shortestDash)
         case "points": return SVGNumberList.points(value)
         case "transform", "gradienttransform", "patterntransform": return SVGNumberList.transform(value)
         case "viewbox": return SVGNumberList.isViewBox(value) ? value : nil
         case "preserveaspectratio": return isAspectRatio(value) ? value : nil
         case "d": return SVGNumberList.isPath(value) ? value : nil
-        default: return SVGStyleGuard.clean(value, of: property)
+        default: return SVGStyleGuard.clean(value, of: property, shortestDash: shortestDash)
         }
     }
 
