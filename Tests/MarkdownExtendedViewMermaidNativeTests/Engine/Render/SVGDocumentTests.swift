@@ -96,27 +96,23 @@ final class SVGDocumentTests: XCTestCase {
         }
     }
 
-    func testErrorStyleMatchesRust() throws {
-        XCTAssertEqual(
-            try SVGStyle.errorPicture(theme: RenderFixtures.theme).finished(),
-            try RenderGoldens.helpers()["error style"]
-        )
+    func testErrorStyleMatchesRustExceptForTheFont() throws {
+        let golden = try XCTUnwrap(RenderGoldens.helpers()["error style"])
+        XCTAssertEqual(try SVGStyle.errorPicture(theme: RenderFixtures.theme).finished(), withOwnFont(golden))
     }
 
-    func testDrawingStandsBetweenDefinitionsAndEnd() throws {
+    func testErrorStyleSplitsTheOpacityOff() throws {
+        var theme = RenderFixtures.theme
+        theme.textColor = "rgba(1, 2, 3, 0.5)"
+        XCTAssertTrue(try SVGStyle.errorPicture(theme: theme).finished().contains(";fill:#010203;fill-opacity:0.5;}"))
+    }
+
+    func testDrawingStandsBetweenBackgroundAndEnd() throws {
         let layout = RenderFixtures.layout(.class, width: 10, height: 10)
-        let svg = try SVGDocument.render(layout, theme: RenderFixtures.theme, config: RenderFixtures.config) {
-            "<path marker-end=\"\($0.reference(to: .dependencyEnd, color: "red"))\"/>"
-        }
-        XCTAssertTrue(svg.hasSuffix("</defs><path marker-end=\"url(#arrow-class-dep-1)\"/></svg>"), svg)
-        XCTAssertTrue(svg.contains("<marker id=\"arrow-class-dep-1\""))
-    }
-
-    func testReferenceToUnknownColourUsesThemeColour() throws {
-        let markers = SVGMarkers(
-            layout: RenderFixtures.layout(.flowchart, width: 1, height: 1), theme: RenderFixtures.theme
+        let svg = try SVGDocument.render(
+            layout, theme: RenderFixtures.theme, config: RenderFixtures.config, drawing: "<path/>"
         )
-        XCTAssertEqual(try markers.reference(to: .arrowEnd, color: "pink").finished(), "url(#arrow-0)")
+        XCTAssertTrue(svg.hasSuffix(" fill=\"#FFFFFF\"/><path/></svg>"), svg)
     }
 
     /// The document passes the check that every SVG goes through before display, and
@@ -124,7 +120,9 @@ final class SVGDocumentTests: XCTestCase {
     func testDocumentSurvivesSanitizingAndSizing() throws {
         let graph = RenderFixtures.gitGraph(offsetX: 5, offsetY: 6)
         let layout = RenderFixtures.layout(.gitGraph, graph, width: 1, height: 1)
-        let svg = try SVGDocument.render(layout, theme: RenderFixtures.theme, config: RenderFixtures.config) { _ in "" }
+        let svg = try SVGDocument.render(
+            layout, theme: RenderFixtures.theme, config: RenderFixtures.config, drawing: ""
+        )
         XCTAssertEqual(SVGSanitizer.sanitize(svg), svg)
         XCTAssertEqual(SVGSizing.intrinsicSize(fromSVG: svg), SVGIntrinsicSize(width: 300.55, height: 120))
     }
@@ -132,7 +130,9 @@ final class SVGDocumentTests: XCTestCase {
     func testNonFiniteSizeIsAnError() {
         let layout = RenderFixtures.layout(.flowchart, width: .infinity, height: 1)
         XCTAssertThrowsError(
-            try SVGDocument.render(layout, theme: RenderFixtures.theme, config: RenderFixtures.config) { _ in "" }
+            try SVGDocument.render(
+            layout, theme: RenderFixtures.theme, config: RenderFixtures.config, drawing: ""
+        )
         )
     }
 
@@ -158,15 +158,23 @@ final class SVGDocumentTests: XCTestCase {
         return config
     }
 
-    /// Compare each document up to the end of its marker definitions.
+    /// The Rust renderer writes the list of fonts of the theme.
+    private func withOwnFont(_ svg: String) -> String {
+        svg.replacingOccurrences(of: "font-family:[^;]*;", with: "font-family:Arial;", options: .regularExpression)
+    }
+
+    /// Compare each document up to the drawing. The Rust renderer defines its markers
+    /// there, and declares a namespace for its links.
     private func assertMatchRust(_ shells: [String: Shell]) throws {
         let expected = try RenderGoldens.helpers()
         for (name, shell) in shells {
             let svg = try SVGDocument.render(
-                shell.layout, theme: RenderFixtures.theme, config: shell.config, dimensions: shell.dimensions
-            ) { _ in "" }
-            let golden = try XCTUnwrap(expected["shell \(name)"], name)
-            XCTAssertEqual(svg, golden + "</svg>", name)
+                shell.layout, theme: RenderFixtures.theme, config: shell.config,
+                dimensions: shell.dimensions, drawing: ""
+            )
+            let golden = try XCTUnwrap(expected["shell \(name)"]?.components(separatedBy: "<defs>").first, name)
+                .replacingOccurrences(of: " xmlns:xlink=\"http://www.w3.org/1999/xlink\"", with: "")
+            XCTAssertEqual(svg, withOwnFont(golden) + "</svg>", name)
         }
     }
 }
