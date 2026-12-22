@@ -33,8 +33,8 @@ extension LabelPlacement {
                     continue
                 }
                 let path = labels.paths[index]
-                let gap = polylineRectDistance(path, rect)
-                let distance = pointPolylineDistance(center, path)
+                let gap = path.distance(to: rect)
+                let distance = path.distance(to: center)
                 if !gap.isFinite || !distance.isFinite { continue }
                 if gap <= maxGap + 0.05 && distance <= maxGap + 0.05 { continue }
 
@@ -44,7 +44,7 @@ extension LabelPlacement {
                 )
                 labels.centers[index] = attachment.bestCenter { candidate in
                     var covered: Float = 0
-                    for obstacle in obstacles.nodes {
+                    for obstacle in obstacles.nodes.rects {
                         covered += overlapArea(candidate, obstacle)
                     }
                     for (other, otherRect) in rects.enumerated() where other != index {
@@ -60,7 +60,7 @@ extension LabelPlacement {
     private struct Attachment {
         let box: LabelBox
         let center: LayoutPoint
-        let path: [LayoutPoint]
+        let path: PathOutline
         let kind: DiagramKind
         let maxGap: Float
         let bounds: Bounds?
@@ -74,9 +74,9 @@ extension LabelPlacement {
             var bestScore = Float.infinity
             for candidate in candidates(targetGap: targetGap) {
                 let rect = box.rect(at: candidate)
-                let gap = polylineRectDistance(path, rect)
+                let gap = path.distance(to: rect)
                 if !gap.isFinite { continue }
-                let distance = pointPolylineDistance(candidate, path)
+                let distance = path.distance(to: candidate)
                 var overlap = coveredArea(rect)
                 if let bounds { overlap += outsideArea(rect, bounds) }
                 let dx = candidate.x - center.x
@@ -96,7 +96,7 @@ extension LabelPlacement {
         }
 
         private func candidates(targetGap: Float) -> [LayoutPoint] {
-            let anchor = edgeLabelAnchor(on: path, nearestTo: center) ?? edgeLabelAnchor(on: path)
+            let anchor = path.nearestAnchor(to: center) ?? edgeLabelAnchor(on: path.points)
             let normalX = -anchor.directionY
             let normalY = anchor.directionX
             let side: Float = (center.x - anchor.x) * normalX + (center.y - anchor.y) * normalY >= 0
@@ -118,15 +118,8 @@ extension LabelPlacement {
                     )
                 }
             }
-            return candidates.centers + unclampedCenter(notIn: candidates)
-        }
-
-        /// The present place, unless it is among `candidates`. It is not moved inside
-        /// the bounds.
-        private func unclampedCenter(notIn candidates: CandidateCenters) -> [LayoutPoint] {
-            var all = CandidateCenters(box: box, bounds: nil, centers: candidates.centers)
-            all.add(center)
-            return Array(all.centers.dropFirst(candidates.centers.count))
+            // The present place is not moved inside the bounds.
+            return CandidateCenters.extend(candidates.centers, by: [center])
         }
     }
 }

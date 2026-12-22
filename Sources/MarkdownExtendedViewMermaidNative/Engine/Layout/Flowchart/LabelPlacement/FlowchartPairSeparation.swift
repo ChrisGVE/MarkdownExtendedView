@@ -23,7 +23,7 @@ extension LabelPlacement {
         let overlap = CenterLabelOverlapScore(
             rects: entries.map { $0.box.rect(at: $0.currentCenter) }
         )
-        let wideCount = entries.filter { isWiderThanTall($0.path) }.count
+        let wideCount = entries.filter { isWiderThanTall($0.path.points) }.count
         return wideCount * 2 >= entries.count && overlap.count > 0 && overlap.total >= 10
     }
 
@@ -33,10 +33,15 @@ extension LabelPlacement {
         of entries: inout [FlowchartCenterLabelEntry], around obstacles: CenterLabelObstacles,
         addsSeparationCandidates: Bool
     ) -> Bool {
-        let rects = entries.map(\.currentObstacleRect)
-        for first in rects.indices {
-            for second in rects.indices.dropFirst(first + 1)
-            where overlapArea(rects[first], rects[second]) > labelOverlapWideThreshold {
+        let rects = RectIndex(entries.map(\.currentObstacleRect))
+        for (first, rect) in rects.rects.enumerated() {
+            var overlapping: [Int] = []
+            rects.forEach(near: rect) { second in
+                if second > first && overlapArea(rect, rects.rects[second]) > labelOverlapWideThreshold {
+                    overlapping.append(second)
+                }
+            }
+            for second in overlapping {
                 for (index, blocking) in [(first, second), (second, first)] {
                     let search = SeparationSearch(
                         entry: entries[index], rects: rects, index: index, blocking: blocking,
@@ -56,25 +61,26 @@ extension LabelPlacement {
     /// The search for a place where one label of an overlapping pair is clear.
     private struct SeparationSearch {
         let entry: FlowchartCenterLabelEntry
-        let others: [LayoutRect]
+        /// The areas of all labels, and which of them is that of `entry`.
+        let rects: RectIndex
+        let index: Int
         let candidates: [LayoutPoint]
         let obstacles: CenterLabelObstacles
         let ladder: [PlaceLimits]
 
         init(
-            entry: FlowchartCenterLabelEntry, rects: [LayoutRect], index: Int, blocking: Int,
+            entry: FlowchartCenterLabelEntry, rects: RectIndex, index: Int, blocking: Int,
             obstacles: CenterLabelObstacles, addsSeparationCandidates: Bool
         ) {
             self.entry = entry
             self.obstacles = obstacles
-            var others = rects
-            others.remove(at: index)
-            self.others = others
+            self.rects = rects
+            self.index = index
 
             var ladder = [PlaceLimits(gap: true, centerBand: true, noOverlap: true)]
             if addsSeparationCandidates {
                 candidates = Self.candidates(
-                    for: entry, beside: rects[blocking], bounds: obstacles.bounds
+                    for: entry, beside: rects.rects[blocking], bounds: obstacles.bounds
                 )
                 ladder += [
                     PlaceLimits(gap: true, centerBand: false, noOverlap: true),
@@ -108,8 +114,9 @@ extension LabelPlacement {
                 if limits.noOverlap && overlapPenalty != nil { continue }
                 if limits.gap && !isAtAllowedGap(candidate, entry) { continue }
                 var cost = flowchartCenterLabelRefineCost(
-                    entry, at: candidate, others: others, nodes: obstacles.nodes,
-                    edges: obstacles.edges
+                    entry, at: candidate, others: rects, ignoring: index, nodes: obstacles.nodes,
+                    edges: obstacles.edges,
+                    limit: CostLimit(best: bestCost.primary, surcharge: overlapPenalty ?? 0)
                 )
                 cost.primary += overlapPenalty ?? 0
                 if best == nil || cost.isBetter(than: bestCost) {
@@ -125,15 +132,15 @@ extension LabelPlacement {
             let rect = entry.box.obstacleRect(at: center, kind: .flowchart)
             var penalty: Float = 0
             var overlaps = false
-            for other in others {
-                let overlap = overlapArea(rect, other)
+            rects.forEach(near: rect) { other in
+                let overlap = other == index ? 0 : overlapArea(rect, rects.rects[other])
                 if overlap > labelOverlapWideThreshold {
                     overlaps = true
                     penalty += (overlap / entry.box.area) * 140
                 }
             }
-            for node in obstacles.nodes {
-                let overlap = overlapArea(rect, node)
+            obstacles.nodes.forEach(near: rect) { node in
+                let overlap = overlapArea(rect, obstacles.nodes.rects[node])
                 if overlap > labelOverlapWideThreshold {
                     overlaps = true
                     penalty += (overlap / entry.box.area) * 180
@@ -164,9 +171,7 @@ extension LabelPlacement {
                 beside.add(LayoutPoint(x: center.x, y: above))
                 beside.add(LayoutPoint(x: center.x, y: below))
             }
-            var all = CandidateCenters(box: box, bounds: nil, centers: entry.candidates)
-            for center in beside.centers { all.add(center) }
-            return all.centers
+            return CandidateCenters.extend(entry.candidates, by: beside.centers)
         }
     }
 }

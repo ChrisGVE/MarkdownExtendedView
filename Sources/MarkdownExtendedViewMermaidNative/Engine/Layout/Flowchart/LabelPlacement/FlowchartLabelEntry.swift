@@ -20,7 +20,7 @@ extension LabelPlacement {
     struct FlowchartCenterLabelEntry {
         let edgeIndex: Int
         let box: LabelBox
-        let path: [LayoutPoint]
+        let path: PathOutline
         /// The point of the path nearest to where the label was.
         let initialCenter: LayoutPoint
         let initialPose: PathPose
@@ -42,12 +42,12 @@ extension LabelPlacement {
             try Task.checkCancellation()
             let path = labels.paths[index]
             let center = box.clamped(placedCenter, to: bounds)
-            let anchor = edgeLabelAnchor(on: path, nearestTo: center) ?? edgeLabelAnchor(on: path)
+            let anchor = path.nearestAnchor(to: center) ?? edgeLabelAnchor(on: path.points)
             let initialCenter = LayoutPoint(x: anchor.x, y: anchor.y)
             entries.append(
                 FlowchartCenterLabelEntry(
                     edgeIndex: index, box: box, path: path, initialCenter: initialCenter,
-                    initialPose: edgeRelativePose(path, initialCenter)
+                    initialPose: path.pose(of: initialCenter)
                         ?? PathPose(along: 0.5, signedDistance: 0),
                     currentCenter: center,
                     candidates: flowchartCenterLabelCandidates(
@@ -68,13 +68,13 @@ extension LabelPlacement {
     ]
 
     private static func flowchartCenterLabelCandidates(
-        for box: LabelBox, on path: [LayoutPoint], near center: LayoutPoint, bounds: Bounds?,
+        for box: LabelBox, on path: PathOutline, near center: LayoutPoint, bounds: Bounds?,
         fontSize: Float
     ) -> [LayoutPoint] {
         var candidates = CandidateCenters(box: box, bounds: bounds)
         candidates.add(center)
-        var anchors = searchAnchors(on: path, near: center, terminalSegments: true)
-        if let pose = edgeRelativePose(path, center) {
+        var anchors = searchAnchors(on: path.points, near: center, terminalSegments: true)
+        if let pose = path.pose(of: center) {
             anchors = anchorsNearest(to: pose.along, among: anchors, on: path)
         }
         for anchor in anchors {
@@ -90,10 +90,10 @@ extension LabelPlacement {
     /// At most 6 of `anchors`, the nearest along the path first: those within 0.18 of
     /// its length from the position `along`, and at least 3 where there are as many.
     private static func anchorsNearest(
-        to along: Float, among anchors: [PathAnchor], on path: [LayoutPoint]
+        to along: Float, among anchors: [PathAnchor], on path: PathOutline
     ) -> [PathAnchor] {
         let scored = anchors.map { anchor -> (anchor: PathAnchor, distance: Float) in
-            let pose = edgeRelativePose(path, LayoutPoint(x: anchor.x, y: anchor.y))
+            let pose = path.pose(of: LayoutPoint(x: anchor.x, y: anchor.y))
             return (anchor, abs((pose?.along ?? along) - along))
         }
         var nearest: [PathAnchor] = []
@@ -102,5 +102,18 @@ extension LabelPlacement {
             if nearest.count >= 6 { break }
         }
         return nearest
+    }
+}
+
+extension LabelPlacement.FlowchartCenterLabelEntry {
+    init(
+        edgeIndex: Int, box: LabelPlacement.LabelBox, path: [LayoutPoint], initialCenter: LayoutPoint,
+        initialPose: LabelPlacement.PathPose, currentCenter: LayoutPoint, candidates: [LayoutPoint]
+    ) {
+        self.init(
+            edgeIndex: edgeIndex, box: box, path: LabelPlacement.PathOutline(path),
+            initialCenter: initialCenter, initialPose: initialPose, currentCenter: currentCenter,
+            candidates: candidates
+        )
     }
 }

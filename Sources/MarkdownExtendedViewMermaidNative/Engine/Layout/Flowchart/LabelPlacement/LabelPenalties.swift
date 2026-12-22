@@ -17,7 +17,10 @@
 
 extension LabelPlacement {
     /// What the places of one label are judged against.
-    struct LabelPenaltyContext {
+    ///
+    /// A class, because each use of a structure with so many lists would count references
+    /// to all of them, which takes longer than some of the questions.
+    final class LabelPenaltyContext {
         let kind: DiagramKind
         /// Nodes and subgraph titles, followed by the labels placed so far.
         let occupied: ObstacleGrid
@@ -26,8 +29,25 @@ extension LabelPlacement {
         let edgeObstacles: EdgeObstacles
         /// The edge that the label belongs to.
         let edgeIndex: Int
-        let ownPath: [LayoutPoint]
+        let ownPath: PathOutline
         let bounds: Bounds?
+        /// An entry of `occupied` that does not count: the label itself.
+        let ignoredIndex: Int?
+
+        init(
+            kind: DiagramKind, occupied: ObstacleGrid, nodeObstacleCount: Int,
+            edgeObstacles: EdgeObstacles, edgeIndex: Int, ownPath: PathOutline, bounds: Bounds?,
+            ignoredIndex: Int? = nil
+        ) {
+            self.kind = kind
+            self.occupied = occupied
+            self.nodeObstacleCount = nodeObstacleCount
+            self.edgeObstacles = edgeObstacles
+            self.edgeIndex = edgeIndex
+            self.ownPath = ownPath
+            self.bounds = bounds
+            self.ignoredIndex = ignoredIndex
+        }
     }
 
     /// The cost of placing a label at `rect`: first what it covers and how badly it
@@ -37,71 +57,141 @@ extension LabelPlacement {
         _ rect: LayoutRect, anchorX: Float, anchorY: Float, box: LabelBox,
         in context: LabelPenaltyContext
     ) -> LabelCost {
-        let area = box.area
-        var overlap: Float = 0
-        addOccupiedOverlap(to: &overlap, rect, in: context)
-        addForeignEdgeOverlap(to: &overlap, rect, area: area, in: context)
-        if let bounds = context.bounds {
-            overlap += outsideArea(rect, bounds) * Weight.outside
-        }
-
-        var ownEdgeRect = rect
-        if context.kind == .state {
-            // A state label is measured from its text, not from its padding.
-            let padX = Float.maximum(rect.width - box.width, 0) * 0.5
-            let padY = Float.maximum(rect.height - box.height, 0) * 0.5
-            ownEdgeRect = LayoutRect(
-                x: rect.x + padX, y: rect.y + padY, width: box.width, height: box.height
-            )
-        }
-        let gap = polylineRectDistance(context.ownPath, ownEdgeRect)
-        if gap.isFinite {
-            addOwnEdgePenalty(to: &overlap, gap: gap, area: area, kind: context.kind)
-        }
-
-        let dx = (rect.x + rect.width * 0.5) - anchorX
-        let dy = (rect.y + rect.height * 0.5) - anchorY
-        let distance = (dx * dx + dy * dy).squareRoot()
-        return LabelCost(primary: overlap / area, secondary: distance / box.span)
+        LabelCost(
+            primary: labelPenalty(rect, box: box, in: context),
+            secondary: anchorDistance(of: rect, anchorX: anchorX, anchorY: anchorY, box: box)
+        )
     }
 
+    /// The distance of a label at `rect` from its anchor, relative to its size.
+    static func anchorDistance(
+        of rect: LayoutRect, anchorX: Float, anchorY: Float, box: LabelBox
+    ) -> Float {
+        let dx = (rect.x + rect.width * 0.5) - anchorX
+        let dy = (rect.y + rect.height * 0.5) - anchorY
+        return (dx * dx + dy * dy).squareRoot() / box.span
+    }
+
+    /// The primary cost of placing a label at `rect`. When that exceeds `limit`, the
+    /// result can be too low, but it exceeds `limit` as well.
+    ///
+    /// `gap` is the distance between `rect` and the own edge, if it is known.
+    static func labelPenalty(
+        _ rect: LayoutRect, gap: Float? = nil, box: LabelBox, in context: LabelPenaltyContext,
+        limit: CostLimit = .none
+    ) -> Float {
+        let area = box.area
+        let ownGap = ownEdgeGap(rect, known: gap, box: box, in: context)
+        let outside = outsidePenalty(rect, in: context)
+        func penalty(_ overlap: Float) -> Float {
+            var total = overlap + outside
+            if ownGap.isFinite {
+                addOwnEdgePenalty(to: &total, gap: ownGap, area: area, kind: context.kind)
+            }
+            return total / area
+        }
+        func isExceeded(by overlap: Float) -> Bool { limit.isExceeded(by: penalty(overlap)) }
+
+        var overlap: Float = 0
+        if !isExceeded(by: overlap),
+           addOccupiedOverlap(to: &overlap, rect, in: context, isExceeded: isExceeded) {
+            _ = addForeignEdgeOverlap(
+                to: &overlap, rect, area: area, in: context, isExceeded: isExceeded
+            )
+        }
+        return penalty(overlap)
+    }
+
+    private static func outsidePenalty(_ rect: LayoutRect, in context: LabelPenaltyContext) -> Float {
+        context.bounds.map { outsideArea(rect, $0) * Weight.outside } ?? 0
+    }
+
+    /// Distance between a label at `rect` and its own edge.
+    private static func ownEdgeGap(
+        _ rect: LayoutRect, known: Float?, box: LabelBox, in context: LabelPenaltyContext
+    ) -> Float {
+        guard context.kind == .state else { return known ?? context.ownPath.distance(to: rect) }
+        // A state label is measured from its text, not from its padding.
+        let padX = Float.maximum(rect.width - box.width, 0) * 0.5
+        let padY = Float.maximum(rect.height - box.height, 0) * 0.5
+        return context.ownPath.distance(
+            to: LayoutRect(x: rect.x + padX, y: rect.y + padY, width: box.width, height: box.height)
+        )
+    }
+
+    /// Returns `false` when `isExceeded` holds for `total`, which can then be too low.
     private static func addOccupiedOverlap(
-        to total: inout Float, _ rect: LayoutRect, in context: LabelPenaltyContext
-    ) {
+        to total: inout Float, _ rect: LayoutRect, in context: LabelPenaltyContext,
+        isExceeded: (Float) -> Bool
+    ) -> Bool {
         let isFlowchart = context.kind == .flowchart
         let nodeWeight = isFlowchart ? Weight.nodeOverlapFlowchart : Weight.nodeOverlap
         let labelWeight = isFlowchart ? Weight.labelOverlapFlowchart : Weight.labelOverlap
         let nodeCount = context.nodeObstacleCount
-        var sum = total
-        context.occupied.forEachIndex(near: rect) { index in
-            let overlap = overlapArea(rect, context.occupied.rects[index])
-            if overlap > 0 {
-                sum += overlap * (index < nodeCount ? nodeWeight : labelWeight)
-            }
-        }
-        total = sum
+        let ignoredIndex = context.ignoredIndex
+        return addOverlap(to: &total, rect, with: context.occupied, isExceeded: isExceeded) { index in
+            if index == ignoredIndex { return nil }
+            return index < nodeCount ? nodeWeight : labelWeight
+        } != nil
     }
 
+    /// The same for the edges of others.
     private static func addForeignEdgeOverlap(
-        to total: inout Float, _ rect: LayoutRect, area: Float, in context: LabelPenaltyContext
-    ) {
+        to total: inout Float, _ rect: LayoutRect, area: Float, in context: LabelPenaltyContext,
+        isExceeded: (Float) -> Bool
+    ) -> Bool {
         let isFlowchart = context.kind == .flowchart
         let weight = isFlowchart ? Weight.edgeOverlapFlowchart : Weight.edgeOverlap
-        let obstacles = context.edgeObstacles
+        let touch = isFlowchart ? area * Weight.foreignEdgeTouchFlowchart : 0
+        let owners = context.edgeObstacles.owners
         let edgeIndex = context.edgeIndex
-        var sum = total
-        var covered: Float = 0
-        obstacles.grid.forEachIndex(near: rect) { index in
-            if obstacles.owners[index] == edgeIndex { return }
-            let overlap = overlapArea(rect, obstacles.grid.rects[index])
-            sum += overlap * weight
-            if overlap > 0 { covered += overlap }
-        }
+        guard let covered = addOverlap(
+            to: &total, rect, with: context.edgeObstacles.grid, surcharge: touch,
+            isExceeded: isExceeded, weight: { owners[$0] == edgeIndex ? nil : weight }
+        ) else { return false }
         if isFlowchart {
-            sum += covered * Weight.foreignEdgeOverlapFlowchart
-            if covered > 0 { sum += area * Weight.foreignEdgeTouchFlowchart }
+            total += covered * Weight.foreignEdgeOverlapFlowchart
+            if covered > 0 { total += touch }
         }
-        total = sum
+        return true
+    }
+
+    /// Add to `total` what `rect` covers of the rectangles in `obstacles`, each with its
+    /// `weight`; those without one do not count. Returns the area covered.
+    ///
+    /// When the cost is too high as soon as something is covered, `total` can become too
+    /// low, but `isExceeded` holds for it, and the result is `nil`. `surcharge` is what
+    /// the caller is going to add if anything is covered.
+    @inline(__always)
+    private static func addOverlap(
+        to total: inout Float, _ rect: LayoutRect, with obstacles: ObstacleGrid,
+        surcharge: Float = 0, isExceeded: (Float) -> Bool, weight: (Int) -> Float?
+    ) -> Float? {
+        // While they are searched, the overlaps are summed in the order in which they are
+        // found. That sum rounds differently from the one in the right order, but by far
+        // less than the hundredth taken off.
+        var sum = total + surcharge
+        var count = 0
+        var exactTotal = total
+        var covered: Float = 0
+        let isComplete = obstacles.forEachIndex(near: rect, within: 0) { index in
+            guard let weight = weight(index) else { return .skip }
+            let overlap = overlapArea(rect, obstacles.rects[index])
+            guard overlap > 0 else { return .skip }
+            sum += overlap * weight
+            count += 1
+            return count < 1000 && isExceeded(sum * 0.99) ? .stop : .take
+        } _: { index in
+            let overlap = overlapArea(rect, obstacles.rects[index])
+            exactTotal += overlap * (weight(index) ?? 0)
+            covered += overlap
+        }
+        if !isComplete {
+            total = sum * 0.99
+            return nil
+        }
+        total = exactTotal
+        return covered
     }
 
     /// Weights of the distance `gap` between a label and its own edge.
@@ -146,5 +236,19 @@ extension LabelPlacement {
         if gap <= OwnEdgeGap.touch {
             total += area * weights.touch
         }
+    }
+}
+
+extension LabelPlacement.LabelPenaltyContext {
+    convenience init(
+        kind: DiagramKind, occupied: LabelPlacement.ObstacleGrid, nodeObstacleCount: Int,
+        edgeObstacles: LabelPlacement.EdgeObstacles, edgeIndex: Int, ownPath: [LayoutPoint],
+        bounds: LabelPlacement.Bounds?
+    ) {
+        self.init(
+            kind: kind, occupied: occupied, nodeObstacleCount: nodeObstacleCount,
+            edgeObstacles: edgeObstacles, edgeIndex: edgeIndex,
+            ownPath: LabelPlacement.PathOutline(ownPath), bounds: bounds
+        )
     }
 }

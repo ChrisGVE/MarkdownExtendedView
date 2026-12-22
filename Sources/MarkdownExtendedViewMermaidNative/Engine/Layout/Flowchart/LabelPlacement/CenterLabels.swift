@@ -22,12 +22,12 @@ extension LabelPlacement {
         let boxes: [LabelBox?]
         /// Where the labels are; `nil` until a label is placed.
         var centers: [LayoutPoint?]
-        let paths: [[LayoutPoint]]
+        let paths: [PathOutline]
 
         init(edges: [EdgeLayout], padding: EdgeLabelPadding) {
             boxes = edges.map { edge in edge.label.map { LabelBox($0, padding: padding) } }
             centers = edges.map(\.labelAnchor)
-            paths = edges.map(\.points)
+            paths = edges.map { PathOutline($0.points) }
         }
 
         /// The label of edge `index`, when it has one that is already placed.
@@ -37,17 +37,19 @@ extension LabelPlacement {
         }
 
         /// What places for the label of edge `index` are judged against, when `occupied`
-        /// holds the nodes and the labels to keep clear of.
+        /// holds the nodes and the labels to keep clear of. The one at `ignoredIndex` does
+        /// not count.
         ///
         /// Pass the result on without keeping it. While it exists, `occupied` is shared,
         /// and adding a label to it would copy it.
         func penaltyContext(
-            for index: Int, occupied: ObstacleGrid, around obstacles: CenterLabelObstacles
+            for index: Int, occupied: ObstacleGrid, ignoring ignoredIndex: Int? = nil,
+            around obstacles: CenterLabelObstacles
         ) -> LabelPenaltyContext {
             LabelPenaltyContext(
-                kind: obstacles.kind, occupied: occupied, nodeObstacleCount: obstacles.nodes.count,
+                kind: obstacles.kind, occupied: occupied, nodeObstacleCount: obstacles.nodes.rects.count,
                 edgeObstacles: obstacles.edges, edgeIndex: index, ownPath: paths[index],
-                bounds: obstacles.bounds
+                bounds: obstacles.bounds, ignoredIndex: ignoredIndex
             )
         }
 
@@ -65,10 +67,10 @@ extension LabelPlacement {
     struct CenterLabelObstacles {
         let kind: DiagramKind
         let bounds: Bounds?
-        let nodes: [LayoutRect]
+        let nodes: RectIndex
         let edges: EdgeObstacles
 
-        init(scene: Scene, bounds: Bounds?, paths: [[LayoutPoint]], padding: EdgeLabelPadding) {
+        init(scene: Scene, bounds: Bounds?, paths: [PathOutline], padding: EdgeLabelPadding) {
             kind = scene.kind
             self.bounds = bounds
             var nodes = buildLabelObstacles(
@@ -82,9 +84,9 @@ extension LabelPlacement {
                 let pad = Float.maximum(scene.fontSize * 0.2, 2)
                 nodes += buildNodeTextObstacles(in: scene, pad: pad)
             }
-            self.nodes = nodes
+            self.nodes = RectIndex(nodes)
             edges = EdgeObstacles(
-                paths: paths, pad: Float.maximum(scene.fontSize * 0.35, padding.y)
+                paths: paths.map(\.points), pad: Float.maximum(scene.fontSize * 0.35, padding.y)
             )
         }
     }

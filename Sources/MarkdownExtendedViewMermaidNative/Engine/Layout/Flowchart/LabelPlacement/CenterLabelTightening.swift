@@ -23,25 +23,29 @@ extension LabelPlacement {
     ) throws {
         let limits = centerLabelGapLimits(kind: obstacles.kind)
         let isStateOrClass = obstacles.kind == .state || obstacles.kind == .class
-        let fixedGrid = ObstacleGrid(obstacles.nodes)
+        // The nodes, followed by the labels in their order. A label ignores itself.
+        var occupied = ObstacleGrid(obstacles.nodes.rects)
+        var slots = [Int?](repeating: nil, count: labels.boxes.count)
+        for index in labels.boxes.indices {
+            guard let (box, center) = labels.placed(index) else { continue }
+            slots[index] = occupied.rects.count
+            occupied.append(box.obstacleRect(at: center, kind: obstacles.kind))
+        }
         for _ in 0..<(isStateOrClass ? 6 : 4) {
             var moved = false
             for index in labelsByGap(labels, locked: locked, above: limits.target + 0.3) {
                 try Task.checkCancellation()
-                guard let (box, center) = labels.placed(index) else { continue }
-                var occupied = fixedGrid
-                for other in labels.boxes.indices where other != index {
-                    guard let (box, center) = labels.placed(other) else { continue }
-                    occupied.append(box.obstacleRect(at: center, kind: obstacles.kind))
-                }
-                let search = TighteningSearch(
+                guard let (box, center) = labels.placed(index), let slot = slots[index] else { continue }
+                // The search is not kept: `occupied` would be copied when it changes.
+                let better = TighteningSearch(
                     box: box, center: center, limits: limits,
                     context: labels.penaltyContext(
-                        for: index, occupied: occupied, around: obstacles
+                        for: index, occupied: occupied, ignoring: slot, around: obstacles
                     )
-                )
-                if let better = search.betterCenter() {
+                ).betterCenter()
+                if let better {
                     labels.centers[index] = better
+                    occupied.replace(at: slot, with: box.obstacleRect(at: better, kind: obstacles.kind))
                     moved = true
                 }
             }
@@ -55,7 +59,7 @@ extension LabelPlacement {
     ) -> [Int] {
         let far: [(index: Int, gap: Float)] = labels.boxes.indices.compactMap { index in
             guard !locked[index], let (box, center) = labels.placed(index) else { return nil }
-            let gap = polylineRectDistance(labels.paths[index], box.rect(at: center))
+            let gap = labels.paths[index].distance(to: box.rect(at: center))
             return gap.isFinite && gap > minimum ? (index, gap) : nil
         }
         return sortedStably(far, descending: true, by: \.gap).map(\.index)
@@ -107,18 +111,25 @@ extension LabelPlacement {
 
         private func place(at center: LayoutPoint) -> Place {
             let rect = box.rect(at: center)
-            let gap = polylineRectDistance(context.ownPath, rect)
-            return Place(center: center, cost: cost(at: center, rect, gap: gap), gap: gap)
+            let gap = context.ownPath.distance(to: rect)
+            let cost = LabelCost(
+                primary: primaryCost(of: rect, gap: gap, limit: .infinity),
+                secondary: secondaryCost(of: rect, at: center)
+            )
+            return Place(center: center, cost: cost, gap: gap)
         }
 
-        private func cost(at center: LayoutPoint, _ rect: LayoutRect, gap: Float) -> LabelCost {
-            let anchor = edgeLabelAnchor(on: context.ownPath, nearestTo: center)
-                ?? edgeLabelAnchor(on: context.ownPath)
-            var cost = labelPenalties(
-                rect, anchorX: anchor.x, anchorY: anchor.y, box: box, in: context
-            )
-            cost.primary += centerLabelGapPenalty(gap, limits: limits)
-            return cost
+        /// When the result exceeds `limit`, it can be too low.
+        private func primaryCost(of rect: LayoutRect, gap: Float, limit: Float) -> Float {
+            let gapPenalty = centerLabelGapPenalty(gap, limits: limits)
+            let limit = CostLimit(best: limit, surcharge: gapPenalty)
+            return labelPenalty(rect, gap: gap, box: box, in: context, limit: limit) + gapPenalty
+        }
+
+        private func secondaryCost(of rect: LayoutRect, at center: LayoutPoint) -> Float {
+            let anchor = context.ownPath.nearestAnchor(to: center)
+                ?? edgeLabelAnchor(on: context.ownPath.points)
+            return anchorDistance(of: rect, anchorX: anchor.x, anchorY: anchor.y, box: box)
         }
 
         private func consider(
@@ -126,12 +137,17 @@ extension LabelPlacement {
         ) {
             if isAlmostSamePlace(candidate, center) { return }
             let rect = box.rect(at: candidate)
-            let gap = polylineRectDistance(context.ownPath, rect)
+            let gap = context.ownPath.distance(to: rect)
             if !allowAboveHardMax && gap.isFinite && gap > limits.hardMax { return }
-            var cost = cost(at: candidate, rect, gap: gap)
+            let primary = primaryCost(of: rect, gap: gap, limit: best.cost.primary)
+            if CostLimit(best: best.cost.primary).isExceeded(by: primary) { return }
             let dx = candidate.x - center.x
             let dy = candidate.y - center.y
-            cost.secondary += (dx * dx + dy * dy).squareRoot() / box.span * 0.35
+            let cost = LabelCost(
+                primary: primary,
+                secondary: secondaryCost(of: rect, at: candidate)
+                    + (dx * dx + dy * dy).squareRoot() / box.span * 0.35
+            )
             if cost.isBetter(than: best.cost) {
                 best = Place(center: candidate, cost: cost, gap: gap)
             }
@@ -142,7 +158,7 @@ extension LabelPlacement {
             var candidates = CandidateCenters(box: box, bounds: context.bounds)
             candidates.add(center)
             let anchors = searchAnchors(
-                on: context.ownPath, near: center,
+                on: context.ownPath.points, near: center,
                 terminalSegments: kind == .flowchart || kind == .state
             )
             let steps = TighteningSteps.steps(for: kind)

@@ -17,32 +17,42 @@
 
 extension LabelPlacement {
     /// The cost of placing the label of `entry` at `center`. `others` are the areas of
-    /// the other labels; the secondary cost is the distance from the initial place.
+    /// the labels, of which the one at `ignoredIndex` does not count; the secondary cost
+    /// is the distance from the initial place.
+    ///
+    /// When the primary cost exceeds `limit`, the result can be too low, but it exceeds
+    /// `limit` as well.
     static func flowchartCenterLabelRefineCost(
-        _ entry: FlowchartCenterLabelEntry, at center: LayoutPoint, others: [LayoutRect],
-        nodes: [LayoutRect], edges: EdgeObstacles
+        _ entry: FlowchartCenterLabelEntry, at center: LayoutPoint, others: RectIndex,
+        ignoring ignoredIndex: Int? = nil, nodes: RectIndex, edges: EdgeObstacles,
+        limit: CostLimit = .none
     ) -> LabelCost {
         let box = entry.box
         let obstacleRect = box.obstacleRect(at: center, kind: .flowchart)
-        let pose = edgeRelativePose(entry.path, center)
-        let labelContact = contact(of: obstacleRect, with: others)
-        let nodeContact = contact(of: obstacleRect, with: nodes)
+        let pose = entry.path.pose(of: center)
+        let ownEdge = ownEdgePenalty(entry, at: center, pose: pose)
+        let edgeCenter = edgeCenterPenalty(entry, at: center, pose: pose)
+        let dx = center.x - entry.initialCenter.x
+        let dy = center.y - entry.initialCenter.y
+        let secondary = (dx * dx + dy * dy).squareRoot() / box.span
 
-        var primary = Float(nodeContact.count) * 130
+        /// The primary cost, from the cost of what the label touches.
+        func cost(_ contacts: Float, _ foreignEdges: Float = 0) -> LabelCost {
+            LabelCost(primary: contacts + ownEdge + foreignEdges + edgeCenter, secondary: secondary)
+        }
+        var primary: Float = 0
+        if limit.isExceeded(by: cost(primary).primary) { return cost(primary) }
+        let nodeContact = contact(of: obstacleRect, with: nodes, ignoring: nil)
+        primary = Float(nodeContact.count) * 130
         primary += (nodeContact.area / box.area) * 48
         primary += nodeContact.missingGap * 6
+        if limit.isExceeded(by: cost(primary).primary) { return cost(primary) }
+        let labelContact = contact(of: obstacleRect, with: others, ignoring: ignoredIndex)
         primary += Float(labelContact.count) * 115
         primary += (labelContact.area / box.area) * 42
         primary += labelContact.missingGap * 5
-        primary += ownEdgePenalty(entry, at: center, pose: pose)
-        primary += foreignEdgePenalty(entry, obstacleRect, edges: edges)
-        primary += edgeCenterPenalty(entry, at: center, pose: pose)
-
-        let dx = center.x - entry.initialCenter.x
-        let dy = center.y - entry.initialCenter.y
-        return LabelCost(
-            primary: primary, secondary: (dx * dx + dy * dy).squareRoot() / box.span
-        )
+        if limit.isExceeded(by: cost(primary).primary) { return cost(primary) }
+        return cost(primary, foreignEdgePenalty(entry, obstacleRect, edges: edges))
     }
 
     /// How a label touches other rectangles.
@@ -66,9 +76,14 @@ extension LabelPlacement {
         }
     }
 
-    private static func contact(of rect: LayoutRect, with obstacles: [LayoutRect]) -> Contact {
+    /// Rectangles farther away than the wanted gap add nothing and are left out.
+    private static func contact(
+        of rect: LayoutRect, with obstacles: RectIndex, ignoring ignoredIndex: Int?
+    ) -> Contact {
         var contact = Contact()
-        for obstacle in obstacles { contact.add(rect, obstacle) }
+        obstacles.forEach(near: rect, within: flowchartLabelSoftGap) { index in
+            if index != ignoredIndex { contact.add(rect, obstacles.rects[index]) }
+        }
         return contact
     }
 
@@ -86,7 +101,7 @@ extension LabelPlacement {
                 abs(pose.signedDistance - entry.initialPose.signedDistance) / normalScale
             penalty += normalDrift * normalDrift * 1.6
         }
-        let gap = polylineRectDistance(entry.path, box.rect(at: center))
+        let gap = entry.path.distance(to: box.rect(at: center))
         guard gap.isFinite else { return penalty }
 
         let target = OwnEdgeGap.targetFlowchart
@@ -118,8 +133,10 @@ extension LabelPlacement {
         _ entry: FlowchartCenterLabelEntry, _ rect: LayoutRect, edges: EdgeObstacles
     ) -> Float {
         var contact = Contact()
-        edges.grid.forEachIndex(near: rect) { index in
-            if edges.owners[index] == entry.edgeIndex { return }
+        edges.grid.forEachIndex(near: rect, within: flowchartLabelSoftGap) { index in
+            edges.owners[index] != entry.edgeIndex
+                && rectGap(rect, edges.grid.rects[index]) < flowchartLabelSoftGap ? .take : .skip
+        } _: { index in
             contact.add(rect, edges.grid.rects[index])
         }
         return (contact.area / entry.box.area) * 48
@@ -132,7 +149,7 @@ extension LabelPlacement {
     private static func edgeCenterPenalty(
         _ entry: FlowchartCenterLabelEntry, at center: LayoutPoint, pose: PathPose?
     ) -> Float {
-        let distance = pointPolylineDistance(center, entry.path)
+        let distance = entry.path.distance(to: center)
         let band = flowchartPoseCenterBand(entry.path, center, entry.box)
         var penalty: Float = 0
         if distance < band.target {
@@ -153,7 +170,7 @@ extension LabelPlacement {
         guard let pose else { return penalty }
 
         let box = entry.box
-        let pathLength = Float.maximum(polylinePathLength(entry.path), 1)
+        let pathLength = Float.maximum(entry.path.length, 1)
         let shift = abs(pose.along - entry.initialPose.along) * pathLength
         let wantedShift = clamp(box.width * 0.95 + box.height * 0.35 + 8, 10, 28)
         let softShift = Float.minimum(wantedShift, pathLength * 0.28 + 2)

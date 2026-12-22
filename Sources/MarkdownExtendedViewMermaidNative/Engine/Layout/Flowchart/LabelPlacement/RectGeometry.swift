@@ -35,12 +35,12 @@ extension LabelPlacement {
     /// How many of `obstacles` cover more than `threshold` of `rect`, and how much
     /// they cover together.
     static func overlapStats(
-        _ rect: LayoutRect, _ obstacles: [LayoutRect], threshold: Float
+        _ rect: LayoutRect, _ obstacles: RectIndex, threshold: Float
     ) -> (count: Int, area: Float) {
         var count = 0
         var area: Float = 0
-        for obstacle in obstacles {
-            let overlap = overlapArea(rect, obstacle)
+        obstacles.forEach(near: rect) { index in
+            let overlap = overlapArea(rect, obstacles.rects[index])
             if overlap > threshold {
                 count += 1
                 area += overlap
