@@ -30,7 +30,16 @@ enum SVGTextAnchor: Sendable {
     }
 }
 
-/// The weights that diagrams use beside the normal one.
+/// Which part of a line its `y` coordinate gives.
+enum SVGTextBaseline: Sendable {
+    /// The line that letters stand on.
+    case alphabetic
+    /// Half the height of a lower-case letter above it, as `dominant-baseline` with
+    /// the value `middle`.
+    case middle
+}
+
+/// The weights that diagrams use beside the normal one. Both are drawn in bold.
 enum SVGFontWeight: Sendable {
     case semibold
     case bold
@@ -43,10 +52,12 @@ enum SVGFontWeight: Sendable {
     }
 }
 
-/// Writes the `<text>` elements of one diagram in the font of its theme.
+/// Writes the text of one diagram.
+///
+/// Every line is a `<text>` element of its own with its final position. The view that
+/// shows the diagrams does not draw `<tspan>` elements and does not know the
+/// attributes `dy` and `dominant-baseline`.
 struct SVGTextWriter {
-    /// The value of the `font-family` attribute.
-    let fontFamily: SVGMarkup
     /// Colour of text that is given none.
     let defaultColor: String
     let fontSize: Float
@@ -60,7 +71,6 @@ struct SVGTextWriter {
     private let dividerColor: String
 
     init(theme: Theme, config: LayoutConfig) {
-        fontFamily = "\(attribute: Self.normalizedFontFamily(theme.fontFamily))"
         defaultColor = theme.primaryTextColor
         fontSize = theme.fontSize
         lineHeightFactor = config.labelLineHeight
@@ -73,7 +83,7 @@ struct SVGTextWriter {
     ///
     /// `position.y` is the middle of the label, or the baseline of its first line
     /// when `onBaseline` is set. The size and the colour default to those of the
-    /// theme.
+    /// theme. A line that stands for a divider stays empty.
     func block(
         _ label: TextBlock,
         at position: LayoutPoint,
@@ -84,53 +94,87 @@ struct SVGTextWriter {
         onBaseline: Bool = false
     ) -> SVGMarkup {
         let size = size ?? fontSize
+        let lineHeight = size * lineHeightFactor
         let totalHeight = Float(label.lines.count) * size * lineHeightFactor
         let baseline = onBaseline ? position.y : position.y - totalHeight / 2.0 + size
 
-        var markup = opening(
-            at: LayoutPoint(x: position.x, y: baseline),
-            anchor: anchor, size: size, color: color ?? defaultColor, weight: weight
-        )
-        let lineHeight = size * lineHeightFactor
-        for (index, line) in label.lines.enumerated() {
-            let step: Float = index == 0 ? 0.0 : lineHeight
-            let shown = Self.isDivider(line) ? "" : line
-            markup.append("<tspan x=\"\(position.x, .two)\" dy=\"\(step, .two)\">\(text: shown)</tspan>")
+        var markup = SVGMarkup()
+        for (index, text) in label.lines.enumerated() where !Self.isDivider(text) {
+            let start = LayoutPoint(x: position.x, y: baseline + Float(index) * lineHeight)
+            markup.append(
+                line(text, at: start, anchor: anchor, size: size, color: color ?? defaultColor, weight: weight)
+            )
         }
-        markup.append("</text>")
         return markup
     }
 
-    /// One line of text, with its baseline at `position.y`.
+    /// One line of text. Nothing is written for a blank one.
     func line(
         _ text: String,
         at position: LayoutPoint,
         anchor: SVGTextAnchor,
         size: Float? = nil,
-        color: String
+        color: String,
+        weight: SVGFontWeight? = nil,
+        baseline: SVGTextBaseline = .alphabetic
     ) -> SVGMarkup {
-        var markup = opening(at: position, anchor: anchor, size: size ?? fontSize, color: color)
-        markup.append("\(text: text)</text>")
+        guard !FloatText.trimmed(text[...]).isEmpty else { return SVGMarkup() }
+        let size = size ?? fontSize
+        let y = baseline == .middle ? position.y + size * SVGTypeface.halfLetterHeight : position.y
+        let family = weight == nil ? SVGTypeface.regular : SVGTypeface.bold
+
+        var markup: SVGMarkup = """
+            <text x="\(position.x, .two)" y="\(y, .two)" text-anchor="\(anchor.keyword)" \
+            font-family="\(family)" font-size="\(size)" \(fill: color)
+            """
+        if let weight {
+            markup.append(" font-weight=\"\(weight.keyword)\"")
+        }
+        markup.append(">\(text: text)</text>")
         return markup
     }
 
-    /// The start tag of a `<text>` element.
-    private func opening(
+    /// A part of a line with a weight of its own.
+    struct Run {
+        let text: String
+        var weight: SVGFontWeight?
+    }
+
+    /// One line made of parts that follow each other without a gap.
+    ///
+    /// `width` measures a part, with the spaces at its ends. The parts are placed by
+    /// these widths, so it should measure the fonts of `SVGTypeface`.
+    func line(
+        _ runs: [Run],
         at position: LayoutPoint,
         anchor: SVGTextAnchor,
-        size: Float,
+        size: Float? = nil,
         color: String,
-        weight: SVGFontWeight? = nil
-    ) -> SVGMarkup {
-        var tag: SVGMarkup = """
-            <text x="\(position.x, .two)" y="\(position.y, .two)" text-anchor="\(anchor.keyword)" \
-            font-family="\(fontFamily)" font-size="\(size)" fill="\(attribute: color)"
-            """
-        if let weight {
-            tag.append(" font-weight=\"\(weight.keyword)\"")
+        width: (Run) throws -> Float
+    ) rethrows -> SVGMarkup {
+        let widths = try runs.map(width)
+        let total = widths.reduce(0, +)
+        var x = position.x
+        switch anchor {
+        case .start: break
+        case .middle: x -= total / 2.0
+        case .end: x -= total
         }
-        tag.append(">")
-        return tag
+        var markup = SVGMarkup()
+        for (run, advance) in zip(runs, widths) {
+            // A viewer drops the spaces at the start of an element, so each part is
+            // placed by its first letter.
+            let spaces = String(run.text.prefix { $0.isWhitespace })
+            let indent = spaces.isEmpty ? 0 : try width(Run(text: spaces, weight: run.weight))
+            markup.append(
+                line(
+                    run.text, at: LayoutPoint(x: x + indent, y: position.y), anchor: .start,
+                    size: size, color: color, weight: run.weight
+                )
+            )
+            x += advance
+        }
+        return markup
     }
 }
 
@@ -156,17 +200,15 @@ extension SVGTextWriter {
         color: String,
         boldPosition: Int? = nil
     ) -> SVGMarkup {
-        guard let first = lines.first else { return SVGMarkup() }
-        let baseline = firstBaseline + Float(first.index) * lineHeight
-        var markup = opening(at: LayoutPoint(x: x, y: baseline), anchor: anchor, size: fontSize, color: color)
-        var previousIndex = first.index
+        var markup = SVGMarkup()
         for (position, line) in lines.enumerated() {
-            let step = Float(line.index - previousIndex) * lineHeight
-            let weight: SVGMarkup = position == boldPosition ? " font-weight=\"600\"" : ""
-            markup.append("<tspan x=\"\(x, .two)\" dy=\"\(step, .two)\"\(weight)>\(text: line.text)</tspan>")
-            previousIndex = line.index
+            markup.append(
+                self.line(
+                    line.text, at: LayoutPoint(x: x, y: firstBaseline + Float(line.index) * lineHeight),
+                    anchor: anchor, color: color, weight: position == boldPosition ? .semibold : nil
+                )
+            )
         }
-        markup.append("</text>")
         return markup
     }
 
@@ -189,7 +231,7 @@ extension SVGTextWriter {
         guard let divider = numbered.first(where: { Self.isDivider($0.text) }) else {
             return write(numbered, x: centerX, anchor: .middle, boldPosition: nil)
         }
-        let filled = numbered.filter { !Self.trimmed($0.text).isEmpty && !Self.isDivider($0.text) }
+        let filled = numbered.filter { !FloatText.trimmed($0.text[...]).isEmpty && !Self.isDivider($0.text) }
         let title = filled.filter { $0.index < divider.index }
         let members = filled.filter { $0.index > divider.index }
         var markup = write(title, x: centerX, anchor: .middle, boldPosition: title.count - 1)
@@ -206,10 +248,7 @@ extension SVGTextWriter {
             let start = LayoutPoint(x: node.x + 6.0, y: y)
             let end = LayoutPoint(x: node.x + node.width - 6.0, y: y)
             markup.append(
-                """
-                <line \(lineFrom: start, to: end) \
-                stroke="\(attribute: node.style.stroke ?? dividerColor)" stroke-width="1.0"/>
-                """
+                "<line \(lineFrom: start, to: end) \(stroke: node.style.stroke ?? dividerColor) stroke-width=\"1.0\"/>"
             )
         }
         return markup
@@ -220,44 +259,9 @@ extension SVGTextWriter {
         let totalHeight = Float(node.label.lines.count) * lineHeight
         return node.y + node.height / 2.0 - totalHeight / 2.0 + fontSize
     }
-}
 
-// MARK: - Text rules
-
-extension SVGTextWriter {
     /// Whether a line of a label stands for a divider and not for text.
     static func isDivider(_ line: String) -> Bool {
-        trimmed(line).elementsEqual("---".unicodeScalars)
-    }
-
-    /// `family` without quotes, blanks and empty entries; `sans-serif` when nothing
-    /// is left.
-    static func normalizedFontFamily(_ family: String) -> String {
-        let names = family.unicodeScalars.split(separator: ",").map { part in
-            var name = trimmed(part)
-            name = trimming(name) { $0 == "'" }
-            name = trimming(name) { $0 == "\"" }
-            return String(String.UnicodeScalarView(name))
-        }
-        let joined = names.filter { !$0.isEmpty }.joined(separator: ",")
-        return joined.isEmpty ? "sans-serif" : joined
-    }
-
-    private static func trimmed(_ text: String) -> Substring.UnicodeScalarView {
-        trimmed(Substring(text).unicodeScalars)
-    }
-
-    /// `text` without the white space around it.
-    private static func trimmed(_ text: Substring.UnicodeScalarView) -> Substring.UnicodeScalarView {
-        trimming(text) { $0.properties.isWhitespace }
-    }
-
-    private static func trimming(
-        _ text: Substring.UnicodeScalarView,
-        while isRemoved: (Unicode.Scalar) -> Bool
-    ) -> Substring.UnicodeScalarView {
-        var rest = text.drop(while: isRemoved)
-        while let last = rest.last, isRemoved(last) { rest.removeLast() }
-        return rest
+        FloatText.trimmed(line[...]) == "---"
     }
 }

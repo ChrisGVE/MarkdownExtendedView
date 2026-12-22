@@ -64,37 +64,77 @@ final class SVGTextWriterTests: XCTestCase {
             "node plain": writer.nodeLabel(plain),
             "node class": writer.nodeLabel(sections, color: "#f0f"),
             "node bare": writer.nodeLabel(RenderFixtures.node("---", "only member")),
+        ])
+        let dividers = [
             "dividers none": writer.dividers(of: plain, lineHeight: 17.85),
             "dividers class": writer.dividers(of: sections, lineHeight: 17.85),
             "dividers styled": writer.dividers(of: styled, lineHeight: 21),
-        ])
-    }
-
-    func testFontFamiliesMatchRust() throws {
-        let expected = try RenderGoldens.helpers()
-        let families = [
-            "", "  ", " , '' , \"\"", "'trebuchet ms', verdana, arial", "Inter, \"Segoe UI\"",
-            "''\"Odd\"''", "\"'Odd'\"", "\u{00a0}Noto Sans\u{3000},クラス",
         ]
-        for (index, family) in families.enumerated() {
-            XCTAssertEqual(SVGTextWriter.normalizedFontFamily(family), expected["family \(index)"], family)
+        for (name, markup) in dividers {
+            XCTAssertEqual(try markup.finished(), try RenderGoldens.helpers()[name], name)
         }
     }
 
-    /// Unlike the Rust renderer, which copies both into the attribute as they are.
-    func testColourAndFontFamilyAreFiltered() throws {
-        var theme = RenderFixtures.theme
-        theme.fontFamily = "x\" onload=\"y"
-        let writer = SVGTextWriter(theme: theme, config: RenderFixtures.config)
-        let text = try writer.line("a", at: corner, anchor: .start, color: "red\" onclick=\"z").finished()
-        XCTAssertTrue(text.contains("font-family=\"x onload=y\""), text)
-        XCTAssertTrue(text.contains("fill=\"red onclick=z\""), text)
+    /// The fonts are part of the engine, whatever font the theme or its author names.
+    func testNamesOneFontForEachWeight() throws {
+        let regular = try writer.line("a", at: corner, anchor: .start, color: "red").finished()
+        let bold = try writer.line("a", at: corner, anchor: .start, color: "red", weight: .semibold).finished()
+        XCTAssertTrue(regular.contains(" font-family=\"Arial\" "), regular)
+        XCTAssertFalse(regular.contains("font-weight"), regular)
+        XCTAssertTrue(bold.contains(" font-family=\"Arial-BoldMT\" "), bold)
+        XCTAssertTrue(bold.contains(" font-weight=\"600\""), bold)
     }
 
-    private func assertMatchesRust(_ cases: [String: SVGMarkup]) throws {
+    func testEveryLineIsAnElementOfItsOwn() throws {
+        let block = try writer.block(label, at: corner).finished()
+        XCTAssertFalse(block.contains("tspan"))
+        XCTAssertEqual(block.components(separatedBy: "<text ").count - 1, 2)
+        XCTAssertEqual(try writer.line(" \u{3000}", at: corner, anchor: .start, color: "red").finished(), "")
+    }
+
+    func testMiddleBaselineIsFoldedIntoThePosition() throws {
+        let line = writer.line(
+            "a", at: LayoutPoint(x: 0, y: 50), anchor: .start, size: 20, color: "red", baseline: .middle
+        )
+        XCTAssertEqual(try PlacedText.lines(in: line.finished())[0].y, 55.19, accuracy: 0.001)
+    }
+
+    func testPartsOfALineFollowEachOther() throws {
+        let runs = [
+            SVGTextWriter.Run(text: "ab "), SVGTextWriter.Run(text: "cd", weight: .bold), SVGTextWriter.Run(text: " e"),
+        ]
+        func place(_ anchor: SVGTextAnchor) throws -> [PlacedText] {
+            let markup = writer.line(runs, at: LayoutPoint(x: 100, y: 7), anchor: anchor, color: "red") { run in
+                Float(run.text.count) * (run.weight == nil ? 10 : 20)
+            }
+            return try PlacedText.lines(in: markup.finished())
+        }
+        // The parts are 30, 40 and 20 wide, and the last one begins with a space.
+        XCTAssertEqual(try place(.start).map(\.x), [100, 130, 180])
+        XCTAssertEqual(try place(.middle).map(\.x), [55, 85, 135])
+        XCTAssertEqual(try place(.end).map(\.x), [10, 40, 90])
+        XCTAssertEqual(try place(.end).map(\.weight), [nil, "bold", nil])
+        XCTAssertEqual(Set(try place(.middle).map(\.anchor)), ["start"])
+        XCTAssertEqual(Set(try place(.middle).map(\.y)), [7])
+    }
+
+    /// Compare what is shown and where, not how it is written: the Rust renderer uses
+    /// `<tspan>` elements and other fonts.
+    private func assertMatchesRust(_ cases: [String: SVGMarkup], line: UInt = #line) throws {
         let expected = try RenderGoldens.helpers()
         for (name, markup) in cases {
-            XCTAssertEqual(try markup.finished(), try XCTUnwrap(expected[name], name), name)
+            let actual = try PlacedText.lines(in: markup.finished())
+            let golden = try PlacedText.lines(in: XCTUnwrap(expected[name], name))
+            XCTAssertEqual(actual.map(\.text), golden.map(\.text), name, line: line)
+            for (actual, golden) in zip(actual, golden) {
+                XCTAssertEqual(actual.x, golden.x, accuracy: 0.001, name, line: line)
+                // Rust rounds each shift to two decimals, and they add up.
+                XCTAssertEqual(actual.y, golden.y, accuracy: 0.03, name, line: line)
+                XCTAssertEqual(
+                    [actual.anchor, actual.size, actual.color, actual.weight ?? ""],
+                    [golden.anchor, golden.size, golden.color, golden.weight ?? ""], name, line: line
+                )
+            }
         }
     }
 }
