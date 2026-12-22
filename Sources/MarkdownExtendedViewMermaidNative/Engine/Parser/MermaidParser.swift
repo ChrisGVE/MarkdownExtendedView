@@ -68,6 +68,8 @@ enum MermaidParser {
             return try FlowchartParser.parse(text)
         case .class:
             return try ClassParser.parse(text)
+        case .state:
+            return try StateParser.parse(text)
         case .er:
             return try ERParser.parse(text)
         default:
