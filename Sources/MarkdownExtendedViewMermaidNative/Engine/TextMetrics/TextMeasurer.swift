@@ -102,17 +102,18 @@ final class TextMeasurer: Sendable {
         }
     }
 
-    /// Works on scalars: `Character` joins a tab to a combining mark after it.
+    /// Works on bytes: `Character` joins a tab to a combining mark after it, and a text
+    /// that grows scalar by scalar can be copied at every step.
     private static func expandingTabs(in text: String) -> String {
         guard text.utf8.contains(UInt8(ascii: "\t")) else { return text }
-        var expanded = String.UnicodeScalarView()
-        for scalar in text.unicodeScalars {
-            if scalar == "\t" {
-                expanded.append(contentsOf: "    ".unicodeScalars)
+        var expanded: [UInt8] = []
+        for byte in text.utf8 {
+            if byte == UInt8(ascii: "\t") {
+                expanded.append(contentsOf: "    ".utf8)
             } else {
-                expanded.append(scalar)
+                expanded.append(byte)
             }
         }
-        return String(expanded)
+        return String(decoding: expanded, as: UTF8.self)
     }
 }

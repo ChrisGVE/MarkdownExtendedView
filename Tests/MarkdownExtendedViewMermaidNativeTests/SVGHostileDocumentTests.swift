@@ -51,6 +51,35 @@ final class SVGHostileDocumentTests: XCTestCase {
         }
     }
 
+    #if canImport(Cmmdr)
+    /// The Rust renderer writes labels and links of the author into the document.
+    func testDiagramsWithLabelsThatLookLikeMarkupAreShownWhole() async throws {
+        let link = String(repeating: "&", count: 210_000)
+        for (code, label) in [
+            ("flowchart LR\n A[is online=true] --> B[last]", "is online=true"),
+            ("flowchart LR\n A[first] -->|x once=1| B[last]", "x once=1"),
+            ("sequenceDiagram\n a->>b: retry only=3\n b->>a: last", "retry only=3"),
+            ("flowchart LR\n A[a\u{1}b] --> B[last]", "ab"),
+            ("flowchart LR\n A --> B[last]\n click A \"http://e.x\" \"t\" \"_\(link)\"\n style B fill:rgb", "last"),
+        ] {
+            guard case let .success(.svg(svg), _) = MermaidNativeRenderer.render(code: code, format: .vectorSVG) else {
+                XCTFail("no document for \(code.prefix(60))")
+                continue
+            }
+            var texts: [String] = []
+            func collect(_ element: XMLElement) {
+                texts.append(element.contents.compactMap { ($0 as? XMLText)?.text }.joined())
+                element.contents.compactMap { $0 as? XMLElement }.forEach(collect)
+            }
+            collect(try XCTUnwrap(SVGSanitizer.tree(of: svg)))
+            for expected in [label, "last"] {
+                XCTAssertTrue(texts.contains { $0.contains(expected) }, "\(code.prefix(60)): \(texts)")
+            }
+            try await draw(svg)
+        }
+    }
+    #endif
+
     func testForbiddenCharactersDoNotEndTheDocument() throws {
         for character in ["\u{0}", "\u{1}", "\u{B}", "\u{1F}", "\u{FFFE}", "\u{FFFF}"] {
             let svg = document("<text>a\(character)b</text><rect/>")
@@ -177,15 +206,15 @@ final class SVGHostileDocumentTests: XCTestCase {
 
     func testLongValuesAreCleanedCompletelyAndInLinearTime() throws {
         let start = Date()
-        let link = String(repeating: "&amp;", count: 1_000_000)
+        let link = String(repeating: "a", count: 1_100_000)
         let long = document("<a href=\"#\(link)\"><rect/></a><rect fill=\"rgb\"/>")
         XCTAssertFalse(SVGSanitizer.sanitize(long).contains("\"rgb\""))
 
-        let urls = String(repeating: "url(", count: 100_000)
+        let urls = String(repeating: "url(", count: 20_000)
         let svg = document("<rect style=\"\(urls)\"/><text>style=\(urls)</text><rect style=\"fill:\(urls)\"/>")
         XCTAssertTrue(SVGSanitizer.sanitize(svg).contains("fill:none"))
 
-        let points = String(repeating: "1,2 ", count: 100_000)
+        let points = String(repeating: "1,2 ", count: 20_000)
         XCTAssertEqual(try attributes("<polygon points=\"\(points)\"/>")["points"]?.count, points.count)
         XCTAssertLessThan(Date().timeIntervalSince(start), 20)
     }

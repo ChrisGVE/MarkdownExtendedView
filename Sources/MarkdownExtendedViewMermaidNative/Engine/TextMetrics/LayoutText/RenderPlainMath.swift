@@ -21,7 +21,7 @@
 /// The Rust renderer calls itself for each group in braces. Here the enclosing text
 /// waits in `enclosing` instead, so that a label with deeply nested groups cannot
 /// exhaust the stack of the thread. Each level is copied into the one around it, so
-/// the depth is limited as well, or such a label would take minutes.
+/// the depth is limited as well, which keeps the time in proportion to the length.
 struct PlainMathRenderer {
 
     /// A stretch of the input being rendered, and what it has given so far.
@@ -72,16 +72,37 @@ struct PlainMathRenderer {
                 renderNext()
                 continue
             }
-            // Runs of white space become one space, and none stays at the ends.
-            let rendered = ScalarText(
-                level.output.words().joined(separator: [" "])
-            )
+            let rendered = Self.joiningWords(of: level.output)
             guard let outer = enclosing.popLast() else { return rendered }
             level = outer
             if let use = level.pending {
                 level.pending = nil
                 finish(use, with: rendered)
             }
+        }
+    }
+
+    /// `text` with one space for each run of white space, and none at the ends.
+    ///
+    /// The text of a nested group passes here once for each level around it, and all
+    /// but the first time there is nothing to do.
+    private static func joiningWords(of text: ScalarText) -> ScalarText {
+        var followsSpace = true
+        for scalar in text {
+            let isSpace = scalar.isSpace
+            if isSpace, followsSpace || scalar != " " {
+                return ScalarText(text.words().joined(separator: [" "]))
+            }
+            followsSpace = isSpace
+        }
+        return followsSpace ? text.trimmedEnd() : text
+    }
+
+    /// Whether `scalar` is more than itself in math.
+    private static func isSpecial(_ scalar: Unicode.Scalar) -> Bool {
+        switch scalar {
+        case "\\", "^", "_", "{", "}", "&": return true
+        default: return false
         }
     }
 
@@ -104,8 +125,10 @@ struct PlainMathRenderer {
             level.output.append(" ")
             level.index += 1
         default:
-            level.output.append(scalar)
-            level.index += 1
+            let rest = input[level.index..<level.end]
+            let next = rest.firstIndex(where: Self.isSpecial) ?? level.end
+            level.output += input[level.index..<next]
+            level.index = next
         }
     }
 }
@@ -255,13 +278,14 @@ extension PlainMathRenderer {
     /// parentheses after `^` or `_`.
     private mutating func appendScript(_ value: ScalarText, superscript: Bool) {
         let table = superscript ? Self.superscripts : Self.subscripts
-        let mapped = value.compactMap { table[$0] }
-        if !mapped.isEmpty && mapped.count == value.count {
-            level.output += mapped
+        if !value.isEmpty, value.allSatisfy({ table[$0] != nil }) {
+            level.output += value.compactMap { table[$0] }
             return
         }
         // Renders a group a second time, as the Rust renderer does. That cannot nest
         // further: the first pass left no braces, and other scripts are one scalar.
-        level.output += [superscript ? "^" : "_", "("] + Self.render(value) + [")"]
+        level.output += [superscript ? "^" : "_", "("]
+        level.output += Self.render(value)
+        level.output.append(")")
     }
 }

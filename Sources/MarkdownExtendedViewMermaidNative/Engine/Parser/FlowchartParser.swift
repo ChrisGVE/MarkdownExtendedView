@@ -202,7 +202,10 @@ struct FlowchartParser {
         if !token.classes.isEmpty {
             graph.nodeClasses[token.id, default: []].append(contentsOf: token.classes)
         }
-        for index in openSubgraphs where members[index].insert(token.id).inserted {
+        // Whatever is in a subgraph is in all those around it as well, so the first one
+        // that has the node, from the inside out, ends the search.
+        for index in openSubgraphs.reversed() {
+            guard members[index].insert(token.id).inserted else { break }
             try expand(by: 1)
             graph.subgraphs[index].nodes.append(token.id)
         }
