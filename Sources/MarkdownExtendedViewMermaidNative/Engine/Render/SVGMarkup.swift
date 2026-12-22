@@ -17,12 +17,12 @@
 
 /// A piece of SVG markup, written as a string literal with typed gaps.
 ///
-///     let bar: SVGMarkup = "<rect \(rect: frame) fill=\"\(attribute: color)\"/>"
+///     let bar: SVGMarkup = "<rect \(rect: frame) \(fill: color)/>"
 ///
-/// A plain `String` does not fit in a gap: it must say whether it is an attribute
-/// value, text or a style value, and is then made safe for that place. Numbers go
-/// through `SVGNumber`. So a value taken from a diagram's source cannot add markup
-/// of its own.
+/// A plain `String` does not fit in a gap: it must say whether it is a colour,
+/// another attribute value, text or a style value, and is then made safe for that
+/// place. Numbers go through `SVGNumber`. So a value taken from a diagram's source
+/// cannot add markup of its own.
 ///
 /// A number that is not finite is written as 0 and remembered, and `finished()`
 /// then fails instead of returning the markup.
