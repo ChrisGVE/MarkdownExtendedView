@@ -23,5 +23,6 @@ symbols, without hinting.
 
 The font is distributed under the Bitstream Vera Fonts and Arev Fonts licenses.
 Their full text is in DejaVu-LICENSE.txt, next to the font in
-Sources/MarkdownExtendedViewMermaidNative/Engine/Fonts, and is copied with it into
-the resource bundle of the product.
+Sources/MarkdownExtendedViewMermaidNative/Engine/Fonts. The font is compiled into
+the product and the text is not: an app that ships the product has to include the
+notices above and the text of the licenses itself.

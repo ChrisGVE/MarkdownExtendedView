@@ -17,7 +17,7 @@
 
 /// A stretch of source text, as Unicode scalars.
 ///
-/// The parser works on scalars because `Character` groups several of them: it
+/// The engine works on scalars because `Character` groups several of them: it
 /// would treat `"\r\n"`, or a letter and the accent that follows it, as one unit
 /// and miss the syntax inside. Positions are integers, so slicing costs nothing.
 typealias ScalarText = ArraySlice<Unicode.Scalar>
