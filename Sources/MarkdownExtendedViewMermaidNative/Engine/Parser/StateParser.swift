@@ -18,7 +18,7 @@
 ///
 /// The parser reads one statement at a time and adds what it finds to the graph.
 /// Statements that make no sense are ignored.
-struct StateParser {
+struct StateParser: StylingParser {
     /// Most composite state members, class assignments and scalars read again that
     /// a state diagram may have, taken together.
     ///
@@ -128,7 +128,7 @@ struct StateParser {
         if line.hasPrefixIgnoringASCIICase("statediagram") { return nil }
         if let direction = Direction(statement: line) {
             graph.direction = direction
-        } else if try readStyling(line) {
+        } else if try readSharedStyling(line) {
             return nil
         } else if line.equals("}") {
             try closeComposite()
