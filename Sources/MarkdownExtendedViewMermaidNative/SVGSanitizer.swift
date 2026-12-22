@@ -38,6 +38,7 @@ import Foundation
 ///      `#fragment` reference (CWE-918).
 ///   5. CSS `url()` with non-`data:` schemes in inline `style=` attributes and
 ///      in `<style>` block content (CWE-918/CWE-79).
+///   6. Colours on which SVGView stops the app, see `SVGPaintGuard` (CWE-20).
 public enum SVGSanitizer {
 
     /// Return a sanitized copy of `svg` with every non-`data:` external
@@ -54,6 +55,7 @@ public enum SVGSanitizer {
         result = neutralizeAnchorHrefs(result)
         result = stripEventHandlers(result)
         result = neutralizeStyleAttributeURLs(result)
+        result = replaceUnsafePaints(result)
         return result
     }
 
@@ -138,6 +140,17 @@ public enum SVGSanitizer {
         }
     }
 
+    /// (6) Replace colours that SVGView cannot read safely, in attributes, inline
+    /// styles and `<style>` blocks. Runs last, on what the other passes leave.
+    private static func replaceUnsafePaints(_ svg: String) -> String {
+        let blocks = rewriteMatches(in: svg, pattern: "<style\\b[^>]*>[\\s\\S]*?</style\\s*>") { block in
+            SVGPaintGuard.cleanDeclarations(block)
+        }
+        // A quoted value may contain `>`.
+        let tag = "<[a-z](?:[^'\">]++|\"[^\"]*+\"|'[^']*+')*+>"
+        return rewriteMatches(in: blocks, pattern: tag, transform: SVGPaintGuard.cleanTag)
+    }
+
     // MARK: - Helpers
 
     /// Drop `href` and `xlink:href` attributes within a single start-tag string
@@ -156,16 +169,16 @@ public enum SVGSanitizer {
         }
     }
 
-    /// Replace `url(<target>)` with `url()` unless the target is a safe
+    /// Replace `url(<target>)` with `none` unless the target is a safe
     /// `data:image/*` URI or a local `#fragment`; everything else (http(s)://,
-    /// file://, protocol-relative `//`, `data:text/html`, …) is neutralized.
+    /// file://, protocol-relative `//`, `data:text/html`, …) is neutralized. An empty `url()` would stop SVGView.
     private static func neutralizeCSSURLs(in css: String) -> String {
         rewriteMatches(in: css, pattern: "url\\(\\s*(['\"]?)([^'\")]*)\\1\\s*\\)") { token in
             let inner = cssURLTarget(from: token)
             if isSafeDataImage(inner) || isLocalFragment(inner) {
                 return token
             }
-            return "url()"
+            return "none"
         }
     }
 
@@ -211,10 +224,10 @@ public enum SVGSanitizer {
         rewriteMatches(in: input, pattern: pattern) { _ in replacement }
     }
 
-    /// Rewrite every match of `pattern` via `transform`, applied right-to-left
-    /// so earlier match ranges stay valid. Returns the input unchanged if the
-    /// pattern fails to compile (a sanitizer must never throw into the caller).
-    private static func rewriteMatches(
+    /// Rewrite every match of `pattern` via `transform`, in one pass from start to
+    /// end. Returns the input unchanged if the pattern fails to compile (a
+    /// sanitizer must never throw into the caller).
+    static func rewriteMatches(
         in input: String,
         pattern: String,
         transform: (String) -> String
@@ -225,14 +238,15 @@ public enum SVGSanitizer {
         ) else {
             return input
         }
-        var output = input
-        let full = NSRange(input.startIndex..., in: input)
-        let matches = regex.matches(in: input, range: full)
-        for match in matches.reversed() {
-            guard let range = Range(match.range, in: output) else { continue }
-            let slice = String(output[range])
-            output.replaceSubrange(range, with: transform(slice))
+        var output = ""
+        var copied = input.startIndex
+        for match in regex.matches(in: input, range: NSRange(input.startIndex..., in: input)) {
+            guard let range = Range(match.range, in: input) else { continue }
+            output += input[copied..<range.lowerBound]
+            output += transform(String(input[range]))
+            copied = range.upperBound
         }
+        output += input[copied...]
         return output
     }
 }
