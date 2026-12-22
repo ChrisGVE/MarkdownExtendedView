@@ -17,6 +17,15 @@
 
 /// Routes the edges of a flowchart, class, state or entity-relationship diagram whose
 /// nodes have their places.
+///
+/// The work is done in this order:
+///
+/// 1. `PortAssignment` chooses the side and the position at which each edge touches
+///    its two nodes.
+/// 2. `EdgeLaneAssignments` moves edges apart that would share a line.
+/// 3. `RouteOrder` decides which edges come first, as each one avoids those before it.
+/// 4. `EdgeRouting` finds the paths and keeps room for the labels.
+/// 5. `PostRoute` tidies the paths and builds the edges of the layout.
 enum EdgePipeline {
     /// What the edges are routed from.
     struct Input: Sendable {
@@ -36,6 +45,29 @@ enum EdgePipeline {
         var endLabels: [TextBlock?]
         /// Whether the graph is so small that simple paths will do.
         var isTinyGraph: Bool
+    }
+
+    /// The edges of the layout, in the order of `Graph.edges`.
+    ///
+    /// The anchors of the start and end labels are left for the label placement. An
+    /// edge to an id without a node gets no points.
+    ///
+    /// - Throws: `CancellationError` when the task is cancelled.
+    static func buildRoutedEdges(_ input: Input) throws -> [EdgeLayout] {
+        let ends = try EdgeEnds.resolve(input)
+        let ports = try PortAssignment.assignPorts(input, ends: ends)
+        let lanes = try EdgeLaneAssignments.planEdgeLanes(
+            graph: input.graph, ends: ends, config: input.config
+        )
+        let order = RouteOrder.routeOrder(
+            graph: input.graph, ends: ends, layoutNodeCount: input.layoutNodeCount
+        )
+        var routing = try EdgeRouting(input, ends: ends, ports: ports, lanes: lanes)
+        try routing.routeEdges(in: order)
+        try routing.tidyPaths()
+        return PostRoute.buildEdgeLayouts(
+            input, routedPoints: routing.paths, labelAnchors: routing.labels.anchors
+        )
     }
 }
 
