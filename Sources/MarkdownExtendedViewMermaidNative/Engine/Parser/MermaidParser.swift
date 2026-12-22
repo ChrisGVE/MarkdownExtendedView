@@ -33,6 +33,7 @@ enum MermaidParser {
     ///   not recognised; `.parse` for a mistake in the source; `.tooLarge` when a
     ///   short source stands for an excessive number of elements;
     ///   `.internalFailure` where the Rust renderer fails as well.
+    ///   `CancellationError` when the task is cancelled.
     static func parse(_ source: String) throws -> ParsedDiagram {
         let text = ScalarText(source)
         guard let kind = DiagramKindDetector.kind(of: text) else {
@@ -54,7 +55,7 @@ enum MermaidParser {
     /// Parse `text` without the checks of `PreflightValidator`.
     ///
     /// - Throws: `MermaidSyntaxError` for a mistake in the source, or
-    ///   `MermaidError` as described at `parse(_:)`.
+    ///   `MermaidError` and `CancellationError` as described at `parse(_:)`.
     static func parseUnchecked(_ text: ScalarText) throws -> ParsedDiagram {
         for line in Preprocessor.linesOutsideFrontMatter(of: text) {
             _ = try DirectiveReader.settings(in: line.trimmed())
@@ -65,6 +66,8 @@ enum MermaidParser {
         switch kind {
         case .flowchart:
             return try FlowchartParser.parse(text)
+        case .class:
+            return try ClassParser.parse(text)
         default:
             // The kinds never drawn, and those whose parser is still to come.
             throw MermaidError.unsupported(kind)
