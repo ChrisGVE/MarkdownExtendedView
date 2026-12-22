@@ -72,8 +72,11 @@ final class ParserRobustnessTests: XCTestCase {
         }
     }
 
-    /// Repetitions that make a naive parser take quadratic time: at a quarter of
-    /// the largest source size it would run for minutes in a debug build.
+    /// Repetitions that make a naive parser take quadratic time.
+    ///
+    /// Each is parsed at two lengths, one four times the other: linear time grows by
+    /// 4 and quadratic time by 16. The processor time of the thread is measured, so
+    /// that the shapes can run side by side and other work does not count.
     func testLongSourcesAreParsedInLinearTime() {
         let shapes: [(head: String, unit: String, tail: String)] = [
             ("flowchart LR\nA", "-->A", ""), ("flowchart LR\nA ", "-", " B"),
@@ -85,13 +88,29 @@ final class ParserRobustnessTests: XCTestCase {
             ("%%{init: {", "}%%", "\nflowchart LR"), ("%%{init: {a:[", "1,", "]}}%%\nflowchart LR"),
             ("sequenceDiagram\nparticipant a\n", "a->>a: b\n", ""),
         ]
-        for (head, unit, tail) in shapes {
-            let room = MermaidRenderGuard.maxSourceBytes / 4 - head.utf8.count - tail.utf8.count
-            let source = head + String(repeating: unit, count: room / unit.utf8.count) + tail
-            let start = Date()
-            _ = ParserOutcome.checked(source)
-            XCTAssertLessThan(Date().timeIntervalSince(start), 20, "\(head)\(unit)")
+        let long = MermaidRenderGuard.maxSourceBytes / 16
+        DispatchQueue.concurrentPerform(iterations: shapes.count) { index in
+            let (head, unit, tail) = shapes[index]
+            let sources = [long / 4, long].map { length in
+                let room = length - head.utf8.count - tail.utf8.count
+                return head + String(repeating: unit, count: room / unit.utf8.count) + tail
+            }
+            // A disturbed measurement gets two more chances; quadratic time fails all.
+            let isLinear = (0..<3).contains { _ in
+                let times = sources.map { source in
+                    Self.processorTime { _ = ParserOutcome.checked(source) }
+                }
+                return times[1] < times[0] * 8 + 0.005
+            }
+            XCTAssertTrue(isLinear, "\(head)\(unit)")
         }
+    }
+
+    /// The processor time, in seconds, that this thread spends on `work`.
+    private static func processorTime(of work: () -> Void) -> Double {
+        let start = clock_gettime_nsec_np(CLOCK_THREAD_CPUTIME_ID)
+        work()
+        return Double(clock_gettime_nsec_np(CLOCK_THREAD_CPUTIME_ID) - start) / 1e9
     }
 }
 
