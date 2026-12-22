@@ -128,7 +128,7 @@ public enum SVGSanitizer {
     private static func stripEventHandlers(_ svg: String) -> String {
         replaceAll(
             in: svg,
-            pattern: "\\s+on[a-zA-Z]+\\s*=\\s*(\"[^\"]*\"|'[^']*'|[^\\s>]+)",
+            pattern: "\\son[a-zA-Z]+\\s*=\\s*(\"[^\"]*\"|'[^']*'|[^\\s>]+)",
             with: ""
         )
     }
@@ -162,7 +162,7 @@ public enum SVGSanitizer {
     ) -> String {
         rewriteMatches(
             in: tag,
-            pattern: "\\s+(?:xlink:href|href)\\s*=\\s*(\"[^\"]*\"|'[^']*'|[^\\s>]+)"
+            pattern: "\\s(?:xlink:href|href)\\s*=\\s*(\"[^\"]*\"|'[^']*'|[^\\s>]+)"
         ) { attr in
             let value = attributeValue(from: attr)
             return keep(value) ? attr : ""
