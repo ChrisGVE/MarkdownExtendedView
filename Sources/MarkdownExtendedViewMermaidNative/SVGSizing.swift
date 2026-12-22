@@ -45,10 +45,23 @@ public enum SVGSizing {
     /// width/height (preferred), falling back to the `width`/`height`
     /// attributes. Returns `nil` when neither yields positive dimensions.
     public static func intrinsicSize(fromSVG svg: String) -> SVGIntrinsicSize? {
-        if let box = viewBoxSize(from: svg) {
-            return box
+        intrinsicSize { attributeValue($0, in: svg) }
+    }
+
+    /// As `intrinsicSize(fromSVG:)`, from the attributes of the `svg` element.
+    static func intrinsicSize(fromAttributes attributes: [String: String]) -> SVGIntrinsicSize? {
+        intrinsicSize { attributes[$0] }
+    }
+
+    private static func intrinsicSize(attribute: (String) -> String?) -> SVGIntrinsicSize? {
+        if let viewBox = attribute("viewBox"), let size = viewBoxSize(from: viewBox) {
+            return size
         }
-        return widthHeightSize(from: svg)
+        guard let width = attribute("width").flatMap(leadingNumber),
+              let height = attribute("height").flatMap(leadingNumber),
+              width > 0, height > 0
+        else { return nil }
+        return SVGIntrinsicSize(width: CGFloat(width), height: CGFloat(height))
     }
 
     /// Height for a diagram scaled to fill `availableWidth`, never below the
@@ -67,22 +80,12 @@ public enum SVGSizing {
     // MARK: - Parsing
 
     /// `viewBox="minX minY width height"` → the last two values.
-    private static func viewBoxSize(from svg: String) -> SVGIntrinsicSize? {
-        guard let raw = attributeValue("viewBox", in: svg) else { return nil }
-        let nums = raw
+    private static func viewBoxSize(from viewBox: String) -> SVGIntrinsicSize? {
+        let nums = viewBox
             .split(whereSeparator: { $0 == " " || $0 == "," || $0 == "\t" || $0 == "\n" })
             .compactMap { Double($0) }
         guard nums.count == 4, nums[2] > 0, nums[3] > 0 else { return nil }
         return SVGIntrinsicSize(width: CGFloat(nums[2]), height: CGFloat(nums[3]))
-    }
-
-    /// `width="…"` / `height="…"` attributes (numeric, ignoring unit suffixes).
-    private static func widthHeightSize(from svg: String) -> SVGIntrinsicSize? {
-        guard let w = attributeValue("width", in: svg).flatMap(leadingNumber),
-              let h = attributeValue("height", in: svg).flatMap(leadingNumber),
-              w > 0, h > 0
-        else { return nil }
-        return SVGIntrinsicSize(width: CGFloat(w), height: CGFloat(h))
     }
 
     /// First value of attribute `name` in `svg` (single/double quotes).

@@ -14,239 +14,165 @@
 // WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 // See the License for the specific language governing permissions and
 // limitations under the License.
-
 import Foundation
 
-/// Egress sanitizer for the vector (SVGView) display path
-/// (PRD §4.7a / §5.2 / F1-AC5; CWE-20/79/918).
+import class SVGView.XMLElement
+import protocol SVGView.XMLNode
+import class SVGView.XMLText
+
+/// Cleans an SVG document before SVGView shows it.
 ///
-/// `SVGView` is a renderer, not a sanitizer (F-07), so before any SVG reaches
-/// it the adapter neutralizes every reference that could trigger a network or
-/// filesystem fetch. mmdr's emitter is already clean (fork-side T2 asserts MVP
-/// SVGs never emit these); this pass is defense-in-depth against adversarial or
-/// future-emitter SVG. `SVGView`'s default `SVGLinker.none` (which returns nil
-/// from `load(src:)`) is a second, runtime backstop covering resource LOAD — a
-/// distinct interception point from this string sanitizer, so both are kept.
+/// SVGView draws what it is given and checks little. Diagram authors control parts of
+/// the document, so everything is removed from it that could load a resource, run a
+/// script, stop the app or keep it busy without end.
 ///
-/// `XMLDocument` is macOS-only, so this is a portable `NSRegularExpression`
-/// string-scan pass that runs identically on iOS and macOS. It neutralizes:
-///   1. `<image>` whose `href` OR `xlink:href` is not a `data:` URI (CWE-20 —
-///      both attribute forms checked: SVG 1.1 `xlink:href`, SVG 2 `href`).
-///   2. `<script>` elements (paired and self-closing).
-///   3. Event-handler attributes (`onload`, `onclick`, …).
-///   4. External `<use>` references — any `href`/`xlink:href` not a local
-///      `#fragment` reference (CWE-918).
-///   5. CSS `url()` with non-`data:` schemes in inline `style=` attributes and
-///      in `<style>` block content (CWE-918/CWE-79).
-///   6. Colours on which SVGView stops the app, see `SVGPaintGuard` (CWE-20).
+/// The cleaning works on the parsed document, never on its text. Entities are
+/// resolved by then, and a label that looks like an attribute cannot be mistaken for
+/// one. What is kept:
+///
+///   1. elements on a fixed list, up to a fixed depth;
+///   2. links to a part of the same document, and embedded images;
+///   3. attributes other than event handlers, with values that SVGView can read, see
+///      `SVGAttributeGuard`;
+///   4. `use` and `clip-path` while they stay small when drawn, see
+///      `SVGReferenceGuard`.
+///
+/// A document that declares its own entities or has no `svg` root is refused.
 public enum SVGSanitizer {
-
-    /// Return a sanitized copy of `svg` with every non-`data:` external
-    /// reference, `<script>`, and event handler neutralized. Order matters:
-    /// scripts and `<style>` blocks are removed/cleaned before attribute passes
-    /// so their internal `on*=`/`href=` text cannot survive as a false match.
+    /// A cleaned copy of `svg`, or an empty text when the document is refused.
+    ///
+    /// A document that needs no cleaning is returned as it is. Otherwise the copy may
+    /// order and quote the attributes in another way.
     public static func sanitize(_ svg: String) -> String {
-        var result = svg
-        result = stripScripts(result)
-        result = stripForeignObjects(result)
-        result = cleanStyleBlocks(result)
-        result = neutralizeImageHrefs(result)
-        result = neutralizeUseHrefs(result)
-        result = neutralizeAnchorHrefs(result)
-        result = stripEventHandlers(result)
-        result = neutralizeStyleAttributeURLs(result)
-        result = replaceUnsafePaints(result)
-        return result
+        guard let cleaned = read(svg) else { return "" }
+        return cleaned.isUnchanged ? svg : SVGTreeWriter.text(of: cleaned.root)
     }
 
-    // MARK: - Passes
-
-    /// A safe inline-resource value: a `data:image/*` URI (but never the
-    /// script-capable `data:image/svg+xml`, which can carry its own handlers).
-    private static func isSafeDataImage(_ value: String) -> Bool {
-        let v = value.lowercased()
-        return v.hasPrefix("data:image/") && !v.hasPrefix("data:image/svg+xml")
+    /// The cleaned document as the tree that SVGView reads, or nil when it is refused.
+    static func tree(of svg: String) -> XMLElement? {
+        read(svg)?.root
     }
 
-    /// A same-document fragment reference (`#id`) — never external.
-    private static func isLocalFragment(_ value: String) -> Bool {
-        value.hasPrefix("#")
+    private static func read(_ svg: String) -> (root: XMLElement, isUnchanged: Bool)? {
+        // No renderer writes a document type. With one, a short text can expand to a
+        // very long one.
+        guard !svg.contains("<!DOCTYPE"), !svg.contains("<!ENTITY") else { return nil }
+
+        // A forbidden character would end the document where it stands.
+        let readable = XMLCharacters.removingForbidden(from: svg)
+        let reader = SVGTreeReader()
+        let parser = XMLParser(data: Data(readable.utf8))
+        parser.delegate = reader
+        parser.parse()
+        guard let root = reader.root else { return nil }
+        let keepsReferences = SVGReferenceGuard.removeCostlyReferences(in: root)
+        return (root, !reader.hasChanges && keepsReferences && readable.utf8.count == svg.utf8.count)
+    }
+}
+
+/// Builds the tree of a document from the parts that `SVGSanitizer` keeps.
+private final class SVGTreeReader: NSObject, XMLParserDelegate {
+    /// Deeper elements are dropped. Drawing and freeing nested elements takes stack
+    /// space for each level, and diagrams need fewer than ten levels.
+    static let maximumDepth = 100
+
+    /// What SVGView draws or looks up, and the harmless elements that diagrams use.
+    static let elements: Set<String> = [
+        "svg", "g", "use", "text", "tspan", "image", "rect", "circle", "ellipse", "line",
+        "polygon", "polyline", "path", "defs", "marker", "clipPath", "mask", "symbol",
+        "pattern", "linearGradient", "radialGradient", "stop", "style", "a", "title", "desc",
+    ]
+
+    private(set) var root: XMLElement?
+    /// Whether the tree says something else than the text of the document.
+    private(set) var hasChanges = false
+
+    private var open: [XMLElement] = []
+    /// The number of open elements that are dropped, with all they contain.
+    private var droppedDepth = 0
+
+    func parser(
+        _ parser: XMLParser, didStartElement name: String, namespaceURI: String?,
+        qualifiedName: String?, attributes: [String: String] = [:]
+    ) {
+        let isAllowed = root == nil ? name == "svg" : Self.elements.contains(name)
+        guard droppedDepth == 0, isAllowed, open.count < Self.maximumDepth else {
+            droppedDepth += 1
+            hasChanges = true
+            return
+        }
+        let cleaned = SVGAttributeGuard.clean(attributes, of: name)
+        hasChanges = hasChanges || cleaned != attributes
+        let element = XMLElement(name: name, attributes: cleaned)
+        open.last?.contents.append(element)
+        open.append(element)
+        if root == nil { root = element }
     }
 
-    /// (2) Remove `<script>…</script>`, self-closing `<script .../>`, and any
-    /// residual bare-open `<script …>` (malformed but adversarial) tag.
-    private static func stripScripts(_ svg: String) -> String {
-        var s = replaceAll(in: svg, pattern: "<script\\b[\\s\\S]*?</script\\s*>", with: "")
-        s = replaceAll(in: s, pattern: "<script\\b[^>]*/\\s*>", with: "")
-        s = replaceAll(in: s, pattern: "<script\\b[^>]*>", with: "")
-        return s
-    }
-
-    /// Remove `<foreignObject>…</foreignObject>` (can embed arbitrary HTML).
-    private static func stripForeignObjects(_ svg: String) -> String {
-        var s = replaceAll(in: svg, pattern: "<foreignObject\\b[\\s\\S]*?</foreignObject\\s*>", with: "")
-        s = replaceAll(in: s, pattern: "<foreignObject\\b[^>]*/\\s*>", with: "")
-        return s
-    }
-
-    /// (5a) Within each `<style>…</style>` block, strip `url(<non-data>)` tokens
-    /// and any `@import` rule (which can pull external CSS without `url()`).
-    private static func cleanStyleBlocks(_ svg: String) -> String {
-        rewriteMatches(in: svg, pattern: "<style\\b[^>]*>[\\s\\S]*?</style\\s*>") { block in
-            stripCSSImports(neutralizeCSSURLs(in: block))
+    func parser(
+        _ parser: XMLParser, didEndElement name: String, namespaceURI: String?, qualifiedName: String?
+    ) {
+        guard droppedDepth == 0 else {
+            droppedDepth -= 1
+            return
+        }
+        guard let element = open.popLast(), element.name == "style" else { return }
+        for case let sheet as XMLText in element.contents {
+            let cleaned = SVGStyleGuard.clean(sheet.text)
+            hasChanges = hasChanges || cleaned != sheet.text
+            sheet.text = cleaned
         }
     }
 
-    /// (1) For every `<image …>`/`<feImage …>` start tag, drop any
-    /// `href`/`xlink:href` that is not a safe `data:image/*` URI (CWE-918). The
-    /// SVG filter primitive `<feImage>` is an independent external-load vector.
-    private static func neutralizeImageHrefs(_ svg: String) -> String {
-        rewriteMatches(in: svg, pattern: "<(?:image|feImage)\\b[^>]*>") { tag in
-            neutralizeHrefs(in: tag, keep: isSafeDataImage)
+    func parser(_ parser: XMLParser, foundCharacters string: String) {
+        guard droppedDepth == 0, let element = open.last else { return }
+        if let text = element.contents.last as? XMLText {
+            text.text.append(string)
+        } else {
+            element.contents.append(XMLText(text: string))
         }
     }
 
-    /// (4) For every `<use …>` start tag, drop any `href`/`xlink:href` that is
-    /// not a local `#fragment` reference (blocks external-document `<use>`).
-    private static func neutralizeUseHrefs(_ svg: String) -> String {
-        rewriteMatches(in: svg, pattern: "<use\\b[^>]*>") { tag in
-            neutralizeHrefs(in: tag, keep: isLocalFragment)
+    /// An instruction can name a style sheet to load.
+    func parser(_ parser: XMLParser, foundProcessingInstructionWithTarget target: String, data: String?) {
+        hasChanges = true
+    }
+
+    /// The tree then holds what came before the error, as with SVGView itself.
+    func parser(_ parser: XMLParser, parseErrorOccurred parseError: Error) {
+        hasChanges = true
+        // A style sheet left open was not cleaned yet.
+        for element in open where element.name == "style" { element.contents = [] }
+    }
+}
+
+/// Writes a tree as text.
+private enum SVGTreeWriter {
+    static func text(of root: XMLElement) -> String {
+        var bytes: [UInt8] = []
+        append(root, to: &bytes)
+        return String(decoding: bytes, as: UTF8.self)
+    }
+
+    private static func append(_ element: XMLElement, to bytes: inout [UInt8]) {
+        bytes.append(contentsOf: "<\(element.name)".utf8)
+        for (name, value) in element.attributes.sorted(by: { $0.key < $1.key }) {
+            bytes.append(contentsOf: " \(name)=\"".utf8)
+            XMLEscape.append(value, to: &bytes)
+            bytes.append(UInt8(ascii: "\""))
         }
-    }
-
-    /// For every `<a …>` start tag, drop any `href`/`xlink:href` that is not a
-    /// local `#fragment` — Mermaid's `click NodeId "URL"` directive emits an
-    /// `<a href="URL">` wrapper, so untrusted source can otherwise inject an
-    /// external/`javascript:` navigation target (CWE-601/CWE-918/CWE-79).
-    private static func neutralizeAnchorHrefs(_ svg: String) -> String {
-        rewriteMatches(in: svg, pattern: "<a\\b[^>]*>") { tag in
-            neutralizeHrefs(in: tag, keep: isLocalFragment)
+        guard !element.contents.isEmpty else {
+            bytes.append(contentsOf: "/>".utf8)
+            return
         }
-    }
-
-    /// (3) Remove every `on<event>=…` attribute — quoted OR unquoted value.
-    private static func stripEventHandlers(_ svg: String) -> String {
-        replaceAll(
-            in: svg,
-            pattern: "\\son[a-zA-Z]+\\s*=\\s*(\"[^\"]*\"|'[^']*'|[^\\s>]+)",
-            with: ""
-        )
-    }
-
-    /// (5b) Strip `url(<non-data>)` inside inline `style=…` (quoted OR unquoted).
-    private static func neutralizeStyleAttributeURLs(_ svg: String) -> String {
-        rewriteMatches(in: svg, pattern: "\\bstyle\\s*=\\s*(\"[^\"]*\"|'[^']*'|[^\\s>]+)") { attr in
-            neutralizeCSSURLs(in: attr)
-        }
-    }
-
-    /// (6) Replace colours that SVGView cannot read safely, in attributes, inline
-    /// styles and `<style>` blocks. Runs last, on what the other passes leave.
-    private static func replaceUnsafePaints(_ svg: String) -> String {
-        let blocks = rewriteMatches(in: svg, pattern: "<style\\b[^>]*>[\\s\\S]*?</style\\s*>") { block in
-            SVGPaintGuard.cleanDeclarations(block)
-        }
-        // A quoted value may contain `>`.
-        let tag = "<[a-z](?:[^'\">]++|\"[^\"]*+\"|'[^']*+')*+>"
-        return rewriteMatches(in: blocks, pattern: tag, transform: SVGPaintGuard.cleanTag)
-    }
-
-    // MARK: - Helpers
-
-    /// Drop `href` and `xlink:href` attributes within a single start-tag string
-    /// whose value fails `keep`. The whole attribute (name + value) is removed
-    /// so no dangling reference remains. Handles quoted and unquoted values.
-    private static func neutralizeHrefs(
-        in tag: String,
-        keep: (String) -> Bool
-    ) -> String {
-        rewriteMatches(
-            in: tag,
-            pattern: "\\s(?:xlink:href|href)\\s*=\\s*(\"[^\"]*\"|'[^']*'|[^\\s>]+)"
-        ) { attr in
-            let value = attributeValue(from: attr)
-            return keep(value) ? attr : ""
-        }
-    }
-
-    /// Replace `url(<target>)` with `none` unless the target is a safe
-    /// `data:image/*` URI or a local `#fragment`; everything else (http(s)://,
-    /// file://, protocol-relative `//`, `data:text/html`, …) is neutralized. An empty `url()` would stop SVGView.
-    private static func neutralizeCSSURLs(in css: String) -> String {
-        rewriteMatches(in: css, pattern: "url\\(\\s*(['\"]?)([^'\")]*)\\1\\s*\\)") { token in
-            let inner = cssURLTarget(from: token)
-            if isSafeDataImage(inner) || isLocalFragment(inner) {
-                return token
-            }
-            return "none"
-        }
-    }
-
-    /// Remove `@import …;` rules (and a trailing unterminated `@import`).
-    private static func stripCSSImports(_ css: String) -> String {
-        var s = replaceAll(in: css, pattern: "@import\\b[^;]*;", with: "")
-        s = replaceAll(in: s, pattern: "@import\\b[^;<]*", with: "")
-        return s
-    }
-
-    /// Extract the quoted/unquoted value from an `name="value"` attribute slice.
-    private static func attributeValue(from attribute: String) -> String {
-        guard let eq = attribute.firstIndex(of: "=") else { return "" }
-        var v = attribute[attribute.index(after: eq)...]
-            .trimmingCharacters(in: .whitespaces)
-        if let first = v.first, first == "\"" || first == "'" {
-            v = String(v.dropFirst())
-            if let close = v.firstIndex(of: first) {
-                v = String(v[..<close])
+        bytes.append(UInt8(ascii: ">"))
+        for content in element.contents {
+            if let child = content as? XMLElement {
+                append(child, to: &bytes)
+            } else if let text = content as? XMLText {
+                XMLEscape.append(text.text, to: &bytes)
             }
         }
-        return v.trimmingCharacters(in: .whitespaces)
-    }
-
-    /// Extract the target inside a `url(...)` token.
-    private static func cssURLTarget(from token: String) -> String {
-        guard let open = token.firstIndex(of: "("),
-              let close = token.lastIndex(of: ")")
-        else { return "" }
-        var inner = token[token.index(after: open)..<close]
-            .trimmingCharacters(in: .whitespaces)
-        if let first = inner.first, first == "\"" || first == "'" {
-            inner = inner.trimmingCharacters(in: CharacterSet(charactersIn: "\"'"))
-        }
-        return inner.trimmingCharacters(in: .whitespaces)
-    }
-
-    // MARK: - Regex primitives
-
-    /// Replace every match of `pattern` (case-insensitive, dot-matches-line)
-    /// with a fixed `replacement`.
-    private static func replaceAll(in input: String, pattern: String, with replacement: String) -> String {
-        rewriteMatches(in: input, pattern: pattern) { _ in replacement }
-    }
-
-    /// Rewrite every match of `pattern` via `transform`, in one pass from start to
-    /// end. Returns the input unchanged if the pattern fails to compile (a
-    /// sanitizer must never throw into the caller).
-    static func rewriteMatches(
-        in input: String,
-        pattern: String,
-        transform: (String) -> String
-    ) -> String {
-        guard let regex = try? NSRegularExpression(
-            pattern: pattern,
-            options: [.caseInsensitive, .dotMatchesLineSeparators]
-        ) else {
-            return input
-        }
-        var output = ""
-        var copied = input.startIndex
-        for match in regex.matches(in: input, range: NSRange(input.startIndex..., in: input)) {
-            guard let range = Range(match.range, in: input) else { continue }
-            output += input[copied..<range.lowerBound]
-            output += transform(String(input[range]))
-            copied = range.upperBound
-        }
-        output += input[copied...]
-        return output
+        bytes.append(contentsOf: "</\(element.name)>".utf8)
     }
 }

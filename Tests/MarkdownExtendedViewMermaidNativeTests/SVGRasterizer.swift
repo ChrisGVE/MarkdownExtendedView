@@ -26,8 +26,8 @@ import UniformTypeIdentifiers
 
 /// Draws SVG documents into PNG images as the app shows them, without a window.
 ///
-/// A document takes the way through `MermaidNativeView`: it is sanitised, read by
-/// SVGView, fitted to the available area and laid on the background of the theme.
+/// A document takes the way through `MermaidNativeView`: it is cleaned and read as an
+/// `SVGDisplayDocument`, fitted to the available area and laid on the background of the theme.
 enum SVGRasterizer {
     /// A document with the size in pixels and the appearance to draw it in.
     struct Request: Sendable {
@@ -48,11 +48,12 @@ enum SVGRasterizer {
     /// Reading a document and encoding an image run in parallel. SwiftUI draws on
     /// the main actor only, so the drawing itself is one image after the other.
     static func pngs(of requests: [Request]) async throws -> [Data] {
-        warmUp
         return try await withThrowingTaskGroup(of: (Int, Data).self) { group in
             for (index, request) in requests.enumerated() {
                 group.addTask {
-                    let document = try Document(request)
+                    guard let document = SVGDisplayDocument(svg: request.svg) else {
+                        throw Failure.unreadableDocument
+                    }
                     let image = try await draw(document, as: request)
                     return (index, try encode(image))
                 }
@@ -67,30 +68,8 @@ enum SVGRasterizer {
         try await pngs(of: [request])[0]
     }
 
-    /// A document read by SVGView. It is handed on once and never changed.
-    private struct Document: @unchecked Sendable {
-        let node: SVGNode
-        let aspectRatio: CGFloat?
-
-        init(_ request: Request) throws {
-            let svg = SVGSanitizer.sanitize(request.svg)
-            guard let node = SVGParser.parse(string: svg) else { throw Failure.unreadableDocument }
-            self.node = node
-            aspectRatio = SVGSizing.intrinsicSize(fromSVG: svg)?.aspectRatio
-        }
-    }
-
-    /// SVGView creates shared regular expressions on first use, without a lock.
-    /// Using all of them once here makes reading in parallel safe.
-    private static let warmUp: Void = {
-        _ = SVGParser.parse(string: """
-            <svg xmlns="http://www.w3.org/2000/svg" width="1px" height="1px"><mask id="m"/>\
-            <g transform="translate(1 1)" mask="url(#m)"><text font-size="1px">a</text></g></svg>
-            """)
-    }()
-
     @MainActor
-    private static func draw(_ document: Document, as request: Request) throws -> CGImage {
+    private static func draw(_ document: SVGDisplayDocument, as request: Request) throws -> CGImage {
         let size = CGSize(width: request.width, height: request.height)
         let view = SVGView(svg: document.node)
             .aspectRatio(document.aspectRatio, contentMode: .fit)

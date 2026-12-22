@@ -18,9 +18,9 @@
 /// Escapes text for use in XML content and in quoted attribute values.
 enum XMLEscape {
     /// Append `text` as UTF-8 with the five reserved characters written as
-    /// entities. Every other character is kept, control characters included.
+    /// entities. Characters that XML forbids are left out, see `XMLCharacters`.
     static func append(_ text: String, to bytes: inout [UInt8]) {
-        for byte in text.utf8 {
+        for byte in XMLCharacters.removingForbidden(from: text).utf8 {
             switch byte {
             case UInt8(ascii: "&"): bytes.append(contentsOf: "&amp;".utf8)
             case UInt8(ascii: "<"): bytes.append(contentsOf: "&lt;".utf8)

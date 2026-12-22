@@ -30,8 +30,8 @@ import AppKit
 /// vector (SVGView, default) or raster (PNG) format (PRD §4.7, D1).
 ///
 /// The render runs off the main actor; the result is held in `@State` and
-/// displayed once ready. The vector path runs the SVG through `SVGSanitizer`
-/// before handing it to `SVGView` (egress guard, PRD §4.7a). The raster path's
+/// displayed once ready. The vector path cleans the SVG and reads it off the main
+/// actor as well, see `SVGDisplayDocument` (egress guard, PRD §4.7a). The raster path's
 /// egress is locked structurally in Rust (PRD §4.7b). Sizing comes from the
 /// SVG `viewBox` with an 80-pt minimum-height floor (F6).
 ///
@@ -46,6 +46,8 @@ public struct MermaidNativeView: View {
     private let format: MermaidDisplayFormat
 
     @State private var result: MermaidRenderResult?
+    /// The document to show when `result` holds an SVG.
+    @State private var document: SVGDisplayDocument?
     @Environment(\.colorScheme) private var colorScheme
 
     public init(
@@ -104,11 +106,14 @@ public struct MermaidNativeView: View {
     @ViewBuilder
     private func payloadView(_ payload: MermaidRenderPayload) -> some View {
         switch payload {
-        case let .svg(svg):
+        case .svg:
             // SVGView's default SVGLinker.none returns nil from load(src:) —
             // a runtime backstop in addition to the sanitizer (PRD §4.7a).
-            let sanitized = SVGSanitizer.sanitize(svg)
-            sized(SVGView(string: sanitized), aspect: SVGSizing.intrinsicSize(fromSVG: sanitized)?.aspectRatio)
+            if let document {
+                sized(SVGView(svg: document.node), aspect: document.aspectRatio)
+            } else {
+                fallback(note: "Couldn't render diagram.")
+            }
         case let .png(data):
             if let image = platformImage(from: data) {
                 // The image carries its own pixel aspect; fit to width.
@@ -178,13 +183,35 @@ public struct MermaidNativeView: View {
         let options = ThemeMapper.options(for: theme, colorScheme: colorScheme)
         // Sync cache hit: display immediately with NO placeholder transition
         // (T12). This assignment runs on the MainActor before any suspension.
-        if let cached = MermaidRenderGuard.cachedResult(code: code, format: format, options: options) {
-            result = cached
-            return
+        let key = MermaidCacheKey(source: code, options: options, format: format)
+        if let cached = MermaidRenderCache.shared.get(key) {
+            if case .success(.svg, _) = cached {
+                // A document that is no longer held is read again below.
+                if let held = SVGDisplayCache.shared.document(for: key) {
+                    show(cached, held)
+                    return
+                }
+            } else {
+                show(cached, nil)
+                return
+            }
         }
         // The guard applies the source-size cap, the FFI node cap (off-actor),
         // the perceived-latency timeout (Task 15), and result caching (Task 18).
-        result = await MermaidRenderGuard.render(code: code, format: format, options: options)
+        let rendered = await MermaidRenderGuard.render(code: code, format: format, options: options)
+        guard case let .success(.svg(svg), _) = rendered else {
+            if !Task.isCancelled { show(rendered, nil) }
+            return
+        }
+        let document = await SVGDisplayCache.shared.load(svg, for: key)
+        // A newer source or colour scheme has its own task by now.
+        guard !Task.isCancelled else { return }
+        show(document == nil ? .renderError(message: "Couldn't display the diagram.") : rendered, document)
+    }
+
+    private func show(_ result: MermaidRenderResult, _ document: SVGDisplayDocument?) {
+        self.document = document
+        self.result = result
     }
 
     /// Wrap PNG `Data` in a SwiftUI `Image` per platform.

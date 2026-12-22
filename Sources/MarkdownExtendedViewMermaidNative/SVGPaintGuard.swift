@@ -17,7 +17,7 @@
 
 import Foundation
 
-/// Replaces colours in an SVG document on which SVGView stops the app.
+/// Recognises colours in an SVG document on which SVGView stops the app.
 ///
 /// SVGView reads colours without checking them. An incomplete one such as `rgb` or
 /// `url()`, a number too large for an integer, or a `color` that refers to itself
@@ -27,44 +27,7 @@ enum SVGPaintGuard {
     static let replacement = DisplayColor.unrecognized.code
 
     /// The properties that SVGView reads as colours.
-    private static let properties = "fill|stroke|color|stop-color"
-
-    // MARK: - Where colours are written
-
-    /// Replace unsafe colours in the attributes of one start tag, those in its
-    /// `style` attribute included.
-    static func cleanTag(_ tag: String) -> String {
-        let attribute = "(?<=\\s)(?:\(properties)|style)\\s*=\\s*(?:\"[^\"]*\"|'[^']*')"
-        return SVGSanitizer.rewriteMatches(in: tag, pattern: attribute) { attribute in
-            guard let equals = attribute.firstIndex(of: "=") else { return attribute }
-            let name = attribute[..<equals].trimmingCharacters(in: .whitespacesAndNewlines)
-            let quoted = attribute[attribute.index(after: equals)...]
-                .trimmingCharacters(in: .whitespacesAndNewlines)
-            let value = String(quoted.dropFirst().dropLast())
-
-            if name.lowercased() == "style" {
-                let cleaned = cleanDeclarations(value)
-                return cleaned == value ? attribute : "\(name)=\(quoted.prefix(1))\(cleaned)\(quoted.suffix(1))"
-            }
-            return isSafe(decodingEntities(value), for: name) ? attribute : "\(name)=\"\(replacement)\""
-        }
-    }
-
-    /// Replace unsafe colours in CSS declarations, `property: value; …`, with or
-    /// without the selectors and braces of a style sheet around them.
-    static func cleanDeclarations(_ css: String) -> String {
-        // An entity ends in a semicolon, which does not end the declaration.
-        let value = "(?:&[#\\w]+;|[^;{}])*+"
-        let declaration = "(?<![\\w-])(?:\(properties))\\s*:\(value)"
-        return SVGSanitizer.rewriteMatches(in: css, pattern: declaration) { declaration in
-            guard let colon = declaration.firstIndex(of: ":") else { return declaration }
-            let name = declaration[..<colon].trimmingCharacters(in: .whitespacesAndNewlines)
-            // SVGView removes blanks from styles before it reads them.
-            let value = decodingEntities(String(declaration[declaration.index(after: colon)...]))
-                .components(separatedBy: .whitespacesAndNewlines).joined()
-            return isSafe(value, for: name) ? declaration : "\(name):\(replacement)"
-        }
-    }
+    static let properties: Set<String> = ["fill", "stroke", "color", "stop-color"]
 
     // MARK: - What SVGView can read
 
@@ -77,7 +40,7 @@ enum SVGPaintGuard {
         let color = value.replacingOccurrences(of: " ", with: "")
         if color == "currentColor" {
             // The value of `color` is looked up again without end.
-            return property.lowercased() != "color"
+            return property != "color"
         }
         if color.hasPrefix("rgb") { return isSafeRGB(color) }
 
@@ -97,24 +60,4 @@ enum SVGPaintGuard {
         // leaves room for that and is far beyond any meaningful channel.
         return channels.allSatisfy { $0.isFinite && abs($0) <= 1_000_000 }
     }
-
-    // MARK: - Entities
-
-    /// `text` with character references resolved, as the XML parser does it before
-    /// SVGView sees the value.
-    static func decodingEntities(_ text: String) -> String {
-        guard text.contains("&") else { return text }
-        return SVGSanitizer.rewriteMatches(in: text, pattern: "&(?:#x[0-9a-f]+|#[0-9]+|\\w+);") { entity in
-            let name = entity.dropFirst().dropLast()
-            if name.hasPrefix("#") {
-                let digits = name.dropFirst()
-                let isHexadecimal = digits.first == "x" || digits.first == "X"
-                let code = isHexadecimal ? UInt32(digits.dropFirst(), radix: 16) : UInt32(digits)
-                return code.flatMap(Unicode.Scalar.init).map { String(Character($0)) } ?? entity
-            }
-            return namedEntities[String(name)] ?? entity
-        }
-    }
-
-    private static let namedEntities = ["amp": "&", "lt": "<", "gt": ">", "quot": "\"", "apos": "'"]
 }

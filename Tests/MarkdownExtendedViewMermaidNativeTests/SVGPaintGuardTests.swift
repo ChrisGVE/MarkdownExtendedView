@@ -16,6 +16,7 @@
 // limitations under the License.
 
 import SVGView
+import class SVGView.XMLElement
 import XCTest
 
 @testable import MarkdownExtendedViewMermaidNative
@@ -43,13 +44,36 @@ final class SVGPaintGuardTests: XCTestCase {
         "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 9 9\">\(content)</svg>"
     }
 
+    /// Compare two documents by content. The order and the quotes of attributes may
+    /// change when a document is cleaned, because the cleaned one is written anew.
+    private func assertSameContent(
+        _ svg: String, _ expected: String, _ message: String = "", line: UInt = #line
+    ) {
+        func lines(_ svg: String) -> [String] {
+            guard let root = DOMParser.parse(string: svg) else { return [] }
+            var lines: [String] = []
+            func add(_ element: XMLElement, depth: Int) {
+                let attributes = element.attributes.sorted { $0.key < $1.key }.map { "\($0.key)=\($0.value)" }
+                lines.append("\(depth) \(element.name) \(attributes)")
+                for content in element.contents {
+                    if let child = content as? XMLElement { add(child, depth: depth + 1) }
+                    if let text = content as? XMLText { lines.append("\(depth) text \(text.text)") }
+                }
+            }
+            add(root, depth: 0)
+            return lines
+        }
+        XCTAssertFalse(lines(expected).isEmpty, "unreadable: \(expected)", line: line)
+        XCTAssertEqual(lines(svg), lines(expected), message, line: line)
+    }
+
     // MARK: - Text
 
     func testUnsafeColorsAreReplacedInAttributes() {
         for color in unsafe {
             for name in ["fill", "stroke", "color", "stop-color"] {
                 let out = SVGSanitizer.sanitize(document("<rect \(name)=\"\(color)\" width=\"9\"/>"))
-                XCTAssertEqual(out, document("<rect \(name)=\"#808080\" width=\"9\"/>"), "\(name) \(color)")
+                assertSameContent(out, document("<rect \(name)=\"#808080\" width=\"9\"/>"), "\(name) \(color)")
             }
         }
     }
@@ -80,7 +104,7 @@ final class SVGPaintGuardTests: XCTestCase {
 
     func testColorThatRefersToItselfIsReplaced() {
         let svg = document("<rect fill=\"currentColor\" color=\"currentColor\" style=\"color: currentColor\"/>")
-        XCTAssertEqual(
+        assertSameContent(
             SVGSanitizer.sanitize(svg),
             document("<rect fill=\"currentColor\" color=\"#808080\" style=\"color:#808080\"/>")
         )
@@ -90,7 +114,7 @@ final class SVGPaintGuardTests: XCTestCase {
         let out = SVGSanitizer.sanitize(document("""
             <style>.a{fill:url(https://e.example/a)}</style><rect style="fill: url('//e.example/b')"/>
             """))
-        XCTAssertEqual(out, document("<style>.a{fill:none}</style><rect style=\"fill: none\"/>"))
+        assertSameContent(out, document("<style>.a{fill:none}</style><rect style=\"fill: none\"/>"))
     }
 
     func testOnlyColorPropertiesOfTagsAreTouched() {
@@ -103,7 +127,7 @@ final class SVGPaintGuardTests: XCTestCase {
 
     func testAttributeAfterABracketInAnotherIsReached() {
         let out = SVGSanitizer.sanitize(document("<rect aria-label=\"a > b\"\n fill = 'rgb'/>"))
-        XCTAssertEqual(out, document("<rect aria-label=\"a > b\"\n fill=\"#808080\"/>"))
+        assertSameContent(out, document("<rect aria-label=\"a > b\"\n fill=\"#808080\"/>"))
     }
 
     // MARK: - SVGView
