@@ -32,7 +32,14 @@ import MarkdownExtendedView
 final class MVPSnapshotTests: XCTestCase {
 
     private var recording: Bool {
-        ProcessInfo.processInfo.environment["MEV_RECORD_SNAPSHOTS"] != nil
+        #if DEBUG
+        // Recording replaces the references this test checks against, so it is a
+        // deliberate local action and never happens in CI.
+        let environment = ProcessInfo.processInfo.environment
+        return environment["MEV_RECORD_SNAPSHOTS"] == "1" && environment["CI"] == nil
+        #else
+        return false
+        #endif
     }
 
     private var fixturesDir: URL {
