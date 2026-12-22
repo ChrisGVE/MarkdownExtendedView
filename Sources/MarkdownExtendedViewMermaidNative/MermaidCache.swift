@@ -18,32 +18,35 @@
 import Foundation
 import os
 
-/// Cache key for a native render (PRD §4.7 cache / PR7). Keyed on the source and
-/// the RESOLVED render inputs — concrete RGBA, NOT an adaptive `Color`, and NOT
-/// a `ColorScheme` directly (the scheme already determines the RGBA). A scheme
-/// change therefore changes the resolved RGBA and so produces a cache miss.
+/// Cache key for a native render: the source, the resolved options and the format.
+///
+/// The options hold concrete RGBA values, NOT an adaptive `Color` or a
+/// `ColorScheme`. A scheme change therefore changes the resolved RGBA and so
+/// produces a cache miss.
+///
+/// The options are stored whole, so an option added later is part of the key
+/// without a change here. That includes `timeoutMilliseconds`, which no renderer
+/// reads yet: an option that does not affect the result costs a second render at
+/// most, while a missing one returns the result of a different render.
 public struct MermaidCacheKey: Hashable, Sendable {
     public let source: String
-    public let backgroundRGBA: UInt32
-    public let foregroundRGBA: UInt32
-    public let accentRGBA: UInt32
-    public let colorOverrideMask: UInt32
-    public let baseTheme: Int32
-    public let nodeSpacing: Float
-    public let rankSpacing: Float
     public let format: MermaidDisplayFormat
+    let options: MermaidRenderOptions
 
-    /// Build a key from the source, the resolved options, and the format.
+    public var backgroundRGBA: UInt32 { options.backgroundRGBA }
+    public var foregroundRGBA: UInt32 { options.foregroundRGBA }
+    public var accentRGBA: UInt32 { options.accentRGBA }
+    public var colorOverrideMask: UInt32 { options.colorOverrideMask.rawValue }
+    public var baseTheme: Int32 { options.baseTheme.rawValue }
+    public var nodeSpacing: Float { options.nodeSpacing }
+    public var rankSpacing: Float { options.rankSpacing }
+
+    /// Build a key from the source, the resolved options, and the format. Without
+    /// options the key is that of the default options, which the renderer then uses.
     public init(source: String, options: MermaidRenderOptions?, format: MermaidDisplayFormat) {
         self.source = source
-        self.backgroundRGBA = options?.backgroundRGBA ?? 0
-        self.foregroundRGBA = options?.foregroundRGBA ?? 0
-        self.accentRGBA = options?.accentRGBA ?? 0
-        self.colorOverrideMask = options?.colorOverrideMask.rawValue ?? 0
-        self.baseTheme = options?.baseTheme.rawValue ?? 0
-        self.nodeSpacing = options?.nodeSpacing ?? 0
-        self.rankSpacing = options?.rankSpacing ?? 0
         self.format = format
+        self.options = options ?? MermaidRenderOptions()
     }
 }
 
