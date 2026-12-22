@@ -15,7 +15,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-/// The arrowheads a path can carry at its ends.
+/// The arrowheads that stand at the ends of an edge.
 enum SVGMarkerShape: CaseIterable, Sendable {
     case arrowEnd
     case arrowStart
@@ -28,111 +28,102 @@ enum SVGMarkerShape: CaseIterable, Sendable {
     case dependencyEnd
     case dependencyStart
 
-    fileprivate var name: StaticString {
-        switch self {
-        case .arrowEnd: return "arrow"
-        case .arrowStart: return "arrow-start"
-        case .messageEnd: return "arrow-seq"
-        case .messageStart: return "arrow-start-seq"
-        case .transition: return "arrow-state"
-        case .openTriangleEnd: return "arrow-class-open"
-        case .openTriangleStart: return "arrow-class-open-start"
-        case .dependencyEnd: return "arrow-class-dep"
-        case .dependencyStart: return "arrow-class-dep-start"
-        }
+    /// How a marker is drawn, in its own coordinates.
+    fileprivate struct Geometry {
+        /// The point of the marker that stands on the end of the edge.
+        let reference: (x: Float, y: Float)
+        let scale: Float
+        let outline: StaticString
+        /// Whether the outline gets a line around it, one unit wide.
+        let hasStroke: Bool
     }
 
-    /// The attributes that place and size the marker, copied from the Rust
-    /// renderer. They were tuned by eye against Mermaid; do not derive them anew.
-    fileprivate var frame: StaticString {
+    /// Whether the marker points out of the edge at its start as well, as with
+    /// `orient="auto-start-reverse"`. The others point in the direction in which the
+    /// edge runs at both ends.
+    fileprivate var turnsAtStart: Bool { self == .messageEnd }
+
+    /// The geometry of the `<marker>` elements of the Rust renderer. It was tuned by
+    /// eye against Mermaid; do not derive it anew.
+    ///
+    /// A `<marker>` cuts off what leaves its frame. Where that happens, the outline
+    /// here is the visible part of the shape together with its line, so it needs no
+    /// line and no frame. The triangles that are cut were, in the order of the cases,
+    /// `M0 0 L10 5 L0 10z`, `M0 5 L10 10 L10 0z`, `M-1 0 L10 5 L0 10z`,
+    /// `M11 0 L0 5 L11 10z` and, without a fill, `M1 7 L18 13 V1Z`.
+    fileprivate var geometry: Geometry {
         switch self {
         case .arrowEnd:
-            return #"viewBox="0 0 10 10" refX="5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto""#
+            return Geometry(
+                reference: (5, 5), scale: 0.8,
+                outline: "M0 0 L1.118 0 L10 4.441 L10 5.559 L1.118 10 L0 10 Z", hasStroke: false
+            )
         case .arrowStart:
-            return #"viewBox="0 0 10 10" refX="4.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto""#
+            return Geometry(
+                reference: (4.5, 5), scale: 0.8,
+                outline: "M10 0 L8.882 0 L0 4.441 L0 5.559 L8.882 10 L10 10 Z", hasStroke: false
+            )
         case .messageEnd:
-            return #"viewBox="-1 0 12 10" refX="7.9" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto-start-reverse""#
+            return Geometry(
+                reference: (7.9, 5), scale: 1,
+                outline: "M-1 -0.549 L11 4.905 L11 5.059 L-0.425 10.772 L-1 5.025 Z", hasStroke: false
+            )
         case .messageStart:
-            return #"viewBox="-1 0 12 10" refX="2.1" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto""#
+            return Geometry(
+                reference: (2.1, 5), scale: 1,
+                outline: "M11 -0.549 L-1 4.905 L-1 5.095 L11 10.549 Z", hasStroke: false
+            )
         case .transition:
-            return #"viewBox="0 0 20 14" refX="19" refY="7" markerUnits="userSpaceOnUse" markerWidth="20" markerHeight="14" orient="auto""#
+            return Geometry(
+                reference: (19, 7), scale: 1, outline: "M19 7 L9 13 L14 7 L9 1 Z", hasStroke: true
+            )
         case .openTriangleEnd:
-            return #"viewBox="0 0 20 14" refX="1" refY="7" markerUnits="userSpaceOnUse" markerWidth="20" markerHeight="14" orient="auto""#
+            return Geometry(reference: (1, 7), scale: 1, outline: Self.openTriangle, hasStroke: false)
         case .openTriangleStart:
-            return #"viewBox="0 0 20 14" refX="18" refY="7" markerUnits="userSpaceOnUse" markerWidth="20" markerHeight="14" orient="auto""#
+            return Geometry(reference: (18, 7), scale: 1, outline: Self.openTriangle, hasStroke: false)
         case .dependencyEnd:
-            return #"viewBox="0 0 20 14" refX="13" refY="7" markerUnits="userSpaceOnUse" markerWidth="20" markerHeight="14" orient="auto""#
+            return Geometry(
+                reference: (13, 7), scale: 1, outline: "M18 7 L9 13 L14 7 L9 1 Z", hasStroke: true
+            )
         case .dependencyStart:
-            return #"viewBox="0 0 20 14" refX="6" refY="7" markerUnits="userSpaceOnUse" markerWidth="20" markerHeight="14" orient="auto""#
+            return Geometry(
+                reference: (6, 7), scale: 1, outline: "M5 7 L9 13 L1 7 L9 1 Z", hasStroke: true
+            )
         }
     }
 
-    fileprivate var outline: StaticString {
-        switch self {
-        case .arrowEnd: return "M 0 0 L 10 5 L 0 10 z"
-        case .arrowStart: return "M 0 5 L 10 10 L 10 0 z"
-        case .messageEnd: return "M -1 0 L 10 5 L 0 10 z"
-        case .messageStart: return "M 11 0 L 0 5 L 11 10 z"
-        case .transition: return "M 19 7 L 9 13 L 14 7 L 9 1 Z"
-        case .openTriangleEnd, .openTriangleStart: return "M 1 7 L 18 13 V 1 Z"
-        case .dependencyEnd: return "M 18 7 L 9 13 L 14 7 L 9 1 Z"
-        case .dependencyStart: return "M 5 7 L 9 13 L 1 7 L 9 1 Z"
-        }
-    }
-
-    fileprivate var isFilled: Bool {
-        self != .openTriangleEnd && self != .openTriangleStart
-    }
+    /// The outer edge of the line, then its inner edge in the opposite direction,
+    /// which leaves the inside empty.
+    private static let openTriangle: StaticString =
+        "M0 6.823 L18.5 0.293 L18.5 13.707 L0 7.177 Z M2.502 7 L17.5 12.293 L17.5 1.707 Z"
 }
 
-/// The arrowhead definitions of one diagram.
+/// Draws the arrowheads of edges.
 ///
-/// A marker cannot take the colour of the path it ends, so there is one set of
-/// markers for each colour that an edge has.
-struct SVGMarkers {
-    /// The line colour of the theme, then the colours set on edges as they appear.
-    private(set) var colors: [String] = []
-    private var indexByColor: [String: Int] = [:]
-    private let shapes: [SVGMarkerShape]
-
-    init(layout: Layout, theme: Theme) {
-        var shapes: [SVGMarkerShape] = [.arrowEnd, .arrowStart]
-        if case .sequence = layout.diagram { shapes += [.messageEnd, .messageStart] }
-        if layout.kind == .state { shapes.append(.transition) }
-        if layout.kind == .class {
-            shapes += [.openTriangleEnd, .openTriangleStart, .dependencyEnd, .dependencyStart]
-        }
-        self.shapes = shapes
-
-        for color in [theme.lineColor] + layout.edges.compactMap(\.overrideStyle.stroke)
-        where indexByColor[color] == nil {
-            indexByColor[color] = colors.count
-            colors.append(color)
-        }
-    }
-
-    /// The `<defs>` element with every marker.
-    var definitions: SVGMarkup {
-        var markup: SVGMarkup = "<defs>"
-        for (index, color) in colors.enumerated() {
-            for shape in shapes {
-                let fill: SVGMarkup = shape.isFilled ? "\(attribute: color)" : "none"
-                markup.append(
-                    """
-                    <marker id="\(shape.name)-\(index)" \(shape.frame)>\
-                    <path d="\(shape.outline)" fill="\(fill)" stroke="\(attribute: color)" \
-                    stroke-width="1" stroke-dasharray="1,0"/></marker>
-                    """
-                )
-            }
-        }
-        markup.append("</defs>")
-        return markup
-    }
-
-    /// The value of the `marker-start` or `marker-end` attribute that puts `shape`
-    /// at an end of an edge drawn in `color`.
-    func reference(to shape: SVGMarkerShape, color: String) -> SVGMarkup {
-        "url(#\(shape.name)-\(indexByColor[color] ?? 0))"
+/// They are ordinary shapes and not `<marker>` elements, because the view that shows
+/// the diagrams does not draw those.
+enum SVGMarkers {
+    /// `shape` at an end of the edge along `points`, in the colour of the edge.
+    ///
+    /// Nothing is drawn for an edge without points.
+    static func marker(
+        _ shape: SVGMarkerShape,
+        on points: [LayoutPoint],
+        atStart: Bool,
+        color: String
+    ) -> SVGMarkup {
+        // The path of the edge leaves out points that coincide, so the direction must
+        // come from those that remain.
+        let points = SVGPathData.withoutRepeats(points)
+        guard let end = atStart ? points.first : points.last else { return SVGMarkup() }
+        let direction = SVGEdgeMarks.angle(along: points, atStart: atStart)
+        let angle = atStart && shape.turnsAtStart ? direction + 180.0 : direction
+        let geometry = shape.geometry
+        let stroke: SVGMarkup = geometry.hasStroke ? " \(stroke: color) stroke-width=\"1\"" : ""
+        return """
+            <g transform="translate(\(end.x, .three) \(end.y, .three)) rotate(\(angle, .two)) \
+            scale(\(geometry.scale)) translate(\(-geometry.reference.x) \(-geometry.reference.y))">\
+            <path d="\(geometry.outline)" \(fill: color)\(stroke)/></g>
+            """
     }
 }

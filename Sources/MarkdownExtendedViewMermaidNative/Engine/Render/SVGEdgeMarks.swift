@@ -39,7 +39,7 @@ enum SVGEdgeMarks {
         return """
             <g transform="translate(\(tip.x, .two) \(tip.y, .two)) rotate(\(angle, .two))">\
             <polygon points="0,0 \(-length, .two),\(half, .two) \(-length, .two),\(-half, .two)" \
-            fill="\(attribute: color)" stroke="\(attribute: color)" \
+            \(fill: color) \(stroke: color) \
             stroke-width="\(strokeWidth)" stroke-linejoin="round" stroke-linecap="round"/></g>
             """
     }
@@ -58,7 +58,7 @@ enum SVGEdgeMarks {
         // of an edge. The other marks do not turn.
         let turnsBack = !atStart && (decoration == .diamond || decoration == .diamondFilled)
         let rotation = turnsBack ? angle + 180.0 : angle
-        let stroke: SVGMarkup = "stroke=\"\(attribute: color)\" stroke-width=\"\(strokeWidth)\""
+        let stroke: SVGMarkup = "\(stroke: color) stroke-width=\"\(strokeWidth)\""
         return """
             <g transform="translate(\(point.x, .two) \(point.y, .two)) rotate(\(rotation, .two))">\
             \(shape(of: decoration, color: color, stroke: stroke))</g>
@@ -73,7 +73,7 @@ enum SVGEdgeMarks {
         }
         func diamond(fill: SVGMarkup) -> SVGMarkup {
             """
-            <polygon points="0,0 9,6 18,0 9,-6" fill="\(fill)" \(stroke) \
+            <polygon points="0,0 9,6 18,0 9,-6" \(fill) \(stroke) \
             stroke-linejoin="round" stroke-linecap="round"/>
             """
         }
@@ -82,8 +82,8 @@ enum SVGEdgeMarks {
         switch decoration {
         case .circle: return "<circle cx=\"0\" cy=\"0\" r=\"5\" fill=\"none\" \(stroke)/>"
         case .cross: return path("M -5 -5 L 5 5 M -5 5 L 5 -5")
-        case .diamond: return diamond(fill: "none")
-        case .diamondFilled: return diamond(fill: "\(attribute: color)")
+        case .diamond: return diamond(fill: "fill=\"none\"")
+        case .diamondFilled: return diamond(fill: "\(fill: color)")
         case .crowsFootOne: return path("M 0 -6 L 0 6 M 5 -6 L 5 6")
         case .crowsFootZeroOne: return "<g>\(zero)\(path("M 4 -6 L 4 6"))</g>"
         case .crowsFootMany: return path("M 0 -6 L 0 6 M 0 0 L 8 -6 M 0 0 L 8 6")

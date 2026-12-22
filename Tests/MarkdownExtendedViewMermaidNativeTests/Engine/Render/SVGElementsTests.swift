@@ -37,34 +37,39 @@ final class SVGElementsTests: XCTestCase {
         try assertMarkup("\(points: [])", "")
     }
 
-    func testDashPatternIsOptionalAndFiltered() throws {
-        try assertMarkup("\(dashPattern: nil)", "")
-        try assertMarkup("\(dashPattern: "4 4\" onload=\"x")", " stroke-dasharray=\"4 4 onload=x\"")
+    func testDashPatternIsCheckedAndWrittenAgain() throws {
+        let patterns: [String?: String] = [
+            "4 4": "4 4", "5,3": "5 3", "10px 5px": "10px 5px", "2 , 3  4": "2 3 4", "7": "7",
+            nil: "", "": "", "0 0": "", "none": "", "5 -1": "", "4 4\" onload=\"x": "", "inf 1": "",
+        ]
+        for (pattern, expected) in patterns {
+            let attribute = expected.isEmpty ? "" : " stroke-dasharray=\"\(expected)\""
+            XCTAssertEqual(try ("\(dashPattern: pattern)" as SVGMarkup).finished(), attribute, pattern ?? "nil")
+        }
     }
 
     func testEdgeID() throws {
         try assertMarkup("\(edgeID: 12)", "edge-12")
     }
 
-    func testLinkAttributesMatchRust() throws {
-        let expected = try RenderGoldens.helpers()
-        let links = [
-            "link plain": NodeLink(url: "https://example.com/?a=1&b=\"2\""),
-            "link blank": NodeLink(url: "#x", target: "_blank"),
-            "link self": NodeLink(url: "#x", target: "_self\""),
-        ]
-        for (name, link) in links {
-            XCTAssertEqual(try SVGElements.linkAttributes(link).finished(), expected[name], name)
-        }
+    func testLinkIsKeptAsData() throws {
+        let link = NodeLink(url: "https://example.com/?a=1&b=\"2\"", title: "a<b", target: "_blank")
+        XCTAssertEqual(
+            try SVGElements.linked(link, "<path/>").finished(),
+            "<g data-href=\"https://example.com/?a=1&amp;b=&quot;2&quot;\" data-target=\"_blank\">"
+                + "<title>a&lt;b</title><path/></g>"
+        )
+        XCTAssertEqual(
+            try SVGElements.linked(NodeLink(url: "#x"), "<path/>").finished(), "<g data-href=\"#x\"><path/></g>"
+        )
+        XCTAssertEqual(try SVGElements.linked(nil, "<path/>").finished(), "<path/>")
     }
 
-    func testLinkWrapsItsContent() throws {
-        let link = NodeLink(url: "#x", title: "a<b")
+    func testRotation() throws {
         XCTAssertEqual(
-            try SVGElements.linked(link, "<g/>").finished(),
-            "<a href=\"#x\" xlink:href=\"#x\"><title>a&lt;b</title><g/></a>"
+            try SVGElements.rotated(by: -90, around: point, "<path/>").finished(),
+            "<g transform=\"rotate(-90 1.25 -2.00)\"><path/></g>"
         )
-        XCTAssertEqual(try SVGElements.linked(nil, "<g/>").finished(), "<g/>")
     }
 
     private func assertMarkup(_ markup: SVGMarkup, _ expected: String, line: UInt = #line) throws {

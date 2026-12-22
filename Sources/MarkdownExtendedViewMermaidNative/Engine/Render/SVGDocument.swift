@@ -20,24 +20,21 @@ enum SVGDocument {
     /// The complete document for `layout`.
     ///
     /// `dimensions` sets the displayed size and takes precedence over the settings.
-    /// `drawing` writes the elements of the diagram; it is given the markers defined
-    /// in the document, for the edges to refer to. Throws when a number in the
+    /// `drawing` holds the elements of the diagram. Throws when a number in the
     /// document is not finite.
     static func render(
         _ layout: Layout,
         theme: Theme,
         config: LayoutConfig,
         dimensions: SVGCanvas.Size? = nil,
-        drawing: (SVGMarkers) throws -> SVGMarkup
+        drawing: SVGMarkup
     ) throws -> String {
         let canvas = SVGCanvas(layout: layout, config: config)
-        let markers = SVGMarkers(layout: layout, theme: theme)
         let box = canvas.viewBox
-        let namespace: SVGMarkup = hasLinks(layout) ? " xmlns:xlink=\"http://www.w3.org/1999/xlink\"" : ""
         let display = DisplaySize(layout: layout, canvas: canvas, config: config, dimensions: dimensions)
 
         var markup: SVGMarkup = """
-            <svg xmlns="http://www.w3.org/2000/svg"\(namespace) \(display.attributes) \
+            <svg xmlns="http://www.w3.org/2000/svg" \(display.attributes) \
             viewBox="\(box.x) \(box.y) \(box.width) \(box.height)"\(display.style)>
             """
         if case .error = layout.diagram {
@@ -46,20 +43,12 @@ enum SVGDocument {
         markup.append(
             """
             <rect x="\(box.x)" y="\(box.y)" width="\(box.width)" height="\(box.height)" \
-            fill="\(attribute: theme.background)"/>
+            \(fill: theme.background)/>
             """
         )
-        markup.append(markers.definitions)
-        markup.append(try drawing(markers))
+        markup.append(drawing)
         markup.append("</svg>")
         return try markup.finished()
-    }
-
-    /// Whether an element of the document needs the `xlink` namespace.
-    private static func hasLinks(_ layout: Layout) -> Bool {
-        if layout.nodes.contains(where: { $0.value.link != nil }) { return true }
-        guard case let .sequence(sequence) = layout.diagram else { return false }
-        return sequence.footboxes.contains { $0.link != nil }
     }
 }
 

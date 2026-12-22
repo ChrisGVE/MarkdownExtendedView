@@ -63,10 +63,10 @@ final class SVGEdgeMarksTests: XCTestCase {
         }
     }
 
-    func testColourIsFiltered() throws {
+    func testColourIsMadeSafe() throws {
         let arrowhead = SVGEdgeMarks.arrowhead(
             at: LayoutPoint(x: 0, y: 0), angle: 0, color: "red\" onload=\"x", strokeWidth: 1
         )
-        XCTAssertTrue(try arrowhead.finished().contains("fill=\"red onload=x\" stroke=\"red onload=x\""))
+        XCTAssertTrue(try arrowhead.finished().contains(" fill=\"#808080\" stroke=\"#808080\" "))
     }
 }

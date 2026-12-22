@@ -66,11 +66,12 @@ enum TiledComparison {
         return (0..<count).map { ($0 * length / count)..<(($0 + 1) * length / count) }
     }
 
-    private static func image(_ png: Data) -> CGImage? {
+    static func image(_ png: Data) -> CGImage? {
         CGImageSourceCreateWithData(png as CFData, nil).flatMap { CGImageSourceCreateImageAtIndex($0, 0, nil) }
     }
 
-    private static func png(of image: CGImage, in area: CGRect) -> Data? {
+    /// The part of `image` inside `area`.
+    static func png(of image: CGImage, in area: CGRect) -> Data? {
         image.cropping(to: area).flatMap { try? SVGRasterizer.encode($0) }
     }
 }
