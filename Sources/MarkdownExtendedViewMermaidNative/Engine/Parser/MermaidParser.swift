@@ -68,6 +68,8 @@ enum MermaidParser {
             return try FlowchartParser.parse(text)
         case .class:
             return try ClassParser.parse(text)
+        case .er:
+            return try ERParser.parse(text)
         default:
             // The kinds never drawn, and those whose parser is still to come.
             throw MermaidError.unsupported(kind)
