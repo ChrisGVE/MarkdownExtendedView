@@ -20,7 +20,8 @@
 ///
 /// The Rust renderer calls itself for each group in braces. Here the enclosing text
 /// waits in `enclosing` instead, so that a label with deeply nested groups cannot
-/// exhaust the stack of the thread.
+/// exhaust the stack of the thread. Each level is copied into the one around it, so
+/// the depth is limited as well, or such a label would take minutes.
 struct PlainMathRenderer {
 
     /// A stretch of the input being rendered, and what it has given so far.
@@ -44,12 +45,19 @@ struct PlainMathRenderer {
         case script(superscript: Bool)
     }
 
+    /// Groups nested deeper than this are read as if their braces were not there. The
+    /// Rust renderer has no limit and ends the process at some thousand levels.
+    static let maxDepth = 400
+
     private let input: ScalarText
+    /// The position of the closing brace for each opening one that has a partner.
+    private let closingBraces: [Int: Int]
     private var level: Level
     private var enclosing: [Level] = []
 
     private init(_ input: ScalarText) {
         self.input = input
+        closingBraces = Self.closingBraces(in: input)
         level = Level(index: input.startIndex, end: input.endIndex)
     }
 
@@ -170,17 +178,24 @@ extension PlainMathRenderer {
 
     /// The position of the brace that closes the one at the current position.
     private func matchingBrace() -> Int? {
-        guard peek() == "{" else { return nil }
-        var depth = 0
-        for position in level.index..<level.end {
+        guard enclosing.count < Self.maxDepth,
+              let close = closingBraces[level.index],
+              close < level.end
+        else { return nil }
+        return close
+    }
+
+    private static func closingBraces(in input: ScalarText) -> [Int: Int] {
+        var closing: [Int: Int] = [:]
+        var open: [Int] = []
+        for position in input.indices {
             if input[position] == "{" {
-                depth += 1
-            } else if input[position] == "}" {
-                depth -= 1
-                if depth == 0 { return position }
+                open.append(position)
+            } else if input[position] == "}", let start = open.popLast() {
+                closing[start] = position
             }
         }
-        return nil
+        return closing
     }
 
     private mutating func finish(_ use: GroupUse, with group: ScalarText?) {

@@ -155,4 +155,31 @@ final class LayoutTextTests: XCTestCase {
         thread.start()
         wait(for: [done], timeout: 60)
     }
+
+    // MARK: - Hostile labels
+
+    /// Without a limit these take minutes at this length.
+    func testDeeplyNestedMathIsReadQuickly() {
+        for unit in ["\\sqrt{", "x^{", "\\frac{", "{"] {
+            for closing in ["", "}"] {
+                let count = 16_384 / (unit.utf8.count + closing.utf8.count)
+                let label = "$$" + String(repeating: unit, count: count)
+                    + String(repeating: closing, count: count) + "$$"
+                let start = clock_gettime_nsec_np(CLOCK_THREAD_CPUTIME_ID)
+                _ = LayoutText.splitLines(label)
+                let seconds = Double(clock_gettime_nsec_np(CLOCK_THREAD_CPUTIME_ID) - start) / 1e9
+                XCTAssertLessThan(seconds, 10, unit + closing)
+            }
+        }
+    }
+
+    func testGroupsBelowTheDepthLimitLoseOnlyTheirBraces() {
+        let depth = PlainMathRenderer.maxDepth
+        func nested(_ levels: Int) -> String {
+            String(repeating: "\\sqrt{", count: levels) + "x" + String(repeating: "}", count: levels)
+        }
+        let deepest = String(repeating: "√(", count: depth) + "x" + String(repeating: ")", count: depth)
+        XCTAssertEqual(LayoutText.splitLines("$$\(nested(depth))$$"), [deepest])
+        XCTAssertEqual(LayoutText.splitLines("$$\(nested(depth + 1))$$"), [deepest])
+    }
 }
