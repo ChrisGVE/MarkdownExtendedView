@@ -138,33 +138,9 @@ extension LabelPlacement {
         return segmentCount >= 3 ? 1..<segmentCount - 1 : 0..<segmentCount
     }
 
-    /// The point of the path nearest to `point`.
+    /// `PathOutline.nearestAnchor(to:)` for a single question.
     static func edgeLabelAnchor(on path: [LayoutPoint], nearestTo point: LayoutPoint) -> PathAnchor? {
-        guard path.count >= 2 else { return nil }
-        var bestSquaredDistance = Float.infinity
-        var best: PathAnchor?
-        for index in 0..<path.count - 1 {
-            let start = path[index]
-            let dx = path[index + 1].x - start.x
-            let dy = path[index + 1].y - start.y
-            let squaredLength = dx * dx + dy * dy
-            if squaredLength <= 1e-6 { continue }
-            let projection = (point.x - start.x) * dx + (point.y - start.y) * dy
-            let t = clamp(projection / squaredLength, 0, 1)
-            let nearestX = start.x + dx * t
-            let nearestY = start.y + dy * t
-            let offX = point.x - nearestX
-            let offY = point.y - nearestY
-            let squaredDistance = offX * offX + offY * offY
-            if squaredDistance < bestSquaredDistance {
-                bestSquaredDistance = squaredDistance
-                let length = Float.maximum(squaredLength.squareRoot(), 1e-3)
-                best = PathAnchor(
-                    x: nearestX, y: nearestY, directionX: dx / length, directionY: dy / length
-                )
-            }
-        }
-        return best
+        PathOutline(path).nearestAnchor(to: point)
     }
 
     /// The middles of the longest segments that carry labels, longest first.

@@ -44,28 +44,14 @@ extension LabelPlacement {
         return (dx * dx + dy * dy).squareRoot()
     }
 
-    /// Distance from `point` to the nearest segment; 0 for a path without segments.
+    /// `PathOutline.distance(to:)` for a single question.
     static func pointPolylineDistance(_ point: LayoutPoint, _ path: [LayoutPoint]) -> Float {
-        if path.count < 2 { return 0 }
-        var best = Float.infinity
-        for index in 0..<path.count - 1 {
-            let distance = pointSegmentDistance(point, path[index], path[index + 1])
-            if distance < best { best = distance }
-        }
-        return best.isFinite ? best : 0
+        PathOutline(path).distance(to: point)
     }
 
-    /// Distance from `rect` to the nearest segment; infinite for a path without
-    /// segments.
+    /// `PathOutline.distance(to:)` for a single question.
     static func polylineRectDistance(_ path: [LayoutPoint], _ rect: LayoutRect) -> Float {
-        if path.count < 2 { return .infinity }
-        var best = Float.infinity
-        for index in 0..<path.count - 1 {
-            let distance = segmentRectDistance(path[index], path[index + 1], rect)
-            if distance < best { best = distance }
-            if best <= 0 { break }
-        }
-        return best
+        PathOutline(path).distance(to: rect)
     }
 
     static func pathIntersectsRect(_ path: [LayoutPoint], _ rect: LayoutRect) -> Bool {
@@ -74,17 +60,35 @@ extension LabelPlacement {
         }
     }
 
-    private static func segmentRectDistance(
-        _ a: LayoutPoint, _ b: LayoutPoint, _ rect: LayoutRect
-    ) -> Float {
+    static func segmentRectDistance(_ a: LayoutPoint, _ b: LayoutPoint, _ rect: LayoutRect) -> Float {
         if segmentIntersectsRect(a, b, rect) { return 0 }
-        var best = Float.minimum(pointRectDistance(a, rect), pointRectDistance(b, rect))
-        let corners = Corners(rect)
-        best = Float.minimum(best, pointSegmentDistance(corners.topLeft, a, b))
-        best = Float.minimum(best, pointSegmentDistance(corners.topRight, a, b))
-        best = Float.minimum(best, pointSegmentDistance(corners.bottomRight, a, b))
-        best = Float.minimum(best, pointSegmentDistance(corners.bottomLeft, a, b))
-        return best
+        let toEnds = Float.minimum(pointRectDistance(a, rect), pointRectDistance(b, rect))
+        return Float.minimum(toEnds, cornerDistance(of: rect, a, b))
+    }
+
+    /// Distance from the segment to the nearest corner of `rect`.
+    ///
+    /// The same as four times `pointSegmentDistance`, but in one go.
+    private static func cornerDistance(of rect: LayoutRect, _ a: LayoutPoint, _ b: LayoutPoint) -> Float {
+        let right = rect.x + rect.width
+        let bottom = rect.y + rect.height
+        let x = SIMD4<Float>(rect.x, right, right, rect.x)
+        let y = SIMD4<Float>(rect.y, rect.y, bottom, bottom)
+        let vx = b.x - a.x
+        let vy = b.y - a.y
+        let squaredLength = vx * vx + vy * vy
+        var t = SIMD4<Float>(repeating: 0)
+        if !(squaredLength <= 1e-6) {
+            t = ((x - a.x) * vx + (y - a.y) * vy) / squaredLength
+            t.replace(with: 0, where: t .< 0)
+            t.replace(with: 1, where: t .> 1)
+        }
+        let dx = x - (a.x + vx * t)
+        let dy = y - (a.y + vy * t)
+        let squared = dx * dx + dy * dy
+        return Float.minimum(
+            Float.minimum(squared[0], squared[1]), Float.minimum(squared[2], squared[3])
+        ).squareRoot()
     }
 
     private static func pointRectDistance(_ point: LayoutPoint, _ rect: LayoutRect) -> Float {
@@ -103,12 +107,28 @@ extension LabelPlacement {
     private static func segmentIntersectsRect(
         _ a: LayoutPoint, _ b: LayoutPoint, _ rect: LayoutRect
     ) -> Bool {
+        if isClearlyApart(a, b, rect) { return false }
         if pointInsideRect(a, rect) || pointInsideRect(b, rect) { return true }
         let corners = Corners(rect)
         return segmentsIntersect(a, b, corners.topLeft, corners.topRight)
             || segmentsIntersect(a, b, corners.topRight, corners.bottomRight)
             || segmentsIntersect(a, b, corners.bottomRight, corners.bottomLeft)
             || segmentsIntersect(a, b, corners.bottomLeft, corners.topLeft)
+    }
+
+    /// Whether the rectangle around the segment is so far from `rect` that they cannot
+    /// touch, whatever the rounding.
+    ///
+    /// The sides of `rect` are horizontal or vertical, so the side of such a line on
+    /// which a point lies is always computed correctly. What remains are the tolerances
+    /// of `segmentsIntersect`, which the margin covers.
+    private static func isClearlyApart(_ a: LayoutPoint, _ b: LayoutPoint, _ rect: LayoutRect) -> Bool {
+        let size = abs(a.x) + abs(a.y) + abs(b.x) + abs(b.y)
+            + abs(rect.x) + abs(rect.y) + abs(rect.width) + abs(rect.height)
+        guard rect.width >= 0, rect.height >= 0, size <= largestReach else { return false }
+        let margin = 1e-3 + 1e-6 * size
+        return Swift.max(a.x, b.x) + margin < rect.x || Swift.min(a.x, b.x) - margin > rect.x + rect.width
+            || Swift.max(a.y, b.y) + margin < rect.y || Swift.min(a.y, b.y) - margin > rect.y + rect.height
     }
 
     private static func pointInsideRect(_ point: LayoutPoint, _ rect: LayoutRect) -> Bool {

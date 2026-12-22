@@ -27,6 +27,9 @@ extension LabelPlacement {
     static let flowchartLabelClearancePad: Float = 1.5
     /// Two labels of a flowchart closer than this cost something.
     static let flowchartLabelSoftGap: Float = 6
+    /// Up to this size, products of coordinates do not overflow, so that conclusions from
+    /// the position of rectangles hold for the computed distances as well.
+    static let largestReach: Float = 1e15
     /// Least size of a move worth making, along either axis.
     static let minimumMove: Float = 0.2
 

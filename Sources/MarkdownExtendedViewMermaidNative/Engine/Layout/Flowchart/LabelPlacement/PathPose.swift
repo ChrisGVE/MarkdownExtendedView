@@ -24,75 +24,16 @@ extension LabelPlacement {
         var signedDistance: Float
     }
 
-    /// The pose of `center`, or `nil` for a path without length.
+    /// `PathOutline.pose(of:)` for a single question.
     static func edgeRelativePose(_ path: [LayoutPoint], _ center: LayoutPoint) -> PathPose? {
-        guard path.count >= 2 else { return nil }
-        let totalLength = polylinePathLength(path)
-        if totalLength <= 1e-6 { return nil }
-
-        var bestSquaredDistance = Float.infinity
-        var bestPoint = center
-        var bestT: Float = 0
-        var bestPrefix: Float = 0
-        var bestLength: Float = 1
-        var bestDirection = LayoutPoint(x: 1, y: 0)
-        var prefix: Float = 0
-        for index in 0..<path.count - 1 {
-            let start = path[index]
-            let dx = path[index + 1].x - start.x
-            let dy = path[index + 1].y - start.y
-            let length = (dx * dx + dy * dy).squareRoot()
-            if length <= 1e-6 { continue }
-            let projection = (center.x - start.x) * dx + (center.y - start.y) * dy
-            let t = clamp(projection / (length * length), 0, 1)
-            let point = LayoutPoint(x: start.x + dx * t, y: start.y + dy * t)
-            let offX = center.x - point.x
-            let offY = center.y - point.y
-            let squaredDistance = offX * offX + offY * offY
-            if squaredDistance < bestSquaredDistance {
-                bestSquaredDistance = squaredDistance
-                bestPoint = point
-                bestT = t
-                bestPrefix = prefix
-                bestLength = length
-                bestDirection = LayoutPoint(x: dx / length, y: dy / length)
-            }
-            prefix += length
-        }
-
-        let along = clamp((bestPrefix + bestT * bestLength) / totalLength, 0, 1)
-        let normalX = -bestDirection.y
-        let normalY = bestDirection.x
-        let signedDistance =
-            (center.x - bestPoint.x) * normalX + (center.y - bestPoint.y) * normalY
-        return PathPose(along: along, signedDistance: signedDistance)
+        PathOutline(path).pose(of: center)
     }
 
-    /// Unit vector along the segment nearest to `center`.
+    /// `PathOutline.nearestTangent(to:)` for a single question.
     static func edgeNearestSegmentTangent(
         _ path: [LayoutPoint], _ center: LayoutPoint
     ) -> LayoutPoint? {
-        guard path.count >= 2 else { return nil }
-        var bestSquaredDistance = Float.infinity
-        var best: LayoutPoint?
-        for index in 0..<path.count - 1 {
-            let start = path[index]
-            let dx = path[index + 1].x - start.x
-            let dy = path[index + 1].y - start.y
-            let squaredLength = dx * dx + dy * dy
-            if squaredLength <= 1e-6 { continue }
-            let projection = (center.x - start.x) * dx + (center.y - start.y) * dy
-            let t = clamp(projection / squaredLength, 0, 1)
-            let offX = center.x - (start.x + dx * t)
-            let offY = center.y - (start.y + dy * t)
-            let squaredDistance = offX * offX + offY * offY
-            if squaredDistance < bestSquaredDistance {
-                bestSquaredDistance = squaredDistance
-                let length = Float.maximum(squaredLength.squareRoot(), 1e-3)
-                best = LayoutPoint(x: dx / length, y: dy / length)
-            }
-        }
-        return best
+        PathOutline(path).nearestTangent(to: center)
     }
 
     /// Whether the path covers at least as much width as height.
