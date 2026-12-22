@@ -25,8 +25,14 @@ struct SwiftRenderBackend: MermaidRenderBackend {
     /// Names the Rust renderer, and its version, that the engine reproduces.
     let version = "swift (mermaid-rs-renderer 0.2.2)"
 
-    /// Does nothing: the engine holds no shared state yet.
-    func warmUp() {}
+    /// Loads the font and the width tables that measuring text needs.
+    ///
+    /// An unusable font is not reported here. `TextMeasurer` remembers the failure,
+    /// and its `prepare()` throws again when a render asks.
+    func warmUp() {
+        try? TextMeasurer.shared.prepare()
+        _ = LayoutText.charWidthFactor(of: " ")
+    }
 
     func render(
         code: String,
