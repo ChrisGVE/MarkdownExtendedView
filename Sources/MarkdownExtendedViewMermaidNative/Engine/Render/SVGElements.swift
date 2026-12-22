@@ -63,10 +63,17 @@ extension SVGMarkup.StringInterpolation {
     }
 
     /// A `stroke-dasharray` attribute with a space before it, or nothing when no
-    /// pattern is set.
+    /// pattern is set or `pattern` is not one.
+    ///
+    /// The view that shows the diagrams misreads a pattern given in a `style`, so it is
+    /// always written as an attribute.
     mutating func appendInterpolation(dashPattern pattern: String?) {
-        guard let pattern else { return }
-        appendInterpolation(" stroke-dasharray=\"\(attribute: pattern)\"" as SVGMarkup)
+        let lengths = (pattern ?? "").split { $0 == "," || $0.isWhitespace }
+        let values = lengths
+            .compactMap { FloatText.parse($0.hasSuffix("px") ? $0.dropLast(2) : $0) }
+            .filter { $0.isFinite && $0 >= 0 }
+        guard values.count == lengths.count, values.contains(where: { $0 > 0 }) else { return }
+        appendInterpolation(" stroke-dasharray=\"\(attribute: lengths.joined(separator: " "))\"" as SVGMarkup)
     }
 
     /// The identifier shared by all elements of the edge at `index`.
@@ -77,29 +84,32 @@ extension SVGMarkup.StringInterpolation {
 
 /// Elements that wrap others.
 enum SVGElements {
-    /// `content` inside an anchor for `link`, or `content` alone without a link.
+    /// `content` with the address and the title of `link`, or alone without a link.
+    ///
+    /// The view that shows the diagrams draws nothing inside an `<a>` element, so the
+    /// link is kept as data on a group. It cannot be followed.
     static func linked(_ link: NodeLink?, _ content: SVGMarkup) -> SVGMarkup {
         guard let link else { return content }
-        var markup: SVGMarkup = "<a \(linkAttributes(link))>"
+        // The address is escaped, not filtered, so that it stays the one the author
+        // wrote.
+        var markup: SVGMarkup = "<g data-href=\"\(text: link.url)\""
+        if let target = link.target {
+            markup.append(" data-target=\"\(text: target)\"")
+        }
+        markup.append(">")
         if let title = link.title {
             markup.append("<title>\(text: title)</title>")
         }
         markup.append(content)
-        markup.append("</a>")
+        markup.append("</g>")
         return markup
     }
 
-    /// The attributes of the anchor for `link`.
-    static func linkAttributes(_ link: NodeLink) -> SVGMarkup {
-        // The address is escaped, not filtered, so that it still leads to the page
-        // the author named.
-        var markup: SVGMarkup = "href=\"\(text: link.url)\" xlink:href=\"\(text: link.url)\""
-        if let target = link.target {
-            markup.append(" target=\"\(text: target)\"")
-            if target == "_blank" {
-                markup.append(" rel=\"noopener noreferrer\"")
-            }
-        }
-        return markup
+    /// `content` turned clockwise around `center` by an angle in degrees.
+    ///
+    /// Use this for text as well. The view that shows the diagrams misplaces a text
+    /// that has a `transform` of its own.
+    static func rotated(by angle: Float, around center: LayoutPoint, _ content: SVGMarkup) -> SVGMarkup {
+        "<g transform=\"rotate(\(angle) \(center.x, .two) \(center.y, .two))\">\(content)</g>"
     }
 }
