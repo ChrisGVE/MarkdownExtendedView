@@ -52,6 +52,13 @@ final class AccessibilityHelpersTests: XCTestCase {
         XCTAssertEqual(MermaidAccessibility.extractTitle(from: #"pie title "My Pets""#, type: .pie), "My Pets")
     }
 
+    /// Lowercasing `İ` makes a text longer, so positions in the two forms differ.
+    func testPieTitleAfterLettersThatChangeLengthInLowercase() {
+        XCTAssertEqual(MermaidAccessibility.extractTitle(from: "pie İ title abc", type: .pie), "abc")
+        XCTAssertEqual(MermaidAccessibility.extractTitle(from: "pie İİ TITLE a", type: .pie), "a")
+        XCTAssertEqual(MermaidAccessibility.label(for: "pie İİ title a\n \"x\": 1"), "Pie chart diagram: a")
+    }
+
     func testGanttTitleExtractedFromOwnLine() {
         let src = "gantt\n  dateFormat YYYY-MM-DD\n  title Project Plan\n  section A"
         XCTAssertEqual(MermaidAccessibility.extractTitle(from: src, type: .gantt), "Project Plan")

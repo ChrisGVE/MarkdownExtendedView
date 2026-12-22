@@ -124,8 +124,7 @@ public enum MermaidAccessibility {
 
     /// Return the text after a `title` keyword in a line, or nil if absent.
     private static func titleAfterKeyword(in line: String) -> String? {
-        let lower = line.lowercased()
-        guard let range = lower.range(of: "title ") else { return nil }
+        guard let range = line.range(of: "title ", options: .caseInsensitive) else { return nil }
         let after = String(line[range.upperBound...])
         let cleaned = cleanTitle(after)
         return cleaned.isEmpty ? nil : cleaned
