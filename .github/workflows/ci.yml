@@ -35,6 +35,48 @@ jobs:
       - name: Run Tests
         run: swift test
 
+  native-swift:
+    name: Native Mermaid Swift engine
+    runs-on: macos-14
+    env:
+      # Builds the native product without the prebuilt Rust renderer (Package.swift).
+      # Never set MEV_RECORD_SNAPSHOTS here: it makes the tests overwrite the
+      # reference images instead of comparing against them.
+      MEV_MERMAID_NATIVE: swift
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Select Xcode
+        run: sudo xcode-select -s /Applications/Xcode_15.4.app
+
+      - name: Swift Version
+        run: swift --version
+
+      # The release binary, because Homebrew installs only the latest version. To
+      # update, take the version and the SHA-256 of portable_swiftlint.zip from the
+      # SwiftLint release page.
+      - name: Install SwiftLint
+        env:
+          SWIFTLINT_VERSION: 0.65.1
+          SWIFTLINT_SHA256: c1e429b0599cf1b516f369a2d9ec04eaf0e436f3c12b637df8851fa52ff694d0
+        run: |
+          curl --fail --silent --show-error --location --retry 3 \
+            --output "$RUNNER_TEMP/swiftlint.zip" \
+            "https://github.com/realm/SwiftLint/releases/download/$SWIFTLINT_VERSION/portable_swiftlint.zip"
+          echo "$SWIFTLINT_SHA256  $RUNNER_TEMP/swiftlint.zip" | shasum -a 256 --check
+          unzip -q "$RUNNER_TEMP/swiftlint.zip" -d "$RUNNER_TEMP/swiftlint"
+
+      - name: Crash-safety lint
+        run: |
+          "$RUNNER_TEMP/swiftlint/swiftlint" lint --strict \
+            --config .swiftlint.yml --reporter github-actions-logging
+
+      - name: Build
+        run: swift build
+
+      - name: Run Tests
+        run: swift test
+
   native-ffi:
     name: Native Mermaid FFI gates
     runs-on: macos-14

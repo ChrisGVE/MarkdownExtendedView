@@ -1,0 +1,30 @@
+# Crash-safety check for the Mermaid engine. The engine parses text written by
+# others, and Swift cannot recover from a failed force unwrap, `try!` or `as!`:
+# each one would end the host app. Failures must become typed errors instead.
+#
+# Only these rules run, and only on the engine. Formatting is not checked, and the
+# views and the tests are out of scope.
+#
+#   swiftlint lint --strict
+
+included:
+  - Sources/MarkdownExtendedViewMermaidNative/Engine
+
+only_rules:
+  - force_unwrapping
+  - implicitly_unwrapped_optional
+  - force_try
+  - force_cast
+
+force_unwrapping:
+  severity: error
+
+implicitly_unwrapped_optional:
+  severity: error
+  mode: all
+
+force_try:
+  severity: error
+
+force_cast:
+  severity: error
