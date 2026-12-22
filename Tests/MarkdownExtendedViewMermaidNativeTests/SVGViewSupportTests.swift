@@ -240,6 +240,22 @@ final class SVGViewSupportTests: XCTestCase {
         ])
     }
 
+    func testDefectsOfColourNames() async throws {
+        try await assertDefects([
+            Defect(name: "magenta is unknown", markup: box("magenta"), equivalent: box("#ff00ff")),
+            Defect(name: "the spelling grey is unknown", markup: box("grey"), equivalent: box("gray")),
+        ])
+    }
+
+    func testDefectsOfHexadecimalOpacity() async throws {
+        try await assertDefects([
+            Defect(name: "eight digits are read from the wrong end", markup: box("#ff000080"),
+                   equivalent: box("#ff8080"), drawnInstead: box("#000080")),
+            Defect(name: "four digits are read as a number", markup: box("#f008"),
+                   equivalent: box("#ff7777"), drawnInstead: box("#00f008")),
+        ])
+    }
+
     func testDefectsOfStyles() async throws {
         let line = ##"<path d="M20 60 H140" stroke="#000" stroke-width="20""##
         try await assertDefects([
