@@ -1,0 +1,878 @@
+[
+  {
+    "result": "ok null",
+    "text": "null"
+  },
+  {
+    "result": "ok true",
+    "text": "true"
+  },
+  {
+    "result": "ok false",
+    "text": "false"
+  },
+  {
+    "result": "error EOF parsing null",
+    "text": "nul"
+  },
+  {
+    "result": "error trailing characters at line 1 column 5",
+    "text": "nulls"
+  },
+  {
+    "result": "error EOF parsing bool",
+    "text": "tru"
+  },
+  {
+    "result": "error expected bool at line 1 column 4",
+    "text": "truE"
+  },
+  {
+    "result": "error EOF parsing bool",
+    "text": "fals"
+  },
+  {
+    "result": "error expected value at line 1 column 1",
+    "text": "x"
+  },
+  {
+    "result": "error EOF parsing value",
+    "text": ""
+  },
+  {
+    "result": "error EOF parsing value",
+    "text": "  "
+  },
+  {
+    "result": "ok 3ff0000000000000",
+    "text": "1"
+  },
+  {
+    "result": "ok 3ff0000000000000",
+    "text": "+1"
+  },
+  {
+    "result": "ok bff0000000000000",
+    "text": "-1"
+  },
+  {
+    "result": "ok 0000000000000000",
+    "text": "0"
+  },
+  {
+    "result": "ok 0000000000000000",
+    "text": "-0"
+  },
+  {
+    "result": "ok 0000000000000000",
+    "text": "+0"
+  },
+  {
+    "result": "error leading zero at line 1 column 1",
+    "text": "00"
+  },
+  {
+    "result": "error leading zero at line 1 column 1",
+    "text": "01"
+  },
+  {
+    "result": "error leading zero at line 1 column 1",
+    "text": "-01"
+  },
+  {
+    "result": "ok 3ff8000000000000",
+    "text": "1.5"
+  },
+  {
+    "result": "ok 3ff0000000000000",
+    "text": "1."
+  },
+  {
+    "result": "ok bfe0000000000000",
+    "text": "-.5"
+  },
+  {
+    "result": "ok 3fe0000000000000",
+    "text": ".5"
+  },
+  {
+    "result": "error invalid float literal at line 1 column 1",
+    "text": "."
+  },
+  {
+    "result": "error invalid float literal at line 1 column 1",
+    "text": "+."
+  },
+  {
+    "result": "error EOF parsing number",
+    "text": "-"
+  },
+  {
+    "result": "error EOF parsing number",
+    "text": "+"
+  },
+  {
+    "result": "ok 408f400000000000",
+    "text": "1e3"
+  },
+  {
+    "result": "ok 408f400000000000",
+    "text": "1E+3"
+  },
+  {
+    "result": "ok 3f50624dd2f1a9fc",
+    "text": "1e-3"
+  },
+  {
+    "result": "error invalid float literal at line 1 column 1",
+    "text": "1e"
+  },
+  {
+    "result": "error invalid float literal at line 1 column 1",
+    "text": "1e+"
+  },
+  {
+    "result": "error invalid float literal at line 1 column 1",
+    "text": "1.2.3"
+  },
+  {
+    "result": "error invalid digit found in string at line 1 column 1",
+    "text": "1+2"
+  },
+  {
+    "result": "error invalid digit found in string at line 1 column 1",
+    "text": "1-"
+  },
+  {
+    "result": "error expected number at line 1 column 2",
+    "text": "--1"
+  },
+  {
+    "result": "error expected number at line 1 column 2",
+    "text": "+-1"
+  },
+  {
+    "result": "ok null",
+    "text": "1e400"
+  },
+  {
+    "result": "ok null",
+    "text": "-1e400"
+  },
+  {
+    "result": "ok 0000000000000000",
+    "text": "1e-400"
+  },
+  {
+    "result": "ok 3fb999999999999a",
+    "text": "0.1"
+  },
+  {
+    "result": "ok 437b69b4ba630f35",
+    "text": "123456789012345678"
+  },
+  {
+    "result": "ok 4340000000000000",
+    "text": "9007199254740993"
+  },
+  {
+    "result": "ok 43f0000000000000",
+    "text": "18446744073709551615"
+  },
+  {
+    "result": "error JSON number out of range at line 1 column 1",
+    "text": "18446744073709551616"
+  },
+  {
+    "result": "ok c3e0000000000000",
+    "text": "-9223372036854775808"
+  },
+  {
+    "result": "error JSON number out of range at line 1 column 1",
+    "text": "-9223372036854775809"
+  },
+  {
+    "result": "error JSON number out of range at line 1 column 1",
+    "text": "340282366920938463463374607431768211455"
+  },
+  {
+    "result": "error number too large to fit in target type at line 1 column 1",
+    "text": "340282366920938463463374607431768211456"
+  },
+  {
+    "result": "error JSON number out of range at line 1 column 1",
+    "text": "-170141183460469231731687303715884105728"
+  },
+  {
+    "result": "error number too small to fit in target type at line 1 column 1",
+    "text": "-170141183460469231731687303715884105729"
+  },
+  {
+    "result": "error number too large to fit in target type at line 1 column 1",
+    "text": "999999999999999999999999999999999999999999+"
+  },
+  {
+    "result": "ok 0000000000000000",
+    "text": "0x0"
+  },
+  {
+    "result": "ok 406fe00000000000",
+    "text": "0xFF"
+  },
+  {
+    "result": "ok 406fe00000000000",
+    "text": "0XfF"
+  },
+  {
+    "result": "error EOF parsing number",
+    "text": "0x"
+  },
+  {
+    "result": "error expected number at line 1 column 3",
+    "text": "0xg"
+  },
+  {
+    "result": "ok c06fe00000000000",
+    "text": "-0xFF"
+  },
+  {
+    "result": "ok 403f000000000000",
+    "text": "+0x1f"
+  },
+  {
+    "result": "ok 43e0000000000000",
+    "text": "0x8000000000000000"
+  },
+  {
+    "result": "ok c3e0000000000000",
+    "text": "-0x8000000000000000"
+  },
+  {
+    "result": "error JSON number out of range at line 1 column 1",
+    "text": "-0x8000000000000001"
+  },
+  {
+    "result": "ok 43f0000000000000",
+    "text": "0xFFFFFFFFFFFFFFFF"
+  },
+  {
+    "result": "error JSON number out of range at line 1 column 1",
+    "text": "0x10000000000000000"
+  },
+  {
+    "result": "error JSON number out of range at line 1 column 1",
+    "text": "0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF"
+  },
+  {
+    "result": "error overflow parsing number at line 1 column 35",
+    "text": "0x100000000000000000000000000000000"
+  },
+  {
+    "result": "error JSON number out of range at line 1 column 1",
+    "text": "-0x80000000000000000000000000000000"
+  },
+  {
+    "result": "error number too large to fit in target type at line 1 column 1",
+    "text": "-0x80000000000000000000000000000001"
+  },
+  {
+    "result": "error trailing characters at line 1 column 4",
+    "text": "0x1.5"
+  },
+  {
+    "result": "error trailing characters at line 1 column 4",
+    "text": "0x1p3"
+  },
+  {
+    "result": "ok 4014000000000000",
+    "text": "0.5e1"
+  },
+  {
+    "result": "ok 0000000000000000",
+    "text": "0e5"
+  },
+  {
+    "result": "ok 0000000000000000",
+    "text": "0."
+  },
+  {
+    "result": "ok null",
+    "text": "Infinity"
+  },
+  {
+    "result": "ok null",
+    "text": "-Infinity"
+  },
+  {
+    "result": "ok null",
+    "text": "+Infinity"
+  },
+  {
+    "result": "error EOF parsing number",
+    "text": "Infinit"
+  },
+  {
+    "result": "error expected number at line 1 column 8",
+    "text": "InfinitX"
+  },
+  {
+    "result": "ok null",
+    "text": "NaN"
+  },
+  {
+    "result": "ok null",
+    "text": "-NaN"
+  },
+  {
+    "result": "error EOF parsing number",
+    "text": "Na"
+  },
+  {
+    "result": "error expected number at line 1 column 3",
+    "text": "Nan"
+  },
+  {
+    "result": "error expected value at line 1 column 1",
+    "text": "infinity"
+  },
+  {
+    "result": "ok \"a\"",
+    "text": "\"a\""
+  },
+  {
+    "result": "ok \"a\"",
+    "text": "'a'"
+  },
+  {
+    "result": "error EOF parsing string",
+    "text": "\"a"
+  },
+  {
+    "result": "error EOF parsing string",
+    "text": "'a"
+  },
+  {
+    "result": "error EOF parsing string",
+    "text": "\"a'"
+  },
+  {
+    "result": "ok \"it\\\"s\"",
+    "text": "'it\"s'"
+  },
+  {
+    "result": "ok \"\\\"\"",
+    "text": "\"\\\"\""
+  },
+  {
+    "result": "ok \"'\"",
+    "text": "'\\''"
+  },
+  {
+    "result": "ok \"\\\\\"",
+    "text": "'\\\\'"
+  },
+  {
+    "result": "ok \"a/q\"",
+    "text": "'\\a\\/\\q'"
+  },
+  {
+    "result": "ok \"\\u{8}\\u{9}\\u{a}\\u{b}\\u{c}\\u{d}\\u{0}\"",
+    "text": "'\\b\\t\\n\\v\\f\\r\\0'"
+  },
+  {
+    "result": "error invalid escape sequence at line 1 column 2",
+    "text": "'\\01'"
+  },
+  {
+    "result": "error invalid escape sequence at line 1 column 2",
+    "text": "'\\1'"
+  },
+  {
+    "result": "error invalid escape sequence at line 1 column 2",
+    "text": "'\\8'"
+  },
+  {
+    "result": "ok \"9\"",
+    "text": "'\\9'"
+  },
+  {
+    "result": "ok \"A\"",
+    "text": "'\\x41'"
+  },
+  {
+    "result": "error invalid escape sequence at line 1 column 2",
+    "text": "'\\x4'"
+  },
+  {
+    "result": "error invalid escape sequence at line 1 column 2",
+    "text": "'\\xzz'"
+  },
+  {
+    "result": "ok \"A\"",
+    "text": "'\\u0041'"
+  },
+  {
+    "result": "error invalid escape sequence at line 1 column 2",
+    "text": "'\\u004'"
+  },
+  {
+    "result": "ok \"\\u{1f600}\"",
+    "text": "'\\uD83D\\uDE00'"
+  },
+  {
+    "result": "error invalid escape sequence at line 1 column 8",
+    "text": "'\\uD83D'"
+  },
+  {
+    "result": "error invalid escape sequence at line 1 column 8",
+    "text": "'\\uD83Dx'"
+  },
+  {
+    "result": "error invalid escape sequence at line 1 column 9",
+    "text": "'\\uD83D\\n'"
+  },
+  {
+    "result": "error unpaired surrogate found: d83d at line 1 column 2",
+    "text": "'\\uD83D\\u0041'"
+  },
+  {
+    "result": "error unpaired surrogate found: de00 at line 1 column 2",
+    "text": "'\\uDE00\\uD83D'"
+  },
+  {
+    "result": "error EOF parsing escape sequence",
+    "text": "'\\"
+  },
+  {
+    "result": "error EOF parsing escape sequence",
+    "text": "'\\u"
+  },
+  {
+    "result": "error EOF parsing escape sequence",
+    "text": "'\\x"
+  },
+  {
+    "result": "ok \"\"",
+    "text": "'\\\n'"
+  },
+  {
+    "result": "ok \"ab\"",
+    "text": "'a\\\r\nb'"
+  },
+  {
+    "result": "ok \"ab\"",
+    "text": "'a\\\rb'"
+  },
+  {
+    "result": "ok \"ab\"",
+    "text": "'a\\ b'"
+  },
+  {
+    "result": "error line terminator in string at line 1 column 3",
+    "text": "'a\nb'"
+  },
+  {
+    "result": "error line terminator in string at line 1 column 3",
+    "text": "'a\rb'"
+  },
+  {
+    "result": "ok \"a\\u{2028}b\\u{2029}c\"",
+    "text": "'a b c'"
+  },
+  {
+    "result": "ok \"\\u{e9}\\u{65e5}\\u{1f3b5}\"",
+    "text": "'é日🎵'"
+  },
+  {
+    "result": "ok \"\\u{1}\"",
+    "text": "\"\u0001\""
+  },
+  {
+    "result": "ok []",
+    "text": "[]"
+  },
+  {
+    "result": "ok [3ff0000000000000]",
+    "text": "[1]"
+  },
+  {
+    "result": "ok [3ff0000000000000]",
+    "text": "[1,]"
+  },
+  {
+    "result": "ok [3ff0000000000000,4000000000000000]",
+    "text": "[1,2]"
+  },
+  {
+    "result": "error expected value at line 1 column 2",
+    "text": "[,]"
+  },
+  {
+    "result": "error expected value at line 1 column 4",
+    "text": "[1,,2]"
+  },
+  {
+    "result": "error expected comma at line 1 column 4",
+    "text": "[1 2]"
+  },
+  {
+    "result": "error EOF parsing array at line 1 column 1",
+    "text": "[1"
+  },
+  {
+    "result": "error EOF parsing value at line 1 column 1",
+    "text": "[1,"
+  },
+  {
+    "result": "error EOF parsing value at line 1 column 1",
+    "text": "["
+  },
+  {
+    "result": "ok [[[]]]",
+    "text": "[[[]]]"
+  },
+  {
+    "result": "error expected comma at line 1 column 3",
+    "text": "[1}"
+  },
+  {
+    "result": "error expected value at line 1 column 1",
+    "text": "]"
+  },
+  {
+    "result": "ok {}",
+    "text": "{}"
+  },
+  {
+    "result": "ok {\"a\":3ff0000000000000}",
+    "text": "{a:1}"
+  },
+  {
+    "result": "ok {\"a\":3ff0000000000000}",
+    "text": "{a:1,}"
+  },
+  {
+    "result": "error expected identifier at line 1 column 2",
+    "text": "{,}"
+  },
+  {
+    "result": "error expected identifier at line 1 column 6",
+    "text": "{a:1,,b:2}"
+  },
+  {
+    "result": "error expected comma at line 1 column 6",
+    "text": "{a:1 b:2}"
+  },
+  {
+    "result": "error expected colon at line 1 column 3",
+    "text": "{a}"
+  },
+  {
+    "result": "error expected value at line 1 column 4",
+    "text": "{a:}"
+  },
+  {
+    "result": "error EOF parsing object at line 1 column 1",
+    "text": "{a:1"
+  },
+  {
+    "result": "error EOF parsing object at line 1 column 1",
+    "text": "{a:1,"
+  },
+  {
+    "result": "error EOF parsing object at line 1 column 1",
+    "text": "{"
+  },
+  {
+    "result": "error EOF parsing identifier at line 1 column 1",
+    "text": "{a"
+  },
+  {
+    "result": "error EOF parsing value at line 1 column 1",
+    "text": "{a:"
+  },
+  {
+    "result": "ok {\"a\":3ff0000000000000}",
+    "text": "{'a':1}"
+  },
+  {
+    "result": "ok {\"a b\":3ff0000000000000}",
+    "text": "{\"a b\":1}"
+  },
+  {
+    "result": "error expected identifier at line 1 column 2",
+    "text": "{1:2}"
+  },
+  {
+    "result": "error expected colon at line 1 column 3",
+    "text": "{a-b:1}"
+  },
+  {
+    "result": "ok {\"$\":3ff0000000000000,\"_\":4000000000000000}",
+    "text": "{$:1,_:2}"
+  },
+  {
+    "result": "ok {\"\\u{e9}\":3ff0000000000000,\"\\u{65e5}\":4000000000000000}",
+    "text": "{é:1,日:2}"
+  },
+  {
+    "result": "ok {\"a\\u{301}\":3ff0000000000000}",
+    "text": "{á:1}"
+  },
+  {
+    "result": "error expected identifier at line 1 column 2",
+    "text": "{́a:1}"
+  },
+  {
+    "result": "ok {\"a\\u{200d}\":3ff0000000000000}",
+    "text": "{a‍:1}"
+  },
+  {
+    "result": "ok {\"a\":3ff0000000000000}",
+    "text": "{\\u0061:1}"
+  },
+  {
+    "result": "error expected identifier at line 1 column 2",
+    "text": "{\\u0031:1}"
+  },
+  {
+    "result": "ok {\"a1\":3ff0000000000000}",
+    "text": "{a\\u0031:1}"
+  },
+  {
+    "result": "error expected identifier at line 1 column 3",
+    "text": "{a\\u002d:1}"
+  },
+  {
+    "result": "error invalid escape sequence at line 1 column 3",
+    "text": "{\\x61:1}"
+  },
+  {
+    "result": "error EOF parsing identifier at line 1 column 1",
+    "text": "{a\\"
+  },
+  {
+    "result": "error EOF parsing escape sequence at line 1 column 1",
+    "text": "{a\\u00"
+  },
+  {
+    "result": "error expected identifier at line 1 column 2",
+    "text": "{\\ud83d\\ude00:1}"
+  },
+  {
+    "result": "ok {\"a\":{\"b\":{\"c\":[3ff0000000000000,{\"d\":4000000000000000}]}}}",
+    "text": "{a:{b:{c:[1,{d:2}]}}}"
+  },
+  {
+    "result": "error expected comma at line 1 column 11",
+    "text": "{a:{b:[1,2}"
+  },
+  {
+    "result": "error EOF parsing value at line 1 column 4",
+    "text": "{a:{b:"
+  },
+  {
+    "result": "error EOF parsing string at line 1 column 2",
+    "text": "[{a:'x"
+  },
+  {
+    "result": "error EOF parsing escape sequence at line 1 column 1",
+    "text": "[1,'\\u12"
+  },
+  {
+    "result": "error trailing characters at line 1 column 6",
+    "text": "{a:1}}"
+  },
+  {
+    "result": "error trailing characters at line 1 column 7",
+    "text": "{a:1} x"
+  },
+  {
+    "result": "ok {\"a\":3ff0000000000000}",
+    "text": "{a:1} // c"
+  },
+  {
+    "result": "ok {\"a\":3ff0000000000000}",
+    "text": "{a:1} /* c */"
+  },
+  {
+    "result": "ok {\"a\":3ff0000000000000}",
+    "text": "{a:1} /* c"
+  },
+  {
+    "result": "error EOF parsing comment",
+    "text": "{a:1} /"
+  },
+  {
+    "result": "error expected comment at line 1 column 8",
+    "text": "{a:1} /x"
+  },
+  {
+    "result": "error EOF parsing comment",
+    "text": "/"
+  },
+  {
+    "result": "error EOF parsing value",
+    "text": "//"
+  },
+  {
+    "result": "ok 3ff0000000000000",
+    "text": "// c\n1"
+  },
+  {
+    "result": "ok 3ff0000000000000",
+    "text": "/* c */ 1"
+  },
+  {
+    "result": "ok 3ff0000000000000",
+    "text": "/**/1"
+  },
+  {
+    "result": "ok 3ff0000000000000",
+    "text": "/***/1"
+  },
+  {
+    "result": "ok 3ff0000000000000",
+    "text": "/* * / */1"
+  },
+  {
+    "result": "error EOF parsing value",
+    "text": "/*"
+  },
+  {
+    "result": "error trailing characters at line 1 column 3",
+    "text": "1 2"
+  },
+  {
+    "result": "error expected value at line 3 column 3",
+    "text": "\n\n  x"
+  },
+  {
+    "result": "error expected value at line 3 column 1",
+    "text": "\r\n\r\nx"
+  },
+  {
+    "result": "error expected value at line 3 column 1",
+    "text": "\r\rx"
+  },
+  {
+    "result": "error expected value at line 2 column 1",
+    "text": " x"
+  },
+  {
+    "result": "error expected comma at line 3 column 3",
+    "text": "[1,\n  2\n  3]"
+  },
+  {
+    "result": "error expected bool at line 3 column 9",
+    "text": "{\n  a: 1,\n  b: tru\n}"
+  },
+  {
+    "result": "error invalid escape sequence at line 2 column 6",
+    "text": "{\n a: '\\x',\n}"
+  },
+  {
+    "result": "ok 3ff0000000000000",
+    "text": " 1 "
+  },
+  {
+    "result": "ok 3ff0000000000000",
+    "text": "﻿1"
+  },
+  {
+    "result": "ok 3ff0000000000000",
+    "text": "　1"
+  },
+  {
+    "result": "error expected value at line 1 column 1",
+    "text": "1"
+  },
+  {
+    "result": "error expected value at line 1 column 1",
+    "text": "​1"
+  },
+  {
+    "result": "ok 3ff0000000000000",
+    "text": "\u000b1\f"
+  },
+  {
+    "result": "ok {\"a\":4008000000000000}",
+    "text": "{a:1,a:2,a:3}"
+  },
+  {
+    "result": "ok {\"\":3ff0000000000000}",
+    "text": "{'':1}"
+  },
+  {
+    "result": "ok {\"null\":3ff0000000000000,\"true\":4000000000000000}",
+    "text": "{null:1,true:2}"
+  },
+  {
+    "result": "ok [null,true,false,null,null,\"s\",{}]",
+    "text": "[null,true,false,NaN,Infinity,'s',{}]"
+  },
+  {
+    "result": "ok [3ff0000000000000,c000000000000000,3fd3333333333333,4010000000000000]",
+    "text": "[+1,-2,.3,4.]"
+  },
+  {
+    "result": "ok {\"a\":null}",
+    "text": "{a:NaN}"
+  },
+  {
+    "result": "error expected value at line 1 column 1",
+    "text": "𝒳"
+  },
+  {
+    "result": "ok {\"\\u{1d4b3}\":3ff0000000000000}",
+    "text": "{𝒳:1}"
+  },
+  {
+    "result": "error expected comma at line 1 column 5",
+    "text": "{a:1;b:2}"
+  },
+  {
+    "result": "error expected colon at line 1 column 3",
+    "text": "{a=1}"
+  },
+  {
+    "result": "error expected colon at line 1 column 8",
+    "text": "{theme dark}"
+  },
+  {
+    "result": "error expected colon at line 1 column 50",
+    "text": "{\"theme\": \"dark\", \"themeVariables\": {primaryColor}}"
+  },
+  {
+    "result": "ok \"\\u{7f}\"",
+    "text": "\"\""
+  },
+  {
+    "result": "ok {\"a\":\"}%%\"}",
+    "text": "{a:'}%%'}"
+  },
+  {
+    "result": "error expected number at line 1 column 8",
+    "text": "[0x1,0x]"
+  },
+  {
+    "result": "error leading zero at line 1 column 2",
+    "text": "[01]"
+  },
+  {
+    "result": "ok [null,4000000000000000]",
+    "text": "[1e999,2]"
+  },
+  {
+    "result": "error JSON number out of range at line 1 column 2",
+    "text": "[99999999999999999999]"
+  },
+  {
+    "result": "error JSON number out of range at line 1 column 4",
+    "text": "{k:-99999999999999999999}"
+  },
+  {
+    "result": "error overflow parsing number at line 1 column 46",
+    "text": "{k:[1,2,{z:0xfffffffffffffffffffffffffffffffff}]}"
+  }
+]

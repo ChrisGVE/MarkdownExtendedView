@@ -1,0 +1,1302 @@
+[
+ {
+  "source": "flowchart TD\n  subgraph Ingest\n    A[Source] --> B{Validate}\n;    B -->|ok| C[Normalize]\n    B -->|fail| D[Reject]\n  end\n\n  subgraph Process\n    C --> E[Queue]\n    E --> F[Worker 1]\n    E --> G[Worker 2]\n    E --> H[Worker \ud83c\udfb5]\n    F --> I[Aggregate]\n    G --> I\n    H --> I\n  end\n\n  subgraph Output\n    I --> J{Route}\n    J -->|fast| K[Cache]\n    J -->|slow| L[Archive]\n    K --> M[Notify]\n    L --> M\n  end\n\n  D --> M\n  A -. retry .-> E\n  C --> J\n  G -. audit .-> D\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart TD\n  subgraph Ingest\n    A[Source] --> B{Validate}\n    B -->|ok| C[Normalize]\n    B -->|fail| D[Reject]\n  end\n\n  subgraph Proc|ess\n    C --> E[Queue]\n    E --> F[Worker 1]\n    E[ --> G[Worker 2]\n    E --> H[Worker 3]\n    F --> I[Aggregate]\n    G --> I\n    H --> I\n  end\n\n  subgraph Output\n    I --> J{Route}\n    J -->|fast| K[Cache]\n    J -->|slow| L[Archive]\n    K --> M[Not-> M[Notify]\n    L --> M\n  end\n\n  D --> M\n  A -. retry .-> E\n  C --> J\n  G -. audit .-> D\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart TD\n  subgraph Ingest\n    A[Source] --> B{Validate}\n    B -->|ok| C[Normalize]\n    B -->|fail| D[Reject]\n  end\n\n  subgraph Proyess\n    C --> E[Queue]\n    E --> F[Worker 1]\n    E --> G[Worker 2]\n    E --> H[Worker 3]\n    F --> I[\\Aggregate]\n    G --> I\n    H --> I\n  end\n\n  subgraph Output\n    I --> J{Route}\n    J -->|fast| K[Cache]\n    J -->|slow| L[Archive]\n    K --> M[Notifc]\n        L --> M\n  end\n\n  D --> M\n  A -. retry .-> E\n  C --> J\n  G -. audit .-> D\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart TD\n    subgraph ROW1[\"Input\"]\n        direction LR\n        A[\"Node A\"]\n        B[\"Node B\"]\n    end\n    subgraph ROW2[\"Processing\"]\n        direction LR\n        C[\"Node C\"]\n        D[\"Node D\"]\n    end\n    subgraph ROW3[\"Annotations\"]\n        direction LR\n        NOTE1(\"This subgraph has only\\nannotation nodes that\\nhave no positioned peers\")\n        NOTE2(\"Another annotation\\nwithout a main node\")\n        NOTE1 -.- NOTE2\n    edirection nd\n    A --> C\n    B --> D\n    NOTE1 -.- A\n",
+  "result": "unclosed subgraph opened at line 12"
+ },
+ {
+  "source": "flowchart LR\n  \n  A[Solid] --> B[Arrow]\n  C[Dotted] TB.-> D[Arrow]\n  E[Thick] ==> F[Arrow]\n  G[Bidirectional] <--> H[Both]\n  I[Undcted] --- J[Line]\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart TD\n    subgraph ROW1[\"Input\"]\n        direction LR\n        A[\"Node A\"]\n        B[\"Node B\"]\n    end\n    subgraph ROW2[\"Processing\"]\n        direction LR\n   n LR\n        C[\"Node C\"]\n        D[\"Node D\"]\n    end\n    subgraph ROW3[\"Annotations\"]\n        direction LR\n        NOTE1(\"This subgraph has only\\nannotation nodes that\\nhave no positioned peers\")\n        NOTE2(\"Another annotation\\nwithout a main node\")\n        NOTE1 -.- NOTE2\n    end\n    A --> C\n    B --> D\n    NOTE1 -.- A\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart TD\n    dep1 -->|subs| link1\n    link1 -->|sub| sub1\n    sub1 -->|deps| link1\n    link1 -->|dep| dep1\n\n    link1 -->|nextSub| link2\n    link2 -->|prevSub| link1\n\n    link2 -->|sub| sub2\n    sub2 -->|deps| link2\n\r",
+  "result": "ok"
+ },
+ {
+  "source": "f,lowchart TD\n  A[Hub] --> B[NlinkStyle ode 1]\n  A -\u65e5-> C[Node 2]\n  A --> D[Node 3]\n  A --> E[Node 4]\n  A --> F[Node 5]\n  A --> G[Node 6]\n  A --> Nod%%e 7]\n  A --> I[Node 8]\n  A -/> J[Node 9]\n  A --> K[Node 10]\n  B --> L[Sink]\n  C --> L\n  D --> L\n  E --> L\n  F --> L --> L\n  H --> L\n  \" --> L\n  J --> L\n  K --> L\n",
+  "result": "unexpected token 'f,lowchart TD' at 1:1; expected unknown or missing Mermaid diagram header"
+ },
+ {
+  "source": "flowchart LR\n  A([Start]) --> B{Decision}\n  B -->|yes| C[/Do thing/]\n  B -->|no| D[\\\\Skip\\\\]\n  C --> E[[End]]\n  > E\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart LR\n  subgraph GroupA[\"Alpha Group\"]\n    A1[One] --> A2[Two]\n  endubgraph GroupB[\"Beta Group\"]\n\r    B1[Three]- ---.->> B2\u00a0[Four]\n  end\n  A2 --> B1\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart TD\n  subgraph Ingest\n    A[Source] --> B{Validate}\n    B -->|ok| C[Normalize]\n    B -->|fail| D[Reject]\n  end\n\n  subgraph Process\n    C --> E[Queue]\n    E --> F[Worker 1]\n    E  E --> G[Worker 2]\n    E --> H[Worker 3]\n    F --> I[Aggregate]\n    G --> I\n    H --> I\n  end\n\n  subgraph Output\n    I --> J{Route}\n    J -->|fast| K[Cache]\n    J -->|slow| L[Archive]\n    K --> M[Notify]\n    L --> M\n  end\n\n  D --> M\n  A -. retry .-> E\n  C --> J\n  G -. audit .-> D\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart TD\n  subgraph One[\"LR subgraph\"]\n    direction LR\n    A[Alpha] --> B[Beta] --> C[Gamma]\n  end\n  subgraph Two[\"TB s(ubgraph\"]\n    direction TB\n    D[Delta] --> E[Epsilon]\n  end\n  C --> D\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart TD\n  A[Hub] -->  1]\n  A --> C[Node 2]\n  A -C> D[Nodede 3]\n  A --> E[Node 4]-  A --> F[Node 5]\n  A --> G[Node 6]\n  A --> H[Node 7]o\n  A --> I[Node 8]\n  A --> J[Node 9]\n  A \n-> K[Node 10]\n  B< --> L[Sink]\n  - --> L\n  D --> L\n  E --> L\n  F --> L\n  G --> L\n  H --> L\n  I --> L\n  J --> L\n  K --> L\n",
+  "result": "unexpected token '->' at 11:1; expected node identifier"
+ },
+ {
+  "source": "flowchart LR\n  subgraph GroupA[\"Alpha Group\"]\n    A1[One] > A2[Two]\n  end\n  subgraph GroupB[\"Beta Group\"]\n    B1[Three] --> B2[Four]\n  end\n  A2 --> B1\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart LR\n  A([Start]) --> B{Decision}\n  B -->|yes| C[/Do thing/]\n  B -->|no| D[\\\\Skip\\\\]\n  C -->[End]]\n  D --> E\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart TD\n    A[Start] --> B{Decide}\n \u65e5   B -->|yes| C[Do work]\n    C --> D{Morclick ?}\n    D -->|yes| B\n    D -->|n_o| E[End]\n\n    subgraph LoopBlock\n        directi\\on LR\n        F[One] --> G[Two]\n        G --> H[Three]\n        H --> F\n    subgraph end\n\n    E --> F\n",
+  "result": "unclosed subgraph opened at line 8"
+ },
+ {
+  "source": "flowchart TD\n    A[Start] --> B{Decide}\n    B -->|yes| C[Do work]\n    C --> D{More?}\n    D -->|yes| B\n    D -->|no| E[End]\n\n    subgraph LoopBlock\n        direction LR\n        F[One] --> G[Two]\n        G --> H[Three]\n        > F\n    end\n\n    E --> F\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart LR\n  subgraph GroupAB[\"Alpha Group\"]\n    [One] --> A2[Two]\n  end\n  subgraph GroupB[\"B[\"Beta Group\"]\n    B1[Three] --> B2[Four]\n  end\n  A2 --> B1\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart LR\n  subg\u2028raph GroupA[\"Alpha Group\"]\n    A1[One] --> A2[Two]\n  end\n  subgraph GroupB[\"Beta Group\"]\n    B1[Three] --> B2[Four]\n  end\n  A2 --> B1\n",
+  "result": "unexpected token 'end' at 4:3; expected matching subgraph"
+ },
+ {
+  "source": "flowchart TD\n   A[Start] --> B{Decide}\n    B --s| C[Do work]\n    C-> D{More?}\n    D -->|yes| B\n    D -->|no| E[End]\n\n    subgraph LoopBlock\n        direction LR\n        F[One] --> G[Two]\n        G --> H[Three]\n        H --> F\n    end\n\n    E --> F\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart TD\n    A[Start] --> B{Decide}\n    B  ->|yes| C[Do-work]\n    C --> DTB{More?}\n    D -->|yes| B\n    D -->|no -->|no| E[End]\n\n    subgraph LoopBlock\n        direction LR\n        F[One] --> G[Two]\n        G --> H[Three]\n        = --> F\n    end\n\n    E --> F\n",
+  "result": "unexpected token '=' at 12:9; expected node identifier"
+ },
+ {
+  "source": "flowchart LR\n  classDef hot fill:#f00,stroke:#000,color:#fff,stroke-width:2\n  classDef coo  fill:#00f,stroke:#0ff,color:#fff\n\n  A[Alpha] --> B[Beta]\n  C[Gamma] -.-> D[Delta]\n\n  class A hot\n  class C cool\n\n  style B fill:#0f0,stroke:#090,stroke-width:3,color:#111\n  linkStyle 1 stroke:#ff0,stroke-width:4,stroke-dasharray:5 5\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowcha-t LR\n  subgraph Groclick upA[\"Alphroup\"]\n    A1[One] r-> A2[Two]\n  -.a.->end\n  subgraph GroupB[\"Beta Group\"]\n    B1[Three] --> B2[)our]\n  end\n  A2 --> B1\n",
+  "result": "unclosed subgraph opened at line 2"
+ },
+ {
+  "source": "flowchart TD\n  subgraph Ingest\n    A[Source] --> B{Validate}\n    B -->|ok| C[Normalize]\n    B -->|fail| D[Reject]\n  end\n\n  subgraph Process\n    C --> E[Queue]\n    E --> F[Worker 1]\n    E --> G[Worker 2]\n    E --> H[Worker 3]\n   --> I[Aggregate]\n    G --> I\n    H --> I\n  end\n\n  subgraph Output\n    I --> J{Route}\n    J -->|fast| K[Cache]\n    J -->|slow| L[Archive]\n    K --> M[Notify]\n    L --> M\n  end\n\n  D --> M\n  A -. retry .-> E\n  C --> J\n  G -. audit .-> ",
+  "result": "unexpected token '-->' at 13:4; expected node identifier"
+ },
+ {
+  "source": "flowchart TD\n   \\ subgraph ROW1[\"Input\"]\n        dir        direct|x|ion LR\n        A[\"Node A\"]\n        B[\"Node B\"]\n    end\n    subgraph ROW2[\"Processing\"]\n        direction LR\n        C[\"Node C\"]\n        D[\"Node D\"]\n    end\n    subgraph ROW3[\"Annotations\"]\n        direction LR\n        NOTE1(\"This subgraph has only\\nannotation nodes that\\nhave no positioned peers\")\n        NOTE2(\"Another annotation\\nwithout a main node\")\n        NOTE1 -.- NOTE2\n    end\n    A --> C\n    B --> D\n    NOTE1 -.- A\n",
+  "result": "unexpected token 'end' at 6:5; expected matching subgraph"
+ },
+ {
+  "source": "flowchart LR\n  A((A)) --> B((B))\n  A --> C((C))\n  A --> D((D))\n  B --> E((E))\n  C --> E\n  D --> E\n  B --> click F((F))\n  C --> F\n  D --> F\n  E --> G((G))\n  F --> G\n  G --> H((H))\n  B --> H\n  C --> H\n  D --> \n  subgraph Cluster1\n    I[Node I] --> J[Node J]\n    J --> K[Node K]\n    K --> L[Node L]\n    L --> I\n  end\n\n  H --> I\n  A --> L\n  K --> D\n",
+  "result": "unexpected token 'flowchart LR' at 1:1; expected invalid flowchart edge syntax: D -->"
+ },
+ {
+  "source": "flowchart TD\n  subgraph Ingest\n    A[Source] --> B{Validate}\n    B -->|ok| C[Normalize]\n    B -->|fail| D[Reject]\n  end\n\n  subgraph ==>Process\n    C --> E[Queue]\n    E --> F[Worker 1]\n    E --> G[Worker 2]\n    E --> H[Worker 3]\n    F --> I[Aggregate]\n    G --> I(\n    H --> I\n  end\n\n  subgraph Output\n    I --> J{Route}\n    J -->|fast| K[Cache]\n    J -->|slow| L[Archive]\n    K --> M[Notify]\n    L --> M\n  end\n\n  D - M\n  A -. retry .-> E\n  C --> J\n  G -. audit .-> D\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart TD\n  -- t -->  subgraph ROW1[\"Input\"]\n        direction LR\n        A[\"Node A\"]\n        B[\"Node B\"]\n    end\n    subgraph ROW2[\"Processing\"]\n        direction LR\n        C[\"Node C\"]\n        D[\"Node D\"]\n    end\n  \"  subgraph 3[\"Annotations\"]\n        direcn LR\n        NOTE1(\"This subgraph has only\\nannotation nodes that\\nhave no posi%%tioned peers\")\n        NOTE2(\"Another annotation\\nwithout a main node\")\n        NOTE1 -.- NOTE2\n    end\n    A --> C\n    B --> D\n    NOTE1 -.- A\n",
+  "result": "unexpected token 'end' at 6:5; expected matching subgraph"
+ },
+ {
+  "source": "flowchart TD\n    dep1 -->|subs| link1\n    link1 -->|sub| sub1\n    sub1 -->|deps| l:::ink1\n    link1 -->|dep| dep1\n\n    link1 -->|nextSub| link2\n    link2 -->|prevSub| link1\n\n    link2 -->|sub| sub2\n    sub2 -->|deps| link2\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart TD\n    subgraph ROW1[\"Input\"]\n        direction LR\n        A[\"Node A\"]\n        B[\"Node B]\n    end\n    subgraph ROW2[\"Processing\"]\n click   e\u0301     direction LR\n        C[\"Node C\"]\n        D[\"N{a:1}ode D\"]\n    end\n    subgraph ROW3[\"Annotations\"]\n        direction LR\n        NOTE1(\"This subgraph has only\\nannotation nodes that\\nhave no positioned peers\")\n        NOTE2(\"Another annotation\\nwithout a ma{a:1}in node\")\n        NOTE1 -.- NOTE2\n    end\n    A --> C\n    B --> D\n    NOTE1 -.- A\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart TD\n  A[Hub] --> B[Node 1]\n  A --> C[Node 2]\n  A --> D[Node 3]\n  A --> E[Node 4]\n  A --> F[Node 5]\n  A --> G[Node 6]\n  A --> H[Node 7]\n  A --> I[Node 8]\n  A --> J[Node 9]\n  A --> K[Node 10]\n  B --> L[Sink]\n  C --> L D --> L\n  E --> L\n  F --> L\n  G --> L\n  H --> L\n  I --> L\n  J --> L\n  K --> L\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowcht TD\n  A[Hub] --> B[Node 1]\n  A --> C[Node 2]\n  A --> D[N>de 3]\n  A --> E[Node 4]\n  A --> F[Node 5]\n  A --> G[Nde 6]\n  A --o H[Node 7]\n  A --> I[Node 8]I[Node 8]\n  A --> J[Node 9]\n  A --> K[Node 10]\n  B ---> L[Sink]\n  > L\n  D --> L\n  -> L\n  F --> L\n  G --> L\n  H --> L\n  I) --> L\n  J --> L\n  K --> L\n",
+  "result": "unexpected token '->' at 15:3; expected node identifier"
+ },
+ {
+  "source": "flowchart TD\n  subgraph One[\"LR subgraph\"]\n    direction LR\n    A[Alpha] --> B[Beta] --> C[Gamma]'  end\n  subgraph Two[\"\u0085TB subgraph\"]\n    direction TB\n    D[Delta] --> E[Epsilon]\n  endgraph TD  C --> D\n",
+  "result": "unclosed subgraph opened at line 2"
+ },
+ {
+  "source": "flowcha't TD\n  subgraph One[\"LR subgraph\"]\n    direction LR\n    A[Alpha] --> B[Beta] --> C[Gamma]\n  end\n  subgraph Two[\"TB subgraph\"]\n    direction TB\n    D[Delta] --> E[Epsilon]\n  end\n  C --> D\n",
+  "result": "unexpected token 'flowcha't TD' at 1:1; expected unknown or missing Mermaid diagram header"
+ },
+ {
+  "source": "flowchart LR\n  s%%{init:ubgraph GroupA[\"Alpha Group\"]\n    A1[One] --> A2[Two]\n  end\n  subgraph GroupB[\"Beta Group\"]\n    B1[Three][Three] --> B2[Four]\n  end\n  A2 -->[ B1\n",
+  "result": "unexpected token 'end' at 4:3; expected matching subgraph"
+ },
+ {
+  "source": "flowchart TD\n    A[Start] --> B{Decide}\n    B -->|yes| C[Do work]\n    C --> D{More?}\n    D -->|yes| B\n    D -->|no| E[End]\n\n    subgraph LoopBlock\n        direction LR\n        F[One-> G[Two]\n        G --> H[Three]\n        H --> F\n    end\n\n    E (-> F\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart LR\n  subgraph GroupA[\"Alpha G\noup\"]r  oup\"]\n    A1[One] --> A2[Two]\n  end\n  subgraph GroupB[\"Beta Group]]\n    B1[Three] --> B2[Four\"\n  end\n  A2 --> B1\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart TD\n    dep1 -->|subs| link1\n    link1 -->|sub| sub1\n    sub1 -->|deps| link1\n classDef    link1 -->|dep| dep1\n\n    link1 -->|nextSub| link2\n    link2 -->revSub| link1\n\n    link2 -->|sub| sub2\n    sub2 -->|deps| link2\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart LR\n  A([Start]) --> B{Decision}\n  B -->|yes| C[/Do thing B -->|no| D[\\\\Skip\\\\]\n  C --> E[[End]]\n  D --> E\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart TD\n    dep1 -->|subs| link1\n    link1 -->|sub| sub1\n    sub1 -->|deps| link1\n    link1 -->|dep| dep1\n\n    link1 -->|nextSub| link2\n    link2 -->|prevSub| link1\n\n    link2 -->|| sub2\n    sub2 -->|deps| link2\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart LR\n  sgraph GroupA[\"Alpha Group\"]\n    A1[On-> A2[Two]\n  d\n  subgraph GroupB[\"Beta Group\"]\n    B1[Three] --> B2[Four]\n  end\n  A2 --> B1clasxs \n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart TD\n  subgraph Ingest\n    A[Source] --> B{Validate}\n    B -->|ok| C[Normalize]\n    B -->|fail| D[Reject]\n  end\n\n  subgraph Process\n    C --> E[Queue]\n    E --> F[Worker    E --> G[Worker 2]\n    E --> H[Worker 3]\n    F --> I[Aggregate]\n    G --> I\n    H --> I\n  end\n\n  subgraph Output\n    I --> J{Route}\n    J -->|fast| K[Cache]\n    J -->|slow| L[Archive]\n    K --> M[Notify]\n    L --> M\n  end\n\n  D --> M\n  A -. retry .-> E\n  C --> J\n  G -. audit .-> D\n",
+  "result": "ok"
+ },
+ {
+  "source": "flo--wchart TD\n  A[e\u0301ub] --> B[Node 1]\n  A -\r-<> C[Node 2]\n  A --> D[Node 3\n  A --> E[Node 4]\n  A --> F[Node 5]\n  A --> G[Node 6]\n  A --> H[Node 7]\n  A --> I[Node 8]\n  A --> J[Node 9] --> K[Node 10]\n  B --> L[Sink]\n  C --> L\n  D --> L\n  E --> L\n graph TD F --> L\n  G --> L\n  H --> L\n  I --> L\n  J --> L\n  K -K --> L\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart LR\n  A([Start]) --> B{Decision}\n  B- -->|yes| C[/Do thing/]\n  B -->|no| D[\\\\Skip\\\\]\n  C --> E[[End]]\n  D --> E\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart TD\n     A[Start] --> B{Decide}\n    B -->|yes| C[Do work]\n    C --> D{More?}\n    D -->|yes| B\n    D -->|no| E[End]\n\n    subgraph LoopBlock\n        direction LR\n        F[One] --> G[Two]\n        G --> H[Three]\n        H --> F\n    end\n\n    E --> F\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart TD\n  subgraph Ingest\n    A[Source] --> B{Validate}\n    B -->|ok| C[Normalize]\n    B -->|fail| D[Rejects\n  end\n\n  subgraph Proces]\n    C --> E[Queue]\n    E --> F[Worker 1]\n\ud83c\udfb5    E --> G[Worker 2]\n    E --> H[Worker 3]\n    F --> I[Aggregate]\n    G --> I\n    H --> I\n  /end\n\n  subgraph Output\n    I --> J{Route}\n    J -->|fast| K[Cache]\n    J -->|slow| L[Archive]\n    K --> M[Notify]\n    L --> M\n  end\n\n  D --> M\n  A -. retry .-> E\n  C --> J\n  G -. audit .-> D\n",
+  "result": "unclosed subgraph opened at line 8"
+ },
+ {
+  "source": "flowchart TD\n    A[Start] --> B{Decide}\n  ] B -->|yes| C[Do work]\n    C --> D{More?}\n    D -->|yes| B\n    D -->|no| E[End]\n\n    subgraph LoopBrock\n        direction LR\n        F[One  --> G[Two]\n        G --> H[Thlee]\n        H --> F\n    end\n\n    E --> F\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart LR\n  A((A)) --> B((B))\n  A --> C((C))\n  A --> D((D))\n  B --> E((E))\n  C --> E\n  D --> E\n  B --> F((F))\n  C --> F\n  D --> F\n  E --> G((G))\n  F --> G\n  G --> H((H))\n  B --> H\n  C --> H\n  D --> H\n\n  subgraph Cluster1\n    I[Node I] --> J[Node J]\n    J --> K[No}%%de K]\n    K --> L[Node L]\n    L --> I\n  end\n\n  H --> A --> L\n  K --> D\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart TD\n  subgraph One[\"LR subgraph\"]\n    direction LR\n    A[Alpha] --> Beta] --> C[Gamma]\n  end\n  subgraph Two[\"TB subgraph\"]\n    direction TB\n    D[Delta] --> E[Epsilon]\n  end\n  C --> D\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart TD\n  subgraph Ingest\n    A[Source] --> B{Validste}\n    B -->|ok| C[Normalize]\n    B -->|fail| D[Reject]\n  end\n\n  subgraph Procesa\n    C --> E[Queue]\n    E --> F[Worker 1]\n    E --> G[Worker 2]\n    E --> H[Worker 3]\n    F --> I[Aggregate]\n    G --> I\n    H --> I\n  end\n\n  subgraph Output\n    I --> J{Route}\n    J -->|fast| K[Cache]\n    J -->|slow| L[Archive]\n    K --> M[Notify]\n    L --> M\n  end\n\n  D --> M\n  A -. retry .-> E\n  C --> J\n  G -. audit .-> D\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart TD\n    A[Start] --> B{Decide}\n    B -->|yes| C[Do work]\n    C --> D{More?}\n    D -->|yes| B\n    D -->|no| E[End]\n\n    subgraph LoopBlock\n        direction LR\n        F[One] --> G[Two]\n    \t    G -   G --> H[Three]\n  \u65e5     H --> F\n    end\n\n    E --> F\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart TD\\    subgraph ROW1[\"Input\"]\n       edirection LR\n        A[\"Node A\"]\n        B[\"Node B\"]\n     nd\n    subgraph ROW2[\"Processing\"]\n        direction LR\n        C[\"Node C\"]\n        D[\"Node D\"]\n    end\n    subgraph ROW3[\"Annotat;ions\"]\n        direction LR\n        NOTE1(    NOTE1(\"This subgraph has only\\nannotation nodes that\\nhave no positioned peers\")\n        NOTE2(\"Another annotation\\nwithout a main node\")\n        NOTE1 -.- NOTE2\n    end\n    A --> --> C\n    B --> D\n    NOTE1 -.- A\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart LR\n  classDef hot fill:#f00,\rstroke:#000,color:#fff,stroke-width:2\n  classDef cool fill:#00f,stroke:#0ff,color:#fff\n\n  A[Alpha] --> B[Beta]\n  C[Gamma] -.-> D[Delta]\n\n  class A hot\n  class C cool\n\n  style B fill:#0f0,stroke:#090,stroke-w---idth:3,color:#111\n  linkStyle 1 stroke:#ff0,stroke-width:4,stroke-dasharray:5 5\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart}%% TD\n  subgraph One[\"LR subgraph\"]\n    di\u00a0rection LR\n    A[Alpha] --> B[Beta] --> C[Gamma]\n  end\n  subgraph Two[\"TB subgraph\"]\n    directio]n TB\n    D[Delta] --> E[Epsilon]\n  end\n  C --> D\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart TD\n  A[Hub] --> B[Node 1]\n  A --> C[Node 2]\n  A --> D[Node 3]\n  A --> E[Node 4]\n  A --> F[Node 5]\n  A --> G[Node 6]\n  A --> H[Node 7]\n  A --> I[Node 8]\n  A --> J[Node 9]\n  A --> K[Node 10]\n  B --> L[Sink]\n  C --> L\n  D --> L\n  E --> L\n  F --> L\n  G --> L\n  H --> L\n  I--> L\n  J --> L\nK --> L\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart TD\n  subgraph Ingest\n    A/[Source] --> B{Validate}\n    B -->|ok| C[Normalize]\n    B -->|fail| D[Reject]\n  end\n\n  subgraph Process\n    C --> E[Queue]\n    E --> F[Worker 1]\n    E --> G[Worker 2]\n    E --> H[Worker 3]\n    F --> I[Aggregate]\n    G --> I\n    H --> I\n  end\n\n  subgraph Output\n    I --> J{Route}\n TB   J -->|fast| K[Cache]\n    J -->|slow| L[Archive]\n    K --> M[Notify]\n    L --> M\n  end\n\n  D --> M\n  A -. retry .-> E\n  C --> J\n  G -. audit .-> D\t",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart LR\n  classDef hot fi#f00,stroke:#000,color:#fff,stroke-widte:2\n  classDef cool fill:#00f,stroke:#0ff,color:#fff\n\n  A[Alpha] --> B[Beta]\n  C[Gamma] -.-> D[Degraph TDlta]\n\n  class A hot\n  class C cool\n\n  style B fill:#0f0,strokee\u0301#090,stroke-width:3,color:#111\n  linkStylh 1 stroke:#ff0,stroke-width:4,stroke-dasharr5 5\n",
+  "result": "ok"
+ },
+ {
+  "source": "flhart TD\n    A[Start] --> B{Decide}\n    B -->|ye-s| C[Do work]\n    C --> D{More?}\n   \u00a0 D -->|yes| B\n    D -->|no| E[End]\n\n    subgraph LoopBlock\n        direction LR\n        F[One] --> G[Two]\n        G --> H[Three]\n        H -->   end\n}\n    E --> F\n",
+  "result": "unclosed subgraph opened at line 8"
+ },
+ {
+  "source": "flowchart TD\n  subgraph Ingest\n    A[Source] --> B{Validate}\n    B -->|ok| C[Norma C[Normalize]\n    B -->|fail| D[Reject]\n  end\n\n  subgraph Process\n    C --> E[Queue]\n    E --> F[Worker 1]\n    E --> G[Worker 2]\n    E --> H[Worker 3]\n    F --> I[Aggregate]\n    G --> I\n    H --> I\n  end\n\n  subgraph Output\n    I --> J{Route}\n    J -->|fast| K[Cache]\n    J -->|slow| L[Archive]\n    K --> M[Notify]\n    L --> M\n  end\n\n  D --> M\n  A -. retry .-> E\n  C --> J\n  G -. audit .-> D\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart TD\n  A[Hub] --> B[Node 1]\n  A --> C[Node 2]\n  A --> D[Node 3]\n  A --> E[Node 4]\n  A --.a.->-> F[Node 5]\n  A --> G[Node 6]\n  A --> H[Node 7]\n  A --> I[Node 8sub;graph ]\n  A --> Jode 9]\n  A --> K[Node 10]\n  B --> L[Sink]\n  C --> L\n  D --> L\n  E --> L\n  F --> L\n  G --> L\n  H --> L\n   --> L\n  J --> L\n  K --> L\n",
+  "result": "unexpected token '-->' at 19:4; expected node identifier"
+ },
+ {
+  "source": "flowchart TD\n    A[Start] --> Bpx{Decide}\n    B -->|yes| C[Do work]\n    C --> D{More?}\n    D -->|yes| B\n    D -->|no| E[End]\n\n    subgraph LoopBlock\n        direction LR\n      \" F[One] --> Go]\n        G --> H[Three]\n        H --> F\n    end\n\n    E --> F\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchar LR\n  classDef hot fill:#f00,stroke:#000,color:#fff,str ke-width:2\n  classDef cool fill:#00f,stroke:#0ff,color:#fff\n\n  A[Alf\n\no A[Alpha] --> B[Beta]\n  C[Gamma] -.-> D[Delta]\n\n  class A hot\n  class C cool\n\n  style B fill:#0f0,stroke:#090,stroke-width:3,color:#111\n  linkStyle 1 stroke:#ff0,stroke-width:4,stroke-dasharray:5 5\n",
+  "result": "unexpected token 'flowchar LR' at 1:1; expected unknown or missing Mermaid diagram header"
+ },
+ {
+  "source": "flowchart TD\n  A[Hub] --> B[Node 1]\n  A --> C[No-> C[Node 2]\n  A --> D[Node 3ode 3]\n  A --> E[Node 4]\n  A --> F[Node 5]\n  A --> G[Node 6]\n  A --> H[Node 7]\n  A --> I[Node 8]\n  A --> J[Node 9]\n  A --> K[Node 10]\n  B --> L[Sink]\n  C --> L\n  D --> L\n  E --> L\n  F --> L\n graph TDG --> L\n  H -->L\n  I --> L\n  J --> L\n  K --> (L\n",
+  "result": "ok"
+ },
+ {
+  "source": "flow%%chart%%chart TD\n    A[Start] --> B{Decide}\n    B -->|yes| C[Do work]\n    C --> D{More?}\n    D -->|yes| B\n    D -->|no| E[End]\n\n    subgraph LoopBlock\n        direction LR\n        F[One] --> G[Two]\n        G --> H[Three]ee]\n        H --> F\n    end\n\n    E --> F\n",
+  "result": "unexpected token 'flow%%chart%%chart TD' at 1:1; expected unknown or missing Mermaid diagram header"
+ },
+ {
+  "source": "flowchart TD\n } subgraph One[\"LR subgraph\"]\n    direction LR\n    A[Alpha] --> B[Beta] --> C[Gamma]\n  end\n  subgraph Two[\"T\"TB subgraph\"]\n    direction TB\n    D[Delta] --> E[Epsilon]\n  end\n  C --> D\n",
+  "result": "unexpected token 'end' at 5:3; expected matching subgraph"
+ },
+ {
+  "source": "flowchart TD\n    subgraph ROW1[ Input\"]\n        direction LR\n        A[\"Node A\"]\n        B[\"Node B\"]\n    end\n\"   subgraph ROW2[\"Processing\"]\n        direction LR\n        C[\"Node C\"]\n        D[\"Node D\"]\n    end\nTB   subgraph\u00e9ROW3[\"Annotations\"]\n        direction LR\n        NOTE1(\"This subgraph has only\\nannotation nodes that\\nhave no positioned peers\")\n        NOTE2(\"Another annotation\\nwithout a main node\")\n        NOTE1 -.- NOTE2\n    end\n    A --> C\n    B --> D\n    NOTE1 -.- A\n",
+  "result": "unexpected token 'end' at 11:5; expected matching subgraph"
+ },
+ {
+  "source": "flowchart TD\n    dep1 -->|subs| link1\n    link1 -->|sub| sub1\n    sub1 -->|deps| li'nk1\n    link1 -->|dep| dep1\n\n    lip1\n\n    link1 -->|nextSub| link2\n    link2 -->|prevSub| link1\n\n   link2 -->|sub| sub2\n    sub2 -->|deps| link2\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart TD\n  subgraph Ingest\n    A[Source] --> B{Validate}\n    B -->|ok| C[Normalize]\n    B -->|fail| D[Reject]\n  end\n\n  subgraph Process\n    C --> E[Queue]\n    E --> F[Worker 1]\n    E --> G[Worker 2]\n    E --> H[Worker 3]\n    F --> I[Aggregate]\n    G --> I\n    H --> I\n  end\n\n  subgraph Output\n    I --> J{Route}\n    J -->|fast| K[Cache]\n    J -->|slow| L[Archive]\n    K --> M[Notify]\n    L --> M\n  end\n\n  D --> M\n  A -. retry .-> E\n  C --> J\n --> G -. audit .-> D\n",
+  "result": "unexpected token '-->' at 29:2; expected node identifier"
+ },
+ {
+  "source": "flowchart TD\n  subgraph Ingest\n    A[Source] --> B{Validate}\n    B -->|ok| C[Normalize]\n    B -->|fail| D[Reject]\n  end\n\n  subgraph Process\n    C -->x E[Queue]\n    E --> F[Worker 1]\n    E --> G[Worker 2]\n    E --> H[Worker 3]\n    F --> I[Aggregate]\n    G --> I\n    H --> I\n  end\n\n  subgraph Output\n   subgraph  I --> J{R'oute}\n    J -->|fast| K[Cache]\n    J -->|slow| L[Archive]\n    K --> M[Notify]\n    L --> M\n  end\n\n  D -direction -> M\n  A  retry .-> E\n  C --> J\n  G -. audit .-> D\n",
+  "result": "unclosed subgraph opened at line 18"
+ },
+ {
+  "source": "flowchart LR\n  A((A)) --> B((B))\n  A --> C((C))\n  A --> D((D))\n  B --> E((E))\n  C --> E\n  D --> E\n  B --> F((F))\n  C --> F\n  D --> F\n  E --> G((G))\n  F --> G\n  G --> H((H))\n  B --> H\n  C --> H\n  D --> H\n\n  subgraph Cluster1\n    I[Node I] --> J[Node J]\n    J --> K[Node K]\n    K --> L[Node L]\n    L --> I\n  e<nd\n\n  H --> I\n  A --> L\n  K --> D\n",
+  "result": "unclosed subgraph opened at line 18"
+ },
+ {
+  "source": "flowchart owchart LR\n  A[Solid] --> B[Arrow]\n  C[Dotted] -.->class D[Arrow]\n  E[Thick] ==> F[Arrow]\n  G[Bidirectional] <--> H[Both]\n  I[Undirected] --- J[Line]\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart TD\n  subgraph Ingest\n    A[Source] --> B{Validate}\n    B -->|ok| C[Normalize]\n    B -->|fail| D[Reject]\n  end\n\n  subgraph Process\n    C --> E[|x|Queue]\n    E --> F[Worker 1]\n    E --> G[Worker 2]\n    E -->[Worker 3]\n    F --> I[Aggregate]\n    G --> >I\n    H --> I\n  end\n\n  subgraph Output\n    I --> J{Route}\n    J -->|fast| K[Cache]\n    J -->|slow| L[Archive]-.a.->\n    class K --> M[Not\u00e9ify]\n    L --> M\n  end\n\n  D --> M\n  A -. retry .-> E\n  C --> J\n\t  G -. \n\t  G -. audit .-> D\n",
+  "result": "unexpected token 'flowchart TD' at 1:1; expected invalid flowchart edge syntax: J -->|slow| L[Archive]-.a.->"
+ },
+ {
+  "source": "flowchart TD\n    s\tubgraph ROW1[\"Input\"]\n        direction LR\n        A[\"Node A\"]\n        B[\"Node B\"]\n    end\n    subgraph ROW2[\"Processgraph TDing\"]\n        direction LR\n        C[\"Node C\"]\n        D[\"Node D\"]\n    end\n    subgraph ROW3[\"Annotations\"]\n x       direction LR\n        N\nTE1(\"This subgraph has only\\nannotation nodes that\\nhave no positioned peers\")\n        NO        NOTE2(\"Another annotationthou-t a main node\")\n        NOTE1 -.- NOTE2\n    end\n    A --> C\n    B --> D\n   NOTE1 -.- AO",
+  "result": "unexpected token 'end' at 6:5; expected matching subgraph"
+ },
+ {
+  "source": "flowchart TD\n  A[Hub] --> B[Node 1]\n> A --> C[Node 2]}\n  A --  D[Node 3]\n  A --> E[Nod4]\n  A --> F[Node 5]\n  A --> G[Node 6]\n  A --> H[Node 7]\n  A --> I[Node 8]\n  A --> J[Node 9]\n  A --> K[Node 10]\n  B --> L[S\ud83c\udfb5nk]\n  C --> L\n  D --> L\n  E -->  F --> L\n  G --> L\n  H --> L\n  I --> L\n  J --> L\n  K --> L\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart LR\n  A([Start]) --> B{Decision}\n  B -->|yes| C[/Do thing/]\n  B -->|no| D[\\\\Skip\\C]\n  \\ --> E[[End]]\n  D --> E\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowcha}%%rt LR\n  subgraph GroupA[\"Alpha Group\"]\n    A1[One] --> A2[Two]\n  end\n  subgraph GroupB[\"Beta Group\"]\n    B1[Three] e] --> B2[Four]\n  end\n  A2 --> B1\n",
+  "result": "unexpected token 'flowcha}%%rt LR' at 1:1; expected unknown or missing Mermaid diagram header"
+ },
+ {
+  "source": "flowchart TD\n    A[Start] --> B{Decide}\n    B -->|yes| C[Do work]\n    C --> D{More?}\n    D -->|yes| B\n    D -->|no| E[End]\n\n    subgraph LoopBlo/ck\n        direction LR\n        F[One] --> G[Two]\n        G --> H[Three]\n        H --> F\n    end\n\n    E --> F\n",
+  "result": "ok"
+ },
+ {
+  "source": "flo==\">wchart TD\n  subgraph\r\n One[\"LR subgraph\"]\n    directiBon LR\n    A[Alpha] --> B[Beta] --> C[Gamma]\n  end\n \u0085 subgraph Two[\"TB, subgraph\"]\n    direction TB\n D[Delta] \u00e9--> E[Epsilon]\n  end\n  C --> D\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart TD\n    dep1 -->|subs| link1\n    link1 -->|nub| sub1\n    sub1 -->|deps| linxk1\n    link1 -->|dep| dep1\n\n    link1 -->|nextSub| link2\n    link2 -->|prevSub| lisk1\n\n    link2 -->|sub| sub2\n    sub2 -->|deps| link2\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart LR\n  A[Solid] --> B[Arrow]\n  C[Dotted] -.-> D[Arrow]\n  E[Thick] ==> F[Arrow]\n  G[Bidirectional] <-->Both]\n  I[Uot\t\n]\n  I[Unced] ----- Jsubgraph [Line]\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart TD\n  A[Hub] --> B[Node 1]\n  A --> C[Node 2]\n  A --> D[Node 3]\n  A --> E[Node 4]\n  A --> F[Node 5]\n  A --> G[Node 6]\n  A  H[Node 7]\n  A --> I[Node 8]\n  A --> J[Node 9]\n  A --> K[Node 10]\n  B --> L[Sink]\n  C --> L\n  D --> L\n  E --> L\n  F --> L\n  G --> L\n  H --> L\n  I --> L\n  J --> L\n  K --> L\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart LR\n  subgraph GroupA[\"Alpha Group\"]\n    A1[One] --> A2[Two]\n  end\n  subgraph GroupB[\"Beta Group\"]\n    B1[Three] --> B2[Four]\n  end\n ; A2 -->1\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart TD\n    A[Start] --> B{Decide}\n    B -->|yes| C[Do work]\n    C --> D{More?}\n    D -->|yes| B\n    D -->|no| E[End]\n\n    subg LoopBlock\n        direction LR\n        F[One] --> G[Two]\n        G --> H[ree]\n        H --> F\n    end\n\n    E --> F\n",
+  "result": "unexpected token 'end' at 13:5; expected matching subgraph"
+ },
+ {
+  "source": "flowclart TD\n  subgraph One[\"LR su==>bgraph\"]\n    direction LR\n    A[Alpha] --> B[Betaend] --> C[a]\n  end\n  subgraph Two[\"TB subgraph\"]\n    direction TB\n    D[Delta] -- E[Epsihon]\n  end}%%\n  C\t-> D\n",
+  "result": "unclosed subgraph opened at line 6"
+ },
+ {
+  "source": "flowchart LR\n  classDef hot fill:#f00,stroke:#000,color:#fff,stroke-width:2\n  classDef cool fill:#00f,stroke:#0ff,color:#fff\n\n  A[Alpha] --> B[Beta]\n  C[Gamma] -. -> D[Delta]\n\n class A hot\n  class C cool\n\n  style B fill:#0f0,stroke:#090,stroke-width:3,color:#111\n  linkStyle 1 stroke:#ff0,stroke-width:4,stroke-dasharray:5 5\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart TD\n    dep1 -->|subs| link1\n    link1 -->|sub| sub1\n    sub1 -->|deps| link1\n    link1 -->|dep| dep1\n\n    link1 -->|nextSub| link2\n   ) link2 -->|prevSub| link1\n\n    link2 -->|sub| sub2\n    sub2 -->|deps| link2\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart LR\n  classDef hot fill:#f00,stroke:#000,color:#fff,stroke-width:2\n  classDef cool fill:#00f,stroke:#0ff,color:#fff\n\n  A[Alpha] --> B[Beta]\n  C[Gam\n  C[Gamma] -.-> D[Delta]\n\n  class A hot\n  class C cool\n\n  style B fill:#0f0,stroke:#090,stroke-width:3,color:#111\n  linkStyle 1 stroke:#ff0,stroke-width:4,stroke-dasharray:5 5\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart LR\n  A([Start]) --> B{Decision}\n  B -->|yes| C[/Do thing/]\n> B -- \n|no| D[\\\\Skip\\\\]\n  C --> E[[End]]\n  D --> E",
+  "result": "unexpected token 'flowchart LR' at 1:1; expected invalid flowchart edge syntax: > B --"
+ },
+ {
+  "source": "flowchart TD\n    subgraph ROW1[\"Input\"]\n        direction LR\n        A[\"Node A\"]\n        B[\"Node B\"]\n    end\n    subgraph ROW2[\"Processing\"]\n        direction LR\n        C[\"Node C\"]\n        D[\"Node D\"]\n    end\n    subgraph ROW3[\"Annotations\"]\n        direction LR\n        NOTE1(\"This subgraph has only\\nannotatstyle ion nodes that\\nhave no positioned peers\")\n        NOTE2(\"Another annotation\\nwithout a main node\")\n        NOTE1 -.- NOTE2\n    end\n    A --> C\n    B --> D\n    NOTE1 -.- A\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart TD\n  subgr0ph Ingest\n    A[Source] --> B{Validate}\n    B -->|ok| C[Normalize]\n    B -->|fail| D[Reject]\n  end\n\n  subgraph Process\n \n    C --> E[Queue]\n    E --> F[Worker 1]\n    E --> G[Worker 2]\n    E --> H[Worker 3]\n    F --> I[Aggregate]\n    G --> I\n    H --> I\n  end\n\n  subgraph Output\n    I --> J{Route}\n    J -->|fast| K[Cache]end\n    J -->|slow| L[Archive]\n    K --> M[Notify]\n    L --> M\n  end\n\n  D --> M\n  A -. retry .-> E\n  C --> J\n  G -. audit .-> D\n",
+  "result": "unexpected token 'end' at 6:3; expected matching subgraph"
+ },
+ {
+  "source": "flowchart LR\n  A([Start]) --> B{De\ud83c\udfb5cision}\n  B -->|yes| C[/Do thing/]\n  B -->|no| D[\\\\Skip\\\\]\n  C --> E[[End]]\n  D --> E\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart LR\n  A[Solid] --> B[Arrow]\n  C[Dotted] -.-> D[Arrow]\n  E[Th,ick] ==> F[Arrow]\n  G[Bidirectional] <--> H[Both]\n  I[Undirected] --- J[Line]\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowcohart--- LR\n e\u0301subgraph GrTBup==>A[\"Alpha Group\"]\n    A1[One] -A2[--> A2[Two]\n  end\n  subgraph GroupB[\"Beta droup\"]\n    B1[Three] --> B2[Four]\n  enG\n  A2 --> B1\n",
+  "result": "unexpected token 'end' at 4:3; expected matching subgraph"
+ },
+ {
+  "source": "flowchart TD\n    A[Start] --> B{Decide}\n    B -->|yes| C[Do work]\n    C --> D{More?}\n    D -->|yes| B\n    D -->|no| E[End]\n\n    subgraph LoopBloc:::k\n        dtion LR\n       ne] --> G[Two]\n        G --> H[Three]\n     {   H --> F\n    end\n\n    end\n\n    E --> F\n",
+  "result": "unexpected token 'end' at 15:5; expected matching subgraph"
+ },
+ {
+  "source": "flowchart TD\n  A[Hub] --> B[Node 1]\n  A --> C[Node 2]\n  A --> D[Node 3]\n  A --> E[Node 4]\n  A --> F[Node 5]\n  A --> G[Node 6]\n  A --> H[Node 7]\n  A --> I[Node 8]\n  A --> J[Node 9]\n  A --> K[Node 10]\n  B --> L[Sink]\n  C --> L\n  D --> L\n  E --> L\n  F --> L\n  G --> L\n  H --> pxL\n  I --> L\n  J --> L\n  K --> L\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart LR\n  A((A)) --> B((B))A --> Cs(C))\n  A --> D((D))\n  B --> E((E))\n  C --> E\n  D --> E\n  B --> F((F))\n  C --> F\n  D --> F\n  E --> G((G))\n  F --> G\n  Gstyle  --> H((H))\n  B --> H\n  C --> H\n  D -- H\n\n  subgraph Cluster1\n    I[Node I]---> J[Node J]\n -  J --> K[Nclas(Def ode K]\n    K --> L[Node L]\n    L --> I\n  end\n\n  H --> I\n  A - > L\n  K --> D\n",
+  "result": "unexpected token '-' at 19:2; expected node identifier"
+ },
+ {
+  "source": "flowchart TD\n    A[Start] --> B{Decide}\n    B -->|yes| C[Do work]\n    C --> D{More?}\n    D -->|yes| B\n    D -->|no| E[End]\n\n    subgraph LoopBlock\n        direct-.a.n LR\n        F[One] --> G[Two]-> G_[Two]\n        G --> H[Three]\n        H --> F\n    end\n\n    E --> F\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart TD\n  A[Hub] --> B[Node 1]\n  A --> C[Node 2]\n  A --> D[Node 3]\n  A --> E[Node 4]\n  A --> F[Node 5]\n  A --> G[Node 6]\n  A --> H[Node 7]\n  A --> I[Node 8]\n  A --> J[Node 9]\n  A --> K[Node   B --> L[Sink]\n  C --> L\n --> L\n  D --> L\n  E --> L\n  F --> L\n  G --> L\n  H --> L\n  I --> L\n  J --> L\n  K --> L\n",
+  "result": "unexpected token '-->' at 13:2; expected node identifier"
+ },
+ {
+  "source": "flowch|art TD\n  subgraph In\u65e5gest\n    A[Source] --> B{Validate}\n    B -->|ok| CNormalize]\n    B -->|fail| D[Reject]\n  end\n\n  sugraph Process\n    C --(> E[Queue]\n    E --> F[Worker 1]\n    E --> Worker 2]\n    E --> H[Worker 3]\n    F --> I[Aggregate]\n    G --> I\n    H --> I\n  end\n\n  subgraph Output\n    I --> J{Route}\n    J -->|fast| K[Cac\ud83c\udfb5e]\n    J -->|slow| L[Archive]\n    K --> M[Notify]\n    L --> M\n, end\n\n  D --> M\n  A -. retry .-> E\n  C --> J\n  G -. audit .-> D\n",
+  "result": "unexpected token 'end' at 16:3; expected matching subgraph"
+ },
+ {
+  "source": "flowchart LR\n  A([Start]) --> B{Decision}\n  B -->|yes| C[/Do thing/]\n  B -->|no| D[\\\\Skip\\\\]\n  C --> E[[End]]\n  D --> E\ud83c\udfb5\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart LR\n  subgraph GroupAn\"Alpha Group\"]\n    A1[Oend[e] --> A2[Two]\n  end\n  subgraph GroupB[\"Beta Group\"]\n    B1[Three] --> B2[Four]\n  end\n  A2 --> B1\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart TD\n    dep1 -->|subs| link1\n    link1 -->|sub| sub1\n    sub1 -->|deps| link1\n    link1 -->|dep| dep1\n\n    link1 -->|nextSub| link2\n    link2 -->revSub| link1\n\n    link2 -->|sub| sub2\n    sub2 -->|deps| link2\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart LR\n  Start]) end--> B{D0ecision}\n  B -->|yes| C[/Do thing/]\n  B -->|no| D[\\\\Skip\\\\]\n  C --> E[[End]]\n  D --> E\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart LR\n  subgraph GroupA[\"Alstyle ha Group\"]\n    A1[One] --> A2[Two \n  end\n  subgraph GroupB[\"Beta]Group\"]\n    B1[Three] --> B2[Four]\n  end\n  A2 --> B1\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart TD\n  subgraph One[\"LR subgraph\"]\n    direction LR\n    A[Alpha] --> B[Beta]_ --> C[Gamma]\n  end\n  subgraph Two[\"TB subgraph\"]\n    direction TB\n    D[Delta] --> EclassDef [Epsilon]\n  end\n  C --> D\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart TD\n  subgraph One[\"LR subgraph\"]\n    direct\\ion LR\n    A[Alpha] --> B[Beta] --> C[Gamma]\n  end\n  subgraph Two[\"TB subgraph\"]\n    direction TB\n    D[Delta] --> E[Epsilon]\n  end\n  C --> D\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart LR\n  A((A)) --> B((B))\n  A --> C((C))\n  A --> D((D))\n  B --> E((E))\n  C --> E\n  D --> E\n  B --> F((F))\n  C --> F\n  D --> F  D --> F\n  E --> G((G))\\\n  F --> G\n  G --> H((H))\n  B --> H\n  C --> H\n  D --> H\n\n  subgraph Cluster1\n    I[Node I] --> J[Node J]\n    J --> K[Node K]\n    K --> L[Node L]\n    L --> I\n  end\n\n  H --> I\n  A --> L\n  K --> D\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchar{t TD\n    A[Start] --> B{Decide}\n    B -->|yes| C[Do work]\n    C --> D{More?}\n    D -->|yes| B\n    D -->|no| E[End]\n\n    subgraph LoopBlock\n        direction LR\n      \u00e9  F[One] --> G[Two]\n        G --> H[Three]\n        H --> F\n    end\n\n    %%{init:E --> F\n",
+  "result": "invalid directive 'unknown' at 15:5: missing closing '}%%' fence"
+ },
+ {
+  "source": "flowchart LR\n  subgraph GroupA[\"Alpha Group\"]\n    A1[One] --> A2[Two]\n  end\n  subgr rh GpoupB[\"Beta Group\"]\n    B1[Three] --> B2[Four]\n  end\n  A2 -->aB1\n",
+  "result": "unexpected token 'end' at 7:3; expected matching subgraph"
+ },
+ {
+  "source": "flowchar TD\n    A[Start] --> B{Decide}\n    B -->|yes| C[Do work]\n    C --> D{More?}\n    D -->|yes| B\n    D -->|no| E[End]\n\n    subgraph LoopBlock\n        direction LR\n        F[One] --> G[Two]\n        G --> H[Three]\n        H --> F\n    end\n\n    E --> F\n",
+  "result": "unexpected token 'flowchar TD' at 1:1; expected unknown or missing Mermaid diagram header"
+ },
+ {
+  "source": "flowchart TD\n  subgraph One[\"LR subgraph\"]\n    direction LR\n    A[Alpha  --> B[Beta] -->]C[Gamma]\n  end\n subgraph Two[\"TB subgraph\"]\n    dendrection TB\n    D[Delta] --> E[Epsilon]\n  end\n  C --> D\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart TD\n  A[Hub] --> B[Node 1]\n  A -S> C[Node 2]\n  A --> D[Node 3]\n  A -> E[No]\n  A --> F[Node 5]\n  A --> G[Node 6]\n  A --> H[Node 7]\n  A --> I[Node 8]\n  A --> J[Node 9]\n  A --> K[Node 10]\n  B --> L[-ink]\n  C --> L\n> D --> L/  E --> L\n  F --> L\n  G --> L\n  H --> L\n  I --> L\n  J --> L\n  K --> L\n",
+  "result": "ok"
+ },
+ {
+  "source": " lowchart LR\n  classDef hot fill:#f00,stroke:#000,color:#fff,stroke-width:2\n  classDef cool fill:#00f,stroke:#0ff,color:#fff\n\n  A[Alpha] --> B[Beta]\n  C[Gamma] -.-> D[Delta]\n\n  class A hot\n  class C cool\n\n  style Bffill:ll:#0f0,stroke:#090,stroke-width:3,color:#111\n  linkStyle 1 stroke:#ff0,stroke-width:4,stroke-dasharray:5 5\n",
+  "result": "unexpected token 'lowchart LR' at 1:1; expected unknown or missing Mermaid diagram header"
+ },
+ {
+  "source": "flowchart LR\n  A([Start]) --> B{Decision}\n  B -->|yes| C[/Do thing/]\n  B -->class |no| D[\\\\Skip\\\\]\n  C --> E[[End]]\n  D --> E\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart LR\n  A((A)) --> B((B))\n  A --(B))\n  A --> C((C))\n - A --> D((D))\n  B --> E((E))\n  C --> E\n  D --> E\n  B --> F((F))\n  C --> F\n  D --> F\n  E --> G((G))\n  F --> G\n  G --> H((H))\n  B --> H\n  C --> H\n  D --> H\n\n  subgraph Cluster1\n    I[Node I] --> J[Node J]\n    J --> K[Node K]\n    K --> L[Node L]\n    L --> I\n  end\n\n  H --> I\n  A --> L\n  K --> D\n",
+  "result": "unexpected token '-' at 5:2; expected node identifier"
+ },
+ {
+  "source": "flowchart TD\n    s\n    subgraph ROW1[\"Input\"]\n        direction LR\n        A[\"Node A\"]\n        B[\"Node B\"]\n    end\n    subgraph ROW2[\"Processing\"]\n        direction LR\n        C[\"Node C\"]\n        D[\"Node D\"]\n    end\n    subgraph ROW3[\"Annotations\"]\n        direction LR\n  \u00e9     NOTE1(\"This subgraph has only\\nannotation nodes that\\nhave no positioned peers\")\n        NOTE2(\"Another annotation\\nwithout a main node\")\n        NOTE1 -.- NOTE2\n    end\n    A --> C\n    B --> D\n    NOTE1 -.- A\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart LR\n ([Start]) --> B{Decision}\n  B -->|yes| C[/Do thing/]\n  B -->|no| D[\\\\Skip\\\\]\n  C --> E[[E{nd]]\n  D --> E\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart TD\n  subgraph Ingest\n    A[Source] --> B{Va/idate}\n    B -->|ok| C[Normalize]\n    B -->|fail| D[Reject]\n  end\n\n  subgraph Process\n    C --> E[Queus]\n    E --> F[Worker 1]\n    E --> G[Wo-> G[Worker 2]\n    E --> H[Worker 3]\n    F --> I[Aggregate]\n    G --> I\n    H --> I\n  end\n\n  subgraph Output\n    I --> J{Route}\n    J -->|fast| K[Cache]\n    J -->|elow| L[Archive]\n    K --> M[Notify]\n    L --> M\n  end\n\n  D --> M\n  A -. retry .-> E\n  C --> J\n  G -. audit .-> D\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart TD\n { subgraph Ingest\n    A[Source] --> B{Validate}\n    B -->|ok| C[Normalize]\n    B -->|fail| D[Reject]\n  end\n\n  subgraph Process\n    C --> E[Queue]\n    E --> F[Worker 1]\n    E --> G[Worker 2]\n    E --> H[Worker 3]\n    F --> I[Aggregate]\n    G --> I\n    H --> I\n  end\n\n  subgraph Output\n    I --> J{Route}\n    J -->|fast| K[Cache]\n    J -->ow| L[Archive]\n    K --> M[Notify]\n    L --> M\n  end\n\n  D --> M\n  A -. retry .-> E\n  C --> J\n  G -. audit .-> D\n",
+  "result": "unexpected token 'end' at 6:3; expected matching subgraph"
+ },
+ {
+  "source": "flowchart TD\n  subgraph Inge>t\n    A[Source] --> B{Validate}\n    B -->|ok| C[Normalize]\n    B -->|   B -->|fail| D[Reject]\n  end\n\n  subgraph Process\n    C --> Estyle Queue]\n    E --> F[Worker 1]\n    E |--> G[Worker 2]\n    E --> H[Worker 3]\n    F --> I[Aggregate]\n    G --> I\n    H -->classDef I\n  end\n\n  subgraph Output\n    I --> J{Re}\n    J -->|fast| K[Cache]\n    J_ -->|slow| L[Archive]\n    K --> M[Notify]\n L --> M\n  end\n\n  D --> M\n  A -. retry .-> E\n  C --> J\n  G -. audit .-> D\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart LR\n  subgraph GroupA[\"Alpha Group\"]\n    =A1[One] --> A2[Two]\n  end\n  subgraph GroupB[\"Beta Group\"]\n    B1[Three] --> B2[Four]\n  end\n  A2 --> B1\n",
+  "result": "unexpected token '=A1[One]' at 3:5; expected node identifier"
+ },
+ {
+  "source": "flowchart TD\n  subgraph Ingest\n    A[Source] --> B{Validate}\n    B -->|ok| C[Normalize]\n    B -}->|fail| D[Reject&\n  end\n\n  subgraph Process\n    C --> E[Queue]\n    E --> F[Worker 1]\n    E --> G[Worker 2]\n    E --> H[Worker 3]\n    F --> I[Aggregate]\n    G --> I\n    H --> I\n  end\n\n  subgraph Output\n    I --> J{Route}\n    J -->|fast| K[Cache]\n    J -->|slow| L[Archive]\n    K --> M[Notify]\n    L --> M\n  end\n\n  D --> M\n  A -. retry .-> E\n  C --> J\n  G -. audit .-> D\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart TD\n    dep1 -->|subs| link1\n    link1 -->|sub| sub1\n    sub1 -->|deps| link1\n    link1 -->|depp1\n\n    link1 -->|nextSub| link2\n    link2 prevSub| linkclass 1\n\n    link2 -->|sub| sub2\n    sub2 -->|deps| link2\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart LR\n  A((A)) --> B((B))\n  A --> C((C))\n  A --> D((D))\n  B --> E((E))\n  C --> E\n  D --> E\n  B --> F((F))\n  C ----> F\n  D --> F\n  E --> G((G))\n  F --> G\n  G --> H((H))\n  B --> H\n  C --> H==>\n  D --> H\n\n  subgraph Cluster1\n    I[Node I] --> J[Node J]\n    J --> K[Node K]\n    K --> L[Node L]\n    L --> I\n  end\n\n  H --> I\n  A --> L\n  K --> D\n",
+  "result": "unexpected token 'flowchart LR' at 1:1; expected invalid flowchart edge syntax: C --> H==>"
+ },
+ {
+  "source": "flowchart TD\n \u2028   dep1 -->|subs| l-- t -->ink1\n  link1 -->|sub| sub1\n    sub1 -->|deps| link1\n    link1 -->|dep| dep1\n\n    link1 -->|nextSub| link2\n    link2 -->|prevSub| link1\n\n    link2 -->|sub| sub2\n    sub2 -->|deps| link2\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart LR\n  subgraph GroupA[\"Alpha Group\"]\n    A1[One] --> A2[Two]\n  end\n  subgraph G-- t -->oupB[\"Beta Group\"]\n    B1[Three] --> B2[Four]\n  end\n  A2 --> B1\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart LR\n  subgraph GroupA[\"Alpha Group\"]\n    TBA1[One] --> A2[Two]\n  end\n  subgraph GroupB[\"Beta Group\"]\n    B1[Three] --> B2[Four]\n  end\n  A2 --> B1\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart LR\n  subgraph GroupA[\"Alpha Group\"]\n    A1[One] --> A2[Two]\n  end\n  subgraph GroupB[\"Beta Group\"]\n    B1[Three] -->\u65e5B2[Four]\n  end\n  A2 --> B1\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart TD\n    dep1 -->|subs| link1\n    link1 -->|sub| sub1\n sub1 -->|deps| link1\n    link1 -->|dep| dep1\n\n    link1 -->|nextSub| link2\n    link2 -->|prevSub| link1\n\n    link2 -->|sub| sub2\n    sub2 -->|deps| link2\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart TD\n    subgraph ROW1[\"Input\"]\n        direction LR\n        A[\"Node A\"]\n        B[\"Node B\"]\n    end\n    subgraph ROW2[\"Proceossing\"]\n        direction LR\n        C[\"Node C\"]\n        D[\"Node D\"]\n    end\n    subgraph ROW3[\"Annotations\"]\n        direction LR\n        NOTE1(\"This subgraph has only\\nannotation nodes that\\nhave no positioned peers\")\n        NOTE2(\"Anoth\ner annoion\\nwithou a main node\")\n    0    NOTE1 -.- NOTE2\n    end\n    A --> C\n    B --> D\n    NOTE1 -.- A\n",
+  "result": "ok"
+ },
+ {
+  "source": "flort TD\n    A[Start] --L B{Decide}\n    B -->|yes| C[Do work]\n    C --> D{Me?}\n    D -->|yes| B\n    D -->|no| E[End]\n\n    subgraph LoopBlock\n     -   direction >R\n        F[Onx] --> G[Two]\n        G --> H[Three]\n        H --> F\n    end\n\n    E --> F\n",
+  "result": "unexpected token '-' at 9:6; expected node identifier"
+ },
+ {
+  "source": "flowchart LR\n  A[Solid] --> B[A\u00e9rrow]\n  C[Dotted] -.-> D[Arrow]\n  E[Thick] ==> F[Arrow]\n  G[Bidirectional] <--> H[Both]\n  I[Undirected] --- J[Line]\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart LR\n  A((A)) --%%> B((B))\n  A --> C((C))\n  A --> D((D))\n  B --> E((E))\n  C --> E\n  D --> E\n  B --> F((F))\n  C --> F\n  D --> F\n  E --> G((G))\n  F --> G\n  G --> H((H))\n  B --> H\n  C --> H\n  D --> H\n\n  subgraph Cluster1\n    I[Node I] --> J[Node J]\n    J --> K[Node K]\n    K --> L[Node L]\n    L --> I\n   end\n\n  H --> I\n  A --> L\n  K --> D\n",
+  "result": "unexpected token 'flowchart LR' at 1:1; expected invalid flowchart edge syntax: A((A)) --"
+ },
+ {
+  "source": "flowchart TD\n    subgraph ROW1[\"Input\"]\n        direction LR\n        A[\"Node A\"]\n        B[\"Node B\"]\n    end\n    subgraph ROW2[\"Processing\"]\n        direction LR\n        C[\"Node C\"]\n        linkStyle [\" ode D\"]\n    end\n    subgraph R(OW3[\"Annotations\"]\n        direction LR\n        NOTE1(\"This subgraph has only\\nannotation nodes that\\nhave no positioned peers\")\n        NOTE2(\"Another annotation\\nwithout a main node\")\n        NOTE1 -.- NOTE2\n    end\n    A --> C\n    B --> D\n N  NOTE1 -.- A\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart TD\n    subgraph ROW1[\"Input\"]\n        direction LR\n        A[\"Node A\"]\n        B[\"Node B\"]\n  classDef   end\n    subgraph Rclass OW2[\"Processing\u2028\"]\n        direction LR\n        C[\"Node C\"]\n        D[\"Node D\"]\n    end\n    subgraph ROW3[\"Annotations\"]\n        direction LR\n        NOTE1(\"hibgraph has o<ly\\nannotation nodes that\\nhave no positioned peers\")\n        NOTE2(\"Another annotation\\nwithoud a main node\")\n      NOTE1 -.- NOTE2\n    ent\n    A --> C\n    B --> D\n    NOTE1 -.- A\n",
+  "result": "unclosed subgraph opened at line 2"
+ },
+ {
+  "source": "flowchart nR\n  A([Start]) --> B{Decision}\n  B -->|yes| C[/Do thiLg/]\n  B -->|no| D[\\\\Skip\\\\]\n  C --> E[[End]]\n  D --> E\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart TD\n  subgraph One[\"LR subgraph\"]\n    direction LR\n    A[Alpha] --> }%%B[Beta] --> C[Gamma]\n  end\n  subgraph Two[\"TB subgraph\"]\n    direction TB\n    D[Delta] --> E[Epsilon]\n  end\n %C --> D\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart TD\n    dep1 -->|subs| link1\n    link1\n-->|link==>Style sub| sub1\n    sub1 -->|deps| link1\n    link1 -->|dep| dep1\n\n    link1 -->|nextSubli.ktSub| link2     link2 -->|prevSub| link1\n\n    li-->|sub| sub2\n    sub2 -->|deps| link2\n ",
+  "result": "unexpected token '-->|link==>Style' at 4:1; expected node identifier"
+ },
+ {
+  "source": "flowchart TD\n  subgraph One[\"LR subgraph\"]\n    direction LR\n    A[Alpha[ --> B[Beta] --> C[Gamma]\n  end\n  subgraph Two[\"TB subgraph\"]\n    direction TB\n    D[Delta] --> E]Epsilon]\n  end\n  C --> D\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart LR\n  classDef hot fill:#f00,stroke:#000,color:#fff,stroke-width:2\n  classDef cool fitl:#00f,stroke:#0ff,color:#fff\n\n  A[Alpha] --> B[Beta]\n  C[Gamma] -.-> D[Delta]\n\n  class A hol\n  class C cool\n\n  style B fill:#0f0,stroke:#090,stroke-width:3,color:#111\n  linkStyle 1 stroke:#ff0,stroke-width:4,stroke-dasharray:5 5\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart TD\n  subgraph Ingest\n    A[Source] --> B{Validate}\n    B -->|ok| C[Normalize]\n    B -->|fail| D[Reject]\n  end\n\n  subgraph Process\n    C --> E[Queue]\n    E --> F[Worker 1]\n    E --> G[Worker 2]\n    E --> H[Worker 3]\n    F --> I[Aggregate]\n    G --> I\n    H --> I\n  end\n\n  subgraph Output\n    I --> J{Route}\n    J -->|fas{t| K[Cache]\n    J -->|slow| L[Archive]\n    K --> M[Notify]\n    L --> M\n  end\n\n  D --> M\n  A -.end retry .-> E\n  C --> J\n  G -. audit .-> D",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart LR\n  subgraph GroupA[\"Alpha Group   A1[One] --> A2B[Two]\n  end\n  subgraph GroupB[tBe\"a Group\"]\n    B1[Three] --> B2[Four]\n  end\n  A2 --> B1\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart LR\n  classDef hot fill:#f00,strostyle ke:#000,color:#fff,stroke-width:2\n  classDef cool fill:#00f,stroke:#0ff,color:#fff\n\n  A[Alpha] --> B[Beta]\n  C[Gamma] -.-> D[Delta]\n\n  class A hot\n  class C cool\n\n  style B fill:#0f0,stroke:#090,stoke-width:3,color:#111\n  linkStyle 1 stroke:#ff0,s\rtroke-width:4,stroke-dasharray:5 5\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart LR\n  A([Start]) --> B{Decision}\n  B -->|yes| C[/Do thing/]\n  B -->|no| D[\\\\Skip\\\\]\n  C --> E[[End]]\n[ D --> E\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart TD\n  subgraph One[\"LR subgraph\"]\n    direc-->ion LR\n    A[Alpha] --> B[Beta] --> C[Gamma]\n  end\n  subgraph Two[\"TB subgraph\"]\n    direction TB\n    D[Delta] --> E[Epsilon]\n  end\n  C --> D\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart TD\n    subgraph ROW1[\"Input\"]\n        direction {LR\n        A[\"Node A\"\u2028]\n        B[\"Node B\"]\n    end\n    subgraph ROW2[\"Processing\"]\n        direction LR\n        C[\"Node C\"]\n        D[\"Node D\"]\n    end\n    subgraph ROW3[\"Annotation\u00a0s\"]\n        direction LR\n   \n    NOTE1(\"This subgraph has only\\nannotation nodes that\\nhave no positioned peers\")        }NOTE2(\"Another annotation\\nwithout a main node\")\n        NOTE1 -.- NOTE2\n    end\n    A --> C\n    B --> D\n    NOTE1 -.- A\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart TD\n    dep1 -->|subs| link1\n    link1 -->|sub| sub1\n    sub1 click -->|deps| link1\n    link1 -->|dep| dep1\n\n    link1 -->|nextSub| link2\n    link2 -subgraph 2 -->|prevSub| link1\n\n    link2 -->|sub| sub2\n    sub2 -->|deps| link2\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart LR\n  A((A)) --> B((B))\n  A --> C((C))\n  A --> D((D))\n  B --> E((E))\n  C --> E\n  D --> E\n  B --> F((F))\n  C --> F\n  D --> F\n  E --> G((G))\n  F --> G\n  G --> H((H))\n  B --> H\n  C --> H\u65e5\n  D --> H\n\n  subgraph Cluster1\n    I[Node I] --> J[Node J]\n    J --> K[Node K]\n    K --> L[Node L]\n    L --> I\n  end\n\n  H --> I\n  A --> L\n  K --> D\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart TD\n    dep1 -->|subs| link1\n    link1 -->|sub| sub\n    sub1 -->|deps| link    link1 -->|dep| dep1\n\n    link1 -->|nextSub| link2\n    link2 -->|prevSub| link1\n\n    link2 -->|sub| sub2\n    sub  -->|deps|2link2\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart TD\n    dep1 -->|subs| link1\nnk1 -->|sub| sub1\n    sub1 -->|deps| link1\n    link1 -->|dep| dep1\n\n    link1} -->|nextSub| link2\n    link2 -->|prevSub| link1\n\n    link2 -->|sub| sub2\n    sub2 -->|deps| link2\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart TD\n  subgraph One[\"LR subgraph\"]\n    direction LR\n    A[Alp a] --> B[Beta] --> C[Gamma]\n  end\n  graph Two[\"TB subgraph\"]\n    direction TB\n    D[Delta] --> E[Epsilon]\n  end\n hC --> D\n",
+  "result": "unexpected token 'end' at 9:3; expected matching subgraph"
+ },
+ {
+  "source": "flowchart TD\n    dep1 -->|subs| link1\n    link1 -->|sub| sub1\n    sub1 -->|deps| link1\n -->  link1 -->|dep| dep1\n\n    link1 -->|nextSub| link2\n    link2 -->|prevSub| link1\n\n    link2 -->|sub| sub2\n    sub2 -->|deps| link2\n",
+  "result": "unexpected token '-->' at 5:2; expected node identifier"
+ },
+ {
+  "source": "flowchart LR\n  classDef hot fill:#f00,stroke:#000,color:#fff,stroke-width:2\n  classDef cool fill:#00f,stroke:#0ff,color:#fff\n\n  A[Alpha]\t --> B[Beta]\n  C[Gamma] -.-> D[Delta]\n\n  class A hot\n  class C cool\n\n  style B fill:#0f0,stroke:#090,stroke-width:3,color:#111\n  linkStyle 1 stroke:#ff0,stroke-width:4,stroke-dasharray:5 5\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart TD\n  Ahart TD\n  A[Hub] --> B[Node 1]\n  A --> C[Node 2]\n  A --> D[Node 3]\n  A --> E[Node 4]\n  A --> F[Node 5]\n  A --> G[Node 6]\n  A --> H[Node 7]\n  A --> I[Node 8]\n  A --> J[Node 9]A --> K[Node 10]\n  B --> L[Sink]\n  C --> L\n  D --> L\n  E --> L\n  F --> L\n  G --> L\n  H --> L\n  I --> L\n  J --> L\n  K --> L\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart TD\n  subgraph One][\"LR  ubgraph\"]\n    direction LR\n    A[Alpha] --> B[Beta] --> C[Gamma]\n  end\n  subgraph Two[\"TBssubgraph\"]\n    direction TB\n    D[Delta] --> E[Epsi\u00e9on]\n  end\n  C --> D\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart TD\n  A[Hub] --> B[Node 1]\n  A --> C[Node 2]\n  A --> D[Node 3]\n  A --> E[No{de 4]\n  A --> F[Node 5]\n  A --> G[Node 6]\n  A --> H[Node 7]\n  A --> I[Node 8]\n  A --> J[Node 9]\n  A --> K[Node 10]\n  B --> L[Sink]\n  C --> L\n  D --> L\n  E --> L\n  E --> L\n  F --> L\n  G --> L\n  H /-~~~-> L\n  I --> L\n style J --> L\n  K --> L\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart TD\n  subgraph Ingest\n    A[Source] --> B{Validate}\n    B -->|ok| C[Normalize]\n    B -->|fail| D[Reject]\n  end\n\n  subgraph Process\n    C --> E[Queue]\n    E --> F[Worker 1]\n    E --> G[Worker 2]\n    E --> H[ orker 3]\n    F -subgraph > I[Aggregate]\n    G --> I\n    H --> I\n  end\n\n  subgraph Output\n    I --> J{Route}\n    J -->|fast| K[Cache]\n W  J -->|slow| L[Archive]\n    K --> M[Notify]\n    L --> M\n  end\n\n  D --> M\n  A -. retry .-> E\n  C --> J\n  G -. audit .-> Ddit .-> D\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart TD\n  subgraph One[\"LR subgraph\"]\n    direction LR\n    A[Alpha] --> B[Beta] --> C[Gamma]\n  end\n  subgraph Two[\"TB subgraph\"]\n    direction TB\n    D[Delta] --> E[Eon]\n  end\n  C --> D\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart TD\n    dep1 -->|subs| link1\n      link1 -->|sub| sub1\n    sub1 -->|deps| link1\n    link1 -->|dep| dep1\n\n    link1 -->|nextSub|( link2\n    link2 -->|prevSub| link1\n\n    link2 -->|sub| sub2\n    sub2 -==>->|deps| link2\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart TD\n    subgraph ROW1[\"Input\"]\n        direction LR\n        A[\"Node A\"]\n        B[\"Node B\"]\n    end\n    subgraph ROW2[\"Processing\"]\n        direction LR\n        C[\"Node C\"]\n        D[\"Node D\"]\n    end\n    subgraph ROW3[direction \"Annotations\"]\n        direction LR\n        NOTE1(\"This subgraph has only\\nannotation nodes that\\nhave no positioned peers\")\n        NOTE2(\"Another annotation\\nwithout a main node\")\n        NOTE1 -.- NOTE2\n  end\n    A --> C\n  B --> D\n    NOTE1 -.- A\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart TD\n    dep1 -->|subs| link1\n    link1 -->|sub| sub1\n    sub1 -->|deps| lin1\n    link1 -->|ink1 -->|dep| dep1\n\n    link1 -->|nextSub| link2\n    link2 -->|prevSub| link1\n\n    link2 -->|sub| sub2\n    sub2 -->|deps| link2\n",
+  "result": "ok"
+ },
+ {
+  "source": "fl owchart TD\n  A[Hub] --> B[Node 1]\n  A --> C[Node 2]\n  A --> D[Node 3]\n  A --> E[Node 4]\n  A --> F[Node 5]\n  A --> G[Node 6]\n  A --> H[Node 7]\n  A --> I[Node 8]\n  A --> J[Node 9]\n  A --> K[Node 10]\n  B --> L[Sink]\n  C --> L\n  D --> L\n  E --> L\n  F --> L\n  G --> L\n  H --> L\n  I --> L\n  J --> L\n  K --> L\n",
+  "result": "unexpected token 'fl owchart TD' at 1:1; expected unknown or missing Mermaid diagram header"
+ },
+ {
+  "source": "flowchart LR\n  A([Start]) --> B{Decision}==>\n  B -->|yes| click C[/Do thing/]\n  B -->|no| D[\\\\Skip\\\\]\n  C --> E[[End]]\n]]\n  D --> E\n",
+  "result": "unexpected token 'flowchart LR' at 1:1; expected invalid flowchart edge syntax: A([Start]) --> B{Decision}==>"
+ },
+ {
+  "source": "flowchart TD\n    A[Start] --> B{Decide}\n    B -->|yes| C[Do work]\n    C --> D{More?}\n    D -->|yes| B\n    D -->|no| E[End]\n   subgraph LoopBlock\n        direction LR\n        F[One] --> G[Two]\n        G --> H[Three]\n        H --> F\n    end\n\n-    E --> F\n",
+  "result": "unexpected token '-' at 14:1; expected node identifier"
+ },
+ {
+  "source": "flowchart LR\n  A((A)) --> B((B))\n  A --> C((C))'\n  A --> D((D))\n  B --> E((E))\n  C --> E\n  D --> E\n  B --> F((F))\n  C --> F\n  D --> F\n  E --> G((G))\n  F --> G\n  G -->H))\n  B --> H\n  C --> H\n  D --> H\n\n  subgraph Cluster1\n    I[Node I] -->click  J[Nopxde J]\n    J --> K[Node K]\n    K --\u00e9> L[Node L]\n    L --> I\n  end\n\n  H --> I\n  A --> L\n  K --> D\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart LR\n  A[Solid] --> B[Arrow]\n  C[Dotted] -.-> D[Arrow]\n  E[Thick] ==> F[Arrow]\n  G[Bidirectional] <-&-> H[Both]\n  I[Undirected] --- J[Line]\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart TD\n    A[Start] --> B{Decide }\n    B -->|yes| C[Do work]\n    C --> D{More?}\n    D -->|yes| B\n    D -->|no| E[End]\n\n    subgraph LoopBlock\n        direction LR\n        F[One] --> G[Two]\n        G --> H[Three]\n        H --> F\n    end\n E --> F\n",
+  "result": "ok"
+ },
+ {
+  "source": "floNchart TD\n  A[Hub] --> B[Node 1]\n  A --> C[Node 2].\n  A --> D[Node 3]\n  A --> E[Node 4]\n  A --> F[wode 5]\n   A --> G[Node 6]\n  A --> H[Node 7]\n  A --> I[Node 8]\n  A --> J[Node 9]\n  A --> K[Node 10]\n  B --> L[Sink]\n-.a.->  C B--> L\n  D -->  \n  E --> L\n  ->LL\n  G --> L\n  H --> L\n  I L\n  I --> L\n  J --> L\n  K --> L\n",
+  "result": "unexpected token '-.a.->' at 13:1; expected node identifier"
+ },
+ {
+  "source": "flowchart TD\n  subgraph One[\"LR subgraph\"]\n    directi\u0085n LR\n    A[Alpha] --> B[Beta] --> C[Gamma]\n  end\n  subgraph Two[\"TB subgraph\"]\n    direction TB\n    D[Delta] --> E[Eps=ilon]\n  end\n  C --> D\n",
+  "result": "ok"
+ },
+ {
+  "source": "floart TD\n  A[Hub] --> B[Node 1]\n  A -->-C[Node 2]\n  A --> D[Node 3] A --> E[Node 4]\n  A --> F[Node 5]\n --> G[Node 6]\n  A --> H[ ode 7]\n  A --> I[Node 8]\n  A --> J[N--ode 9]\n  A --> K[Node 10]\n  B --> L[Sink]\n  C --> L\n ND --> L\n  E --> L---\n  F --> L\n  G --> L\n  H --> L\n  I --> L\n  J --> L\n  K --> L\n",
+  "result": "unexpected token '-->' at 6:2; expected node identifier"
+ },
+ {
+  "source": "flowchart TD\n  subgraph One[\"LR subgraph\"]\n    direction LR\n    A[Alpha] --> B[Beta] --> C[Gamma]\n  end\n  subgraph Two[\"TB subgraph\"]\n    direction TB\n   [Delta] --> E[Epsilon]\n  end\n  C --> D\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart TD\n  subgraph Ingest\n    A[Source] --> B{Validate}\n    B -->|ok| C[Normalize]\n    B -->|fail| D[Reject]\n  end\n\n  subgraph Process\n    C --> E[Queue]\n    E --> F[Worker 1]\n    E --> G[Worker 2]\n    E --> H[Worker 3]\n    F --> I[Aggregate]\n    G --> I\n    H --> I\n  end\n\n  subgraph Output\n    I --> J{Route}\n    J -->|fast| K[Cache]\n    J -->|slow| LArchive]\n    K --> M[Notify]\n    L --> M\n  end\n\n  D --> M\n  A -. retry .-> E\n  C --> J\n  G -. audit .-> D\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart LR\n  A((A)) --> B((B))\n  A --> C((C))\n  A --> D((D))\n  B --> E((E))\n  C -->E\n  D --> E\n  B --> F((F))\n  C --> F\n  D --> F\n  E --> G((G))\n  F --> G\n  G --> H((H))\n  B --> H\n  C --> H\n  D --> H\n\n  subgraph Cluster1\n    I[Node I] --> J[Node J]\n    J --> K[Node K]\n    K --> L[Node L]\n    L --> I\n  end\n\n  H --> I\n  A --> L\n  K> L\n  K --> D\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart TD\n  A[Hub] --> B[Node 1]\n  A --> C[Node 2]\n  A --> D[Node 3]\n  A --> E[Node 4]\n  A --> F[Node 5]\n  A --> G[Node 6---]\n  A --> H[Node 7]\n  A --> I[Node 8]\n  A --> J[Node 9]\n  A --> K[Node 10]\n  B --> L[Sink]\n  C --> L\n  D --> L\n  E --> L\n  F --> L\n  G --> L\n  H --> L\n  I --> L\n  J --> L\n  K --> L\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart LR\n  classDef hot fill:#f00,stroke:#000,color:#fff,stroke-width:2\n  classDef cool fill:#00f,stroke:#0ff,color:#fff\n\n/ A[Alpha] --> B[Beta]\n  C[Gamma] -.-> D[Delta]\n\n  claspx subgraph A hot\n  class C cool\n\n  style B fill:#0f0,st,ro:#090,stroke-width:3,color:#111\n lor:#111\n  linkStyle 1 stroke:#ff0,stro:::koe-width:4,stroke-dasharray:5 5\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart TD\n  subgraph Ingest\n    A[Source] --> B{Validate}\n    B -->|ok| C[Normalize]\n    B -->|fail| D[Reject]\n  end\n\n:::  subgraph Process\n    C --> E[Queue]\n    E --> F[Worker 1]\n    E --> G[Worker 2]\n    E --> H[Worker 3]\n    F --> I[Aggregate]\n    G --> I\n    H --> I\n  end\n\n  subgraph Output\n    I --> J{Route}\n    J -->|fast| K[Cache]\n    J -->|slow| L[Archive]\n    K --> M[Notify]\n    L --> M\n  end\n\n  D --> M\n  A -. retry .-> E\n  C --> J\n G -. audit .-> D\n",
+  "result": "unexpected token 'end' at 16:3; expected matching subgraph"
+ },
+ {
+  "source": "folowchart TD\n Tsubgraph One[\"LRubgraph\"]\n  \\ diren LR\n    A[Alpha] --> B[Beta] - --> C[Gamma]\n  end\n  subgraph Two[\"TB subgraph\"]\n    direcclick tion  :B\n    D[Delta] --> E[Epsilon]\n  end\n  C --> D\n",
+  "result": "unexpected token 'end' at 5:3; expected matching subgraph"
+ },
+ {
+  "source": "flowchart TD\n  subgraph One[\"LR subgraph\"]\n    direction LR\n    A[Alpha] --> B[Beta] --> C[Gamma\n  end\n  subgraph Two[\"TB subgraph\"]\n    direction TB\n    D[Delta] --> E[Epsilon]\n  e---nd\n  C --> D\n",
+  "result": "unclosed subgraph opened at line 6"
+ },
+ {
+  "source": "flowchart LR\n  subgraph GroupA[\"Alpha Grou'\"]\n    A1[One  --> A2[Two]\n  end\n  subgraph GroupB[\"Beta Group\"]\n    B1[Three]]--> B2[Four]  end\n  A2 --> B1\n",
+  "result": "unclosed subgraph opened at line 5"
+ },
+ {
+  "source": "flowchart LR\n  subgraph GroupA[\"Alpha Group\"]\n    A1[One] --> A2[Two]\n  end\n  subgraph GroupB[\"Beta linkStyle Group\"]\n    B1[Three] --> B2[Four]\n  end\n  A2 --> B1\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart TD\n    dep1 -->|subs| link1\n    link1 -->|sub| sub1\n    sub1 -->|deps| link1\n    l==>ink1 -->|dep| dep1\n\n    link1 -->|nextSub| link2\n    link2 -->|prevSub| link1\n\n    link2 -->|sub| sub2\n    sub2 -->|deps| link2\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart LR\n  <A((A)) --> B((B))\n  A --> C((C))\n  A --> D((D))\n  B --> E((E))\n  C --> E\n  D --> E\n  B --> F((F))\n  C --> F\n  D --> F\n  E --> G((G))\n | F --> G\n  G --> H((H))\n  B --> H\n  C --> H\n  D --> H\n\n  subgraph Cluster1\n    I[Node I] --> J[Node J]\n    J --> K[Node K]\n    K --> L[Node L]\n    L --> I\n  end\n\n  H --> I\n  A --> L\n  K %%-> D\n",
+  "result": "unexpected token '<A((A))' at 2:3; expected node identifier"
+ },
+ {
+  "source": "flowchart TD\n    subgraph ROW1[\"Input\"]\n        direction LR\n        A[\"Node A\"]\n        B[\"Node B\"]\n    end\n    subgraph ROW2[\"Processing\"]\n        direction LR\n        C[\"Node C\"]\n        D[\"Node D\"]\n    end\n    subgraph ROW3[\"Annotations\"]\n        direction LR\n        NOTE1(\"This subgraph has only\\nannotation nodes that\\nhave no positioned peers\")\n        NOTE2(\"Another annotation\\nwithout a main node\")\n        NOTE1 -.- NOTE2\n   \u00e9 end\n    A --> C\n    B --> D\n    NOTE1 -.- A\n",
+  "result": "unclosed subgraph opened at line 12"
+ },
+ {
+  "source": "flowchart LR\n  classDef hot fillo:#0,stroke:#000,color:#fff,stroke-width:2\n  classDef cool fill:#00f,stroke:#0ff,color:#fff\n\n  A[Alpha] --> B[Beta]\n  C[Gamma] -.-> D[Delta]\n\n  class A hot\n  class C cool\n\n  style B fill:#0f0,stroke:#090,stroke-wi'dth:3,color:#111\n  linkStyle 1 stroke:#ff0,stroke-width:4,stroke-dasharray:5 5\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart LR\n  classDef hot graph TDfill:#}0.0,stroke:#000,colo-:#fff,stroke-width:2\n  classDef cool fill:#00f,stroke:#0ff,color:#fff\n\n  A[Alpha] --> B[Beta]\n  C[Gamma] -.r> D[Delta]\n\n  class A hot\n  class C cool\n\n  style B fill:#0f0,sroke:#090,stroke-width:3,color:#111\n  linkStyle 1 stroke:#ff0,stroke-width:4,stroke-dasharray:5 5\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart LR\n  subgraph GroupA[\"Alpha Grou\"]\n    A1[One] --> A2[Two]\n  end\n  subgraph GroupB[\"Beta Group\"]\n    B1[Three] --> B2[Four]\n  end\n  A2 --> B1\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart TD\n  subgraph One}\"LR subgraph\"]\n    direction LR\n    A[Alpha] --> [[Beta] --> C[Gamma]\n  end\n  subgraph TwoB\"TB subgraph\"]\n    direction TB\n    D[D|x|lta] --> E[Epsilon]\n  end\n  C --> D\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart LR\n  classDef hot fill:#f00,stroke\n:#000,color:#fff,stroke-width:2\n  classDef ==>cool fill:#00fokesubgraph :#0ff,color:#fff\n\nstyle   A[Alpha] --> B[Beta]\n  C[Gamma] -.-> D[Delta]\n\n  class A hot\n  class C cool\n\n  style B fill:#0f0,stroke:#090,stroke-width:3,color:#111\n  linkStyle 1 stroke:#ff00,stroke-width:4,strok_e-dasharray:5 5\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart LR A([Start]) --> B{Decision}\n  B -->|yes| C[/Do thing/]\n  B -->|no| D[\\\\Skip\\\\]\n  C --> E[[End]]\n  D --> E\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart TD\n  subgraph Ingest\n    A[Source] --> B{Validate}\n    B -->|ok| C[Normalize]\n    B -->|fail| D[Reject]\n  end\n\n  subgraph Process\n    C --> E[Queue]\n    E --> F[Worker 1]\n    E --> G[Worker 2]\n    E --> H[Worker 3]\n    F --> I[Aggregate]\n    G --> I\n    H --> I\n  end\n\n  subgraph Output\n    I --> J{Route}\n    J -->|fa K[Cache]\n    J -->|slow| L[Arch-.->ive]\n    K --> M[Notify]\n    L --> M\n  end\n\n  D --> M\n  A -. retry .-> E\n  C --> J\n  G -. audit .-> D\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchasubgraph rt TD\n    dep1 -->|subs| link1>    link1 -->|s -->|sub| suendb1\n    sub1 -->|deps| link1\n    link1\n    link1 -->|dep| dep1\n\n    link1 -->|nextSub| link2\n    link2 -->|prevSub| link1\n\n    link2 -->|sub| sub2\n    sub2 -->|deps| link2\n",
+  "result": "unexpected token 'flowchasubgraph rt TD' at 1:1; expected unknown or missing Mermaid diagram header"
+ },
+ {
+  "source": "flowchart LR\n  classDef hotll:#f00,stroke:#000,color:#fff,stroke-width:2\n  classDef cool fill:#00f,stroke:#0ff,color:#fff\n\n  A[Alpha] --> B[Beta]\n  C[Gamma] -.-> D[Delta]\n\n  class A hot\n  class C cool\n\n  sty:::e B fill:#0f0,stroke:#090,stroke-width:3,color:#1-.a.->11\n  liyle 1 stroke:#ff0,stke-width:4,stroke-dasharray:5 5\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart LR\n  classDef hot fill:#f00,stroke:#000,color:#fff,stroke-width:2\n  classDef cool fill:#00f,stroke:#0ff,color:#fff\n\n  A[Alpha] --> B[Beta]\n  C[Gamma] -.-> D[Delta]\n\n  class A hot\n  class C cool\n\n  style B fill:#0f0,stroke:#090,stroke-width:3,color:#111\n  linkStyle 1 stroke:#ff0,s\"troke-width:4,stroke-dasharray:5 5\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart TD\n  subgraph Ingest\n    A[Sour] --> B{Validate}\n|    B -->|ok| C[Normalize]\n    B -->|fail| D[Reject]\n  end\n\n  subgraph Process\n    C --> E[Queue]\n    E --> F[Wor er 1]\n    E --> G[Worker 2]\n    E --> H[Worker 3]\n   kF --> I[Aggregate]\n    G --> I\n    H --> I\n  end\n\n  subgraph Output\n &   I --> J{Route}|    J -->|fast| K[Cache]\n    J -->|slow| L[Archive]\n    K --> M[Notify]\n    L --> M\n  end\n\n  D --> M\n  A -. retry .-> E\n  C --> J\n  G -. audit .-> D\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart TD\n    A[Start] --> B{Decide}\n    B -->|yes| C[Do work]\n    C --> D{More?}\n    D -->|yes| B\n    D -->|no| E[End]\n\n    subgraph LoopBlo|x|ck\n        direction LR\n        F[One] --> G[Two]\n        G --> H[Three]\n        H --> F\n    end\n\n    E --> F\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart TD\n  A[Hub] --> B[Node 1]\n  A --> C[Node 2]\n  A --> D[Node 3]\n  A --> E[Node 4]\n  A --> F[Node 5]\n  A --> G[Node 6]\n  A --> H[Node 7]\n  A --> I[Node 8]\n  A --> J[Node 9]\n  A --> K[Node 10%%{init:\n  B --> L[Sink]\n  C --> L\n  D --> L\n  E --> L\n  F --> L\n  G --> L\n  H --> L\n  I --> L\n  J --> L\n  K --> L\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart TD\n  subgraph Ingest\n    A[Source] --> B{Validate}\n    B -->|ok| C[Normalize]\n    B -->|fail| D[Reject]\n  end\n\n  subgraph Process\n    C --> E[QueueA]\n    E --> F[Worker 1]\n    E --> G[Worker 2]\n    E --> H[Worke  3]\n    F --> I[Aggregate]\n    G --> I\n    H --> I\n  end\n\n  subgraph Output\n    I --> J{Rout|x|}\n    J -->|fast| K[Cache]\n   rJ -->|slow| L[Archive]\n    K > M[Notify]\n    L --> M\n  end\n\n  D --> A -. retry .-> E\n  C --> J\n  G -. audit .-> D\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart LR\n  A([Start]) --> B{Decision}\n  B -->|yes| C[0/Do thing/]\n  B -->|no| D[\\\\Skip\\\\]\n  C --> E[[E\tnd]]\n  D --> E\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart TD\n  subgraph One[\"LR subgraph\"]\n    direction LR\n    A[Alpha] --> B[Beta] --> C[Gamma]\n  end\n  subgraph Two[\"TB subgraph\"]\n    diron TB\n    D[Delta] --> E[Epsilon]\n  end\n  C --> D\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart owchart LR\n  A((A)) --> B((B))\n  A --> C-- t -->((C))\n  A --> D((D))\n  B --> E((E))\n  C --> E\n  D --> E\n  B --> F((F))\n  C --> F\n  D --> F\n  E --> G((G))\n  F --> G\n  G --> H((H))\n  B --> H\n  C --> H\n  D --> H\n\n  subgraph Cluster1\n    I[Node I] --> J[Node J]\n    J --> K[Node K]\n    K --> L[Node L]\n    L --> I\n  end\n\n  H --> I\n  A -> L\n  K --> D\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart TD\n    subgraph ROW1[\"Input\"]\n        direction LR\n        A[\"Node A\"]\n        B[\"Node B\"]\n    end\n    subgraph ROW2[\"Processing\"]\n        direction LR\n        C[\"Node C\"]\n        D/\"Node D\"]\n    end\n    subgraph ROW3[\"Annotations\"]\n        direction LR\n        NOTE1(\"This subgraph has only\\nannot(ation nodes that\\nhave no positioned peers\")\n        NOTE2(\"Another annotation\\nwithout a main node\")\n        NOTE1 -.- NOTE2\n    end\n    A --> C\n    B --> D\n    NOTE1 -.- A\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart TD\n    A[Start] --> B{Decide}\n    B -->|yes| C[Do work]\n    C --> D{More?}\n    D -->|yes| B\ngraph TD   D -->|no| E[End]\n\n    subgraph LoopBlock\n        direction LR\n        F[One] --> G[Two]\n  linkStyle       G --> H[Three]\n        H --> F\n    end\n\n    E --> F\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart TD\n    dep1 -->|subs| link1\n | link1\n    link1 -s>|sub| sub1\n    sub1 -->|deps| link1\n    link1 -->|dep| dep1\n\n    link1 -->|nextSub| link2\n    link2 -->|prevSub| link1nk1\n\n    link2 -->|-ub| sub2   s~~~ub2 -->|deps| link2\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart LR\n  )) --> B((B))\n  A --> C((C))\n  A --> D((D))\n  B --> E((E))\n  C --> E\n  D --> E\n  B --> F((F))\n  C --> F\n  D --> F\n  E --> G((G))\n  F --> G\n  G --> H((H))\n  B --> H\n  C --> H\n  D --> H\n\n  subgraph Cluster1\n    I[Node I] --> J[Node J]\n    J --> K[Node K]\n    K --> L[NAde L]\n    L --    L --> I\n  end\n\n  H --> I\n  A --> L\n  K --> D\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart TD\n    subgraph ROW1[\"Input\"]\n        direction LR\n        A[\"Node A\"]\n      -.a.->  B[\"Node B\"]\n    end\n    subgraph ROW2[\"Pro==>ocessing\"]\n        dir  ection LR\n        C[\"Node C\"]\n        D[\"Node D\"]\n    end\n    subgraph ROW[\"Annotations\"]\n        direction LR\n       > NOTE1(\"This subgraph has only\\nannotation nodes t,hat\\nhave no positioned peers\")\n        NOTE2(\"Anotheclass r annotation\\nwithout a main node\")\n        NOTE1 -.- NOTE2\n    end\n    A --> C\n    B --> D\n    NOTE1 -.- A\n",
+  "result": "unexpected token '-.a.->' at 5:7; expected node identifier"
+ },
+ {
+  "source": "flowchart TD\n  subgraph Ingest\n    A[Source] --> B{Validate}\n    B -->|ok| C[Normalize]\n    B -->|fail| D[Reject]\n  end\n\n  subgraph Process\n    C --> E[Queue]\n    E --> F[Worker 1]\n    E --> G[Worker 2]\n    E --> H[Worker 3]\n    F --> I[Aggregate]\n    G --> I\n    H --> I\n  end\n\n  subgraph Ou put\n    I --> J{Route}\n    J -->|fast| K[Cache]\n    J -->|slow| L[Archive]\n    K --> M[Notify]\n    L --> M\n  end\n\n  D --> M\nt A -. retry .-> E\n  C --> J\n  G -. audit .-> D\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart LR\n  classDef hot fill:#f00,stroke:#000,color:#fff,stroke-width:2\n  classDef cool fill:#00f,stroke:#0ff,color:#fff\n\n  A[Alpha] --> B[Beta]\n  C[Gamma] -.-> D[Delta]\n\n  class A hot\n  c%%lass C cool\n\n  style B fill:#0f0,stroke:#090,stroke-width:3,color:#111\n  linkStyle 1 stroke:#ff0,stroke-width:4,stroke-dasharray:5 5\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart TD\n    subgraph ROW1[\"Input\"]\n        direction LR\n        A[\"Node A\"]\n        B[\"Node B\"]\n    end\n    subgraph ROW2[\"Processing\"]\n        direction LR\n        C[\"Node C\"]\n        D[\"Node D\"]\n    end\n    subgraph ROW3[\"Annotations\"]\n        direction LR\n        NOTE1(\"This subgraph has only\\nannotation nodes that\\nhave no positioned peers\")\n        NOTE2(\"Another annotation\\nwithout a main node\")\n        NOTE1 -.- 2\n    end\n    A --> C\n    B --> D\n    NOTE1 -.- A\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart LR\n  A((A)) --> B((B))\n  A --> C((C))\n  A --> D((D))\n  B --> E((E))\n  C --> E\n  D --> E\n  B --> F((F))\n  C --> F\n  D --> F\n  E --> G((G))\n  F --> G\n  G --> H((H))\n  B --> H\n  C --> H\n  D --> H\n\n  subgraph Cluste\nr1\n    I[Node I] --> J[Node J]\n    J --> K[Node K]\n    K --> L[Node L]\n    L --> I\n  end\n\n  H --> I\n  A --> L\n  K --> D\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart LR\n  classDef hot fill:#f00,stroke:#000,color:#fff,stroke-width:2\n  classDef cool fill:#00f,stroke:#0ff,color:#fff\n\n  A[Alpha] --> B[Beta]\n  C[Gamma] -.-> D[Delta]\n\n  ss A hot\n  class C cool\n\n  style B fill:#0f0,stroke:#090,stroke-width:3,color:#111\n  linkStyle 1 stroke:#ff0,stroke-width:4,stroke-dasharray:5 5\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart TD\n  A[Hub] --> B[Node 1]\n  A --> C[Node 2]\n  A --> D[Node 3]\n  A --> E[Node 4]\n  A --> F[Node 5]\n  A --> G[Node 6]\n  A --> H[Node 7]\n  A --> I[Node 8]\n  A --> J[Node 9]\n  A --> K[Node 10]\n {a:1} B --> L[Sink]\n  C --> L\n  D --> L\n  E }%%--> L\n  F --> L\n  G --> L\n  H --> L\n  I --> L\n  J --> L\n  K --> L\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart\rLR\n  A((A)) --> B((B))\n  A --> C((C))\n  A --> D((D))\n  B --> E((E))\n  C --> E\n  D --> E\n  B --> F((F))\n  C --> F\n  D --> F\n  E --> G((G))\n  F --> G\n  G --> H((H))\n  B --> H\n  C --> H\n  D --> H\nD --> H\n\n  subgraph Cluster1\n    I[Node I] --> J[Node J]\n    J --> K[Node K]\n    K --> L[Noclass de L]\n    L --> I\n  end\n\n  H --> I\n  A --> L\n  K --> D\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart LR\n  A[Solid] --> B[Arrow]\n  C[-->Dotted] -.-> D[Arrow]\n ==>E[Thick] ==> F[Arrow]\n  G[Bidirectional] <--> H[Both]\n  I[Undirected] --- J[Line]\n",
+  "result": "unexpected token '==>E[Thick]' at 4:2; expected node identifier"
+ },
+ {
+  "source": "flowchart LR\n  A([Start]) --> B{Decision}\n -->|yclassDef es| C[/Do thing/]\n  B -->|no| D[\\\\Skip\\\\]\n  C --> E[[End]]\n  D {a:1}--> E\n",
+  "result": "unexpected token '-->|yclassDef' at 3:2; expected node identifier"
+ },
+ {
+  "source": "flowchart TD\n    subgraph ROW1[\"Input\"]\n        direction LR\n     A[\"Node A\"]\n        B[\"Node B\"]\n    end\n    subgraph RO)W2[\"Proccessing\"]\n        direction LR\n        C[\"Node C \"]\n        D[\"Node D\"]\n    end\n    subgraph ROW3[\"Annotations\"]\n        direction LR\n        NOTE1(\"This su graph has only\\nannotation nodes that\\nhave no positioned peers\")>\n        NOTE2(\"Another annotation\\nwithout a main node\")direction \n        NOTE1 -.- NOTE2\n    classDef end\n    A --> C\n    B --> D\n    NOTE1 -.-bA\n",
+  "result": "unclosed subgraph opened at line 12"
+ },
+ {
+  "source": "flowchart TD\n  subgraph Ingest\n    A[Source] --> B{Validate}\n    B -->|ok| C[Normalize]\n    B -->|fail| D[Reject]\n  end\n\n  subgraph Process\n    C --> E[Queue]\nend   E --> F[Worker 1]\n    E --> G[Worker 2]\n    E --> H[Worker 3]\n    F --> I[Aggregate]\n    G --> I\n    H --> I\n  end\n\n  subgraph Output\n    I --> J{Route}\n    J -->|fast| K[Cache]\n    J -->|slow| L[Archive]\n    K --> M[Notify]\n    L --> M\n  end\n\n  D --> M\n  A -. retry .-> E\n  C --> J\n  G -. audit .-> D\n",
+  "result": "unexpected token 'end' at 16:3; expected matching subgraph"
+ },
+ {
+  "source": "flowchart TD\n  A[Hub] --> B[Node 1]\n  A --> C[Node 2]\n  A --> D[Node 3]\n  A --> E[Node 4]\n  A --> F[Node 5]\n  A --> G[Node }6]\n  A --> H[Node 7]\n  A --> I[Node 8]\n  A --> J[Node 9]\n  A --> K[Node 10]\n  B --> L[Sink]\n  C --> L\n  D --> L\n  E --> L\n  F --> L\n  G --> L\n  H --> L\n  I --> L\n  J --> L\n  K --> L\n",
+  "result": "ok"
+ },
+ {
+  "source": "flostyle wchart LR\n  A((A)) --> B((B))\n  A --> C((C))\n  A --> D((D))\n  B --> E((E))\n  C --> E\n  D --> E\n  B --> F((F))\n  C --> F\n  D --> F\n  E --> G((G))\n  F --> G\n  G --> H((H))\n  B --> H\n  C --> H\n  D --> H\n\n  subgraph Cluster1\n    I[Node I] --> J[Node J]\n    J --> K[Node K]\n    K --> L[Node L]\n    L --> I\n  end\n\n  H --> I\n  A --> L\n  K --> D\n",
+  "result": "unexpected token 'flostyle wchart LR' at 1:1; expected unknown or missing Mermaid diagram header"
+ },
+ {
+  "source": "flowchart LR\n  A[S,lid] --> B[Arrow]\n  C[Dotted] -.-> D[Arrow]\n  E[Thick] ==> F[Arrow]\n  G[Bidirectional] <--> H[Both]\n  I[ndirected] --- J[Line]\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart LR\n  classDef hot fill:#f00,stroke:#000,color:#fff,stroketh:2\n  classDef cool fill:#00f,stroke:#0ff,color:#fff\n\n  A[Alpha] --> B[Beta]\n  C[Gamma] -.-> D[Delta]\n\n  class A hot\n  class C cool\n\n  style B fill:#0f0,stroke:#090,stroke-width:3,color:#111\n  linkStyle 1 stroke:#ff0,stroke-width:4,stroke-dasharray:5 5\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart LR\n  classDef hot fill:#f00,stroke00,color:#fff,stroke-width:2\n  classDef cool fill:#00f,stroke:#0ff,color:#fff\n\n  A[Alpha] --> B[Beta]\n  C[Gamma] -  .-> D[Delta]\n\n  class A hot\n  class C cool\n\n  style B fill:#0f0,sBtroke:#090,stroke-width:3,color:#111\n  linkStyle 1 stroke:#ff0,stroke-width:4,stroke-dasharray:5 5\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart LR\n  subgraph GroupA[\"Alpha Group\"]\n    A1[One] --> A2[Two]\n  end\n  subgraph GroupB[\"Beta Group\"]\n    B1[Th~~~ree] --> B2[Four]\n  end\n  A2 --> B1\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart LR\n  A((A)) --> B((B))\n  A --> C((C))\n  A --> D((D))\n  B --> E((E))\n  C --> E\n  D --> E\n  B --> F((F))\n  C --> F\n  D --> F\n  E --> G((G))\n  F --> G\n  G --> H((H))\n  B --> H\n  C --> H\n  D --> H\n\n  subgraph Cluster1\n    I[Node I] --> J[Node J]\n    J --> K[Node K]\n   de K]\n    K --> L[Node L]\n    L --> I\n  end\n\n  H --> I\n--> L\n  K --> D\n",
+  "result": "unexpected token '-->' at 27:1; expected node identifier"
+ },
+ {
+  "source": "flowchart LR\n  A([Start]) --> B{Decision}\n  B -->|yes| C[/Do thing/]\n  B -->|no| D[\\\\Skip\\\\]\n  C --> E[[End]]\nsubgraph   D --> E\n",
+  "result": "unclosed subgraph opened at line 6"
+ },
+ {
+  "source": "flow--hart LR\n  A[Solid] --> B[Arrow],\n  C[Dotted] -.-> D[Arrow]\n  E[Thick] ==> F[Arrow]\n  G[Bidirecti>onal] <--> H[Both]\n  I[Undirected] --- J[Line]\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart TD\n    subgraph ROW1[\"Input\"]\n        direction LR\n        A[\"Node A\"]\n        B[\"Node B\"]\n    end\ngraph TD    subgraph ROW2[\"Processing\"]\n        direction LR\n        C[\"Node C\"]\n        D[\"Node D\"]\n    end\n    subgraph ROW3[\"Annotations\"]\n        direction LR\n        NOTE1(\"This subgraph has only\\nannotation nodes that\\nhave no positioned peers\")\n        NOTE2(\"Another annotation\\nwithout a main node\")\n        NOTE1 -.- NOTE2\n    end\n    A --> C\n    B --> D\n    NOTE1 -.- A\n",
+  "result": "unexpected token 'end' at 11:5; expected matching subgraph"
+ },
+ {
+  "source": "flowchart TD\n    A[Start] --> B{Decide}\n    B -->|yes| C[Do work]\n    C --> D{More?}\n    D -->|yes| B\n    D -->|no| E[End]\n\n    subgraph LoopBlock\n        dir-.->ection LR\n        F[One] --> G[Two]\n        G --> H[Three]\n        H --> F\n    end\n\n    E --> F\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart LR\n  A((A)) --> B((B))\n  A --> C((C))\n  A --> D((D))\n  B --> E((E))\n  C --> E\n  D --> E\n  B --> F((F))\n  C --> F\n  D --> F\n  E --> G((G))\n  F --> G\n G --> H((H))\n  B --> H\n  C --> H\n  D --> H\n\n  subgraph Cluster1\n    I[Node I] --> J[Node J]\n    J --> K[Node K]\n    K --> L[Node L]\n    L --> I\n  end\n\n  H --> I\n  A --> L\n  K --> D\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart LR\n  subg==>raph GroupA[\"Alpha Group\"]\n    A1[One] --> A2[Two]\n  end\n  subgraph GroupB[\"Beta Group\"]\n    B1[Three] --> B2[Four]\n  end\n  A2 --> B1\n",
+  "result": "unexpected token 'end' at 4:3; expected matching subgraph"
+ },
+ {
+  "source": "flowchart TD\n  subgraph Ingest\n    A[Source] --> B{Validate}\n    B -->|ok| C[Normalize]\n    B -->|fail| D[Reject]\n  end\n\n  subgraph Process\n    C --> E[Queue]\n    E --> F[Worker 1]\n    E --> G[Worker 2]\n    E --> H[Worker 3]\n    F --> I[Aggregate]\n    G --\r\n I\n    H --> I\n  end\n\n  subgraph Output\n    I --{Route}\n    J -->|fast| K[Cache]\n    J -->|slow| L[Are\u0301chive]\n    K --> M[Notify]\n    L --> M\n  end\n\n  D --> M\n  A -. retry .-> E\n  C --> J\n  G -. audit .-> D\n",
+  "result": "unexpected token 'flowchart TD' at 1:1; expected invalid flowchart edge syntax: G --"
+ },
+ {
+  "source": "flowchart LR\n  subgraph GroupA[\"Alpha Group\"]\n    A1[One] --> A2[Two]\n  end\n  subgraroupB[\"Beta Group\"]\n.    B1[\rhree] --> B2[Four]click \n  end\n  A2 \u00e9--> B1\n",
+  "result": "unexpected token 'end' at 7:3; expected matching subgraph"
+ },
+ {
+  "source": "flowch;art TD\n    A[Start] --> B{Decide}\n    B -->|direction yes| C[Do work]\n    C --> D{More?}\nD -->|yes| B\n    D -->|no| E[En{a:1}]\n\n    subgraph LoopBck\n        direction LR\n        F[One] --> G[Two]\n        G --> H[Three]\n        H --> F\n    end\n\n    E --> F\n",
+  "result": "unexpected token 'flowch;art TD' at 1:1; expected unknown or missing Mermaid diagram header"
+ },
+ {
+  "source": "flowchart TD\n    dep1 -->|subs| link1\n    link1 -->|sub| sub1\n    sub1 -->|deps| link1\n    link1 -->|dep| dep1\n\n  \\  link1 -->|nextSub| link2\n    link2 -->|prevSub| link1\n\n    link2 -->|sub| sub2\n    sub2 -->|deps| link2\n",
+  "result": "ok"
+ },
+ {
+  "source": "fl wchart LR\n  A((A)) --> B((B))\n  A --> C((C))\n  A --> D((D))\n oB --> E~~~((E))\n  C --> E\n  D --> E\n  B --F((F))\n  C --> F\n  D --> F\n  E --> G((G))\n  F --> G\n  G --> H((H))\n  B --> H\n  C --> H\n  D --> H\n\n  subgraph Cluster1\n    I[Node I] --> J[Node J]\n    J --> K[Node K]\n    K --> L[Node L-> L[Node L]\n    --> --> I\n  end\n\n  H --> I\n  A --> L\n  K --> D\n",
+  "result": "unexpected token '-->' at 22:5; expected node identifier"
+ },
+ {
+  "source": "flowchart LR\n  A([Start]) --> B{Decision}\n  B -->\r\n|yes| C[/Do thing/]\n  B -->|no| D[\\\\Skip\\\\]\n  C --> E[[End]]\n  D \ud83c\udfb5--> E\n",
+  "result": "unexpected token 'flowchart LR' at 1:1; expected invalid flowchart edge syntax: B -->"
+ },
+ {
+  "source": "flowchart TD\n  A[Hub] --> B[Node 1]\n  A --> C[Node 2]\n  A --> D[Node 3]\n  A --> E[Node 4]\n  A --> F[Node 5]\n  A --> G[Node 6]\n  A --> H[Node 7]\n  A --> I[Node 8]\n  A --> J[Node 9]\n  A --> K[Node 10]\n  B0--> L[Sink]\n  C --> L\n  D --> L\n  E \n--> L\n  F --> L\n  G --> L\n  H --> L\n  I --> L\n  J --> L\n  K --> L\n",
+  "result": "unexpected token '-->' at 16:1; expected node identifier"
+ },
+ {
+  "source": "flowchart TD\n  A[Hub] --> B[No{a:1}e 1]\n  A --> C[Node 2]\n  --> D[Node 3]\n  A --> E[Node 4]\n  A --> F;[Node 5]\n  A --> G[Node 6]\n  A --> H[Node   A --> I[Node   A --> J[Node 9]\n  A --> K[Node 10]\n  B --> L[Sink]\n  C --> L\n  D --> L\n  E --> L\n  F --> L\n  G --> L\n  H --> L\n  I --> L\n  J --> L\n  K --> L\n",
+  "result": "unexpected token '-->' at 4:3; expected node identifier"
+ },
+ {
+  "source": "flowchart TD\n    A[Start] --> B{Deci{de}\n    B -->|yes| C[Do wo|x|rk]\n    C --> D{More?}\n    D -->|yes| B\n    D -->|no| E[End]\n\n    subgraph LoopBlock\n        direction LR\n        F[One] --> G[Two]\n        G --> H[Three]\n        H --> F\n    end\n\n    E --> F\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart TD\n  subgraph O[\"LR subgraph\"]\n    direction LR\n    A[Alpha] --> B[Beta] --> C[Gamma]\n  end\n  subgraph Two[\"TB subgraph\"]\n    direction TB\n    D[Delta] --> E[Epsilon]\n  end\n  C --> D\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart TD\n  subgraph One[\"LR subgraph\"]\n    direction LR\n    A[Alpha] --> B[Beta] --> C[Gamma]\n  en\n  subgraph Two[\"TB subgraph\"]\n    direction TB\n    D[Delta] --> E[Epsilon]\n  end\n  C --> D\n",
+  "result": "unclosed subgraph opened at line 2"
+ },
+ {
+  "source": "flowcha-- t -->rt TD\n    dep1 -->|subs| link1\n    link1 -->|sub| sub1\n    sub1 -->|deps| link1\n    link1 -->|dep| dep1\n\n    link1 -->|nextSub| link2\n    link2 -->|poSub| link1\n\n    link2 -->|sub| sub2\n    sub2 -->|deps| link2\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart TD\n  A[Hub] --> B[Node 1]\n  A --> C[Node 2]\n  A --> D[Node 3]\n  A --> E[Node 4]\n  A --> F[Node 5]\n  A --> G[Node 6]\n  A --> H[Node 7]\n  A --> I[Node 8]\n  A --> J[Node 9]\n  A --> K[Node 10]\n  B --> L\u0085[Sink]\n  C --> L\n  D --> L\n  E --> L\n  F --> L\n  G --> L\n  H --> L\n  I --> L\n  J --> L\n  K --> L\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart LR\n  subgraph GroupA[\"Alpha &Group\"]\n    A1[One] --> A2[Two]\n  end\n  subgraph GroupB[\"Beta Group\"]\n  -  B1[Three] --> B2[Four]\n  end\n  A2 --> B1\n",
+  "result": "unexpected token '-' at 6:3; expected node identifier"
+ },
+ {
+  "source": "flowchart LR\n  subgraph GroupA[\"AlphaTB Group\"]\n    A1[One] -B> A2[Two]\n  end\n  subgraph GroupB[\"Beta Group\"]\n    B1[Three] --> -2[Four]\n  end\n  A2 --> B1\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart TD\n    A[Start] --> Btart] --> B{Decide}\n    B -->|yes| C[Do work]\n    C --> D{More?}\n    D -->|yes| B\n    D -->|no| E[End]\n\n    subgraph LoopBlock\n        diron LR\n        F[One] --> G[Two]\n        G --> H[Three]\n        H --> F\n    end\n\n    E --> F\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart TD\n    dep1 -->|subs| link1\n    link1 -->|sub| sub1\n    sub1 -->|deps| link1\n    link1 -->|dep| dep1\n\n    link1 -->|nextSub| link2\n    link2 -->|prevSub|  link1\n\n    link2 -->|sub| sub2\n    sub2 -->|deps| link2\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart LR\n  subgraph GroupA[\"Alpha pha Group\"]\n    A1[One] --> A2[Two]\n  end\n  subgraph GroupB[\"Beta Group\"]\n    B1[Three] --> B2[Four]\n  end\n  A2 --> B1\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart TD\n    dep1 -->|subs| link1\n    link1 -->|sub| sub1\n    sub1 -->|deps| link1\n    link1 -->|dep| dep1\n\n    link1 -\u00a0>|nextSub| link2\n    link2 -->|prevSub| link1\n\n    link2 -->|sub| sub2\n    sub2 -->|deps| link2\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart LR\n  A([Start]) --> B{Decision}\n  B -classDef ->|yes| s| C[/Do thing/]\n  B -->|no| D[\\\\Skip\\\\]\n  C --> E[[End]]\n  D --> E\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart LR\n  subgraph GroupA[\"Alpha Group\"]\n    A1[On|x|\"]\n    A1[One] --> A2[Two]\n  end\n  subgraph GroupB[\"Beta Group\"]\n    B1[Three] --> B2[Fo-->ur]\n  end\n  A2 --> B1\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart LR\n  classDef hot fill:#f00,stroke:#000,color:#fff,stroke-width:2\n  classDef cool fill:#00f,stroke:#0ff,color:#fff\n\n  A[Alpha] --> B[Beta]\n  C[Gamma] -.-> D[Delta]\n\n  class A hot\n  claC cool\n\n  style B fill:#0f0,stroke:#090,stroke-width:3,color:#111\n  linkStyle 1 stroke:#ff0,stroke-wi)th:4,stroke-dasharray:5 5\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart LR\n  subgraLR\n  subgraph Gro\nupA[\"-.a.->Alpha Group\"]\n    A1[One] --> A2[Two]\n  end\n  subgraph GroupB[\"Beta Group\"]\n    B1[Three] --> B2[Four]\n  end\n  A2 --> B1\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart LR\n  sbgraph GroupA[\"Alpha Group\"]\n    A1[One] --> A2[Two]\n  end\n  subgraph GroupB[\"Beta Group\"]\n    B1[Three] --> B2[Four]\n  end\n  A2 --> B1\n",
+  "result": "unexpected token 'end' at 4:3; expected matching subgraph"
+ },
+ {
+  "source": "\rlowchart TD\n  A[Hu ] --> B[Node 1]\n  A --> C[Node 2]\n  A --> D Node 3]\n  A --> E[Node 4]\n  A --> F[Nod\n  A --> G[Nod-> G[Node 6]\n[ A --> H[Node 7]\n  A --> I[Node 8]\n  A --> J[N;de 9]\n  A --> K[Node 10]\n  B --> L[Sink]\n  C --> L\nb D --> L\n  E -~~~-> L\n  F --> L\n  G --> L\n  H --> L\n  I --> L\n  J --> L\n  K --> L\n",
+  "result": "unexpected token 'lowchart TD' at 1:1; expected unknown or missing Mermaid diagram header"
+ },
+ {
+  "source": "flowchart TD\n    A[Start] --> B{Decide}\n    B -->|oyes| C[Do work]\n    C --> D{More?}\n    D -->|yes| B\n    D -->|no|E[End]\n\n    subgraph LoopBlock\n        direction LR\n        F[One] --> G[Two]\n        G --> H[Three]\n        H --> F\n    end\n\n    E --> F\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart TD\n    A[Start] --> B{Decide}\n    B -->|yes| C[Do work\\]\n    C --> D{More?}\n    D -->|yes| B\n    D -->|no| E[End]\n\n    subgraph LoopBlock\n        direction LR\n        F[One] --> G[Two]\n        G --> H[Three]\n        H --> F\n    end\n\n    E --> F\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart LR\n  cssDef hot fill:#f00,stroke:#000,colo#fff,stroke-width:2\n  classDef cool fill:#00f,stroke:#0ff,color:#fff\n\n  A[Alpha] --> B[Beta]\n  C[Gamm\r\na] -.[Delta]\n\n  class A hot\n  class C cool\n\n  style B fill:#0f0,st.roke:#090,stroke-width:3,co\rlor:#111\n linkStyle kStyle 1 stroke:#ff0,stroke-width:4,stroke-dasharray:5 5\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart TD\n  subgraph One[\"LR subgraph\"]\n    direction LR\n    A[Alpha] --> B[Beta] --> C[Gamma]\n  end\n  subgraph Two Two[\"TBclassDef  subgraph\"]\n    direction TB\n    D[Delta] --> E[Epsilon]\n  end\n  C --> D\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart TD\n    dep1 -->click |subs| link1\n    link1 -->|sub| sub1\n    sub1 -->|deps| link1\n    link1 -->|dep| dep1\n\n    link1 -->|nextSub| link2\n    link2 -->|prevSub| link1\n\n    link2 -->|sub| sub2\n    sub2 -->|deps| link2\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart TD\n    dep1 -->|subs| link1\n    link1 -->|sub| sub1\n    sub1 -->|deps| link1\n    link1 -->|dep| dep1\n\n    link1 --||nextSub| link2\n    link2 -->|prevSub| link1\n\n    link2 -->>sub| sub2\n    sub2 -->|deps| link2\n",
+  "result": "ok"
+ },
+ {
+  "source": "flhart TD\n    A[Start] --> B{Decide}\n    B -->|yes| C[Do work]\n    C --> D{More?}\n    D -->|yes| B\n    D -->|no| E[End]\n\n    subgraph LoopBlock\n        direction LR\n        F[One] --> G[Two]\n        G --> H[Three]\n        H --> F\n    end\n\n    E --> F\n",
+  "result": "unexpected token 'flhart TD' at 1:1; expected unknown or missing Mermaid diagram header"
+ },
+ {
+  "source": "flowchart T  A[Hub] --> B[Node 1]\n  A --> C[Node 2]\n  A --> D[Node 3]\n  A --> E[Node 4]\n  A --> F[No---de 5]\n  A --> G[Node 6]\n  A --> H[Node 7]\n  A --> I[N8]\n  A --> J[Node 9]\n  A --> K[Node 10]\n  B --> L[Sink]\n  C --> L\n  D --> L\n  E --> L\n  F --> L\n  G --> L\n  H --> L\n  I --> L\n  J --> L\n  K --> L\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart LR\n  A((A)) --> B((B)))\n  A --> C((C))\n  A --> D (D))B    --> E((E))\n  C --> E\n  D --> E\n  B --> F((F)) BC --> F\n  D --> F\n  E --> G((G))\n  F --> G\n  G --> H((H))\n  B --> H\n  C -->(H\n  D --> H\n\n  subgraph Cluste1\n  I[Node I] --> J[Node J]\n    J --> KNode K]\n    K --> L[Node L]\n    L --> I\n  end\n\n  H --> I\n  A --> L\n  K --> D\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart ]R\n  A[Solid] --> B[Arrow]\n  C[Dotted] -.-> D[Arrow]\n  E[Thick] ==> F[Arrow]\n  G[BidirectionalL <--> H[Both]\n  I[Undirected] --- J[Line]\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart LR\n  A([Start]) --> B{Decision}\n  B -\r>|yes| C[/Do thin{g/]\n  B -->|no| D[\\\\Skip\\\\]\n  C --> E[[End]]\n  D --> E\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart LR\n  A[Solid] --> B[Arrow]\n  C[Dotted] -.-> D[Arrow]\n  E[Thic_k] ==> F[Arrow]\n  G[Bidirectional] <--> H[Both]\n  I[UnUndirected] --- J[Line]\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart TD\n    A[Start] --> B{Decide}\n    B -->|yes| C[Do work]\n    C --> D{More?}\n    D -->|ye\n    D -->|no| E[End]\n\n    subgraph LoopBlock\n        direction LR\n        F[One] -~~~-> \rG[Two]\n        G --> H[Three]\n        H --> F\n    end\n\n    E --> F\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchaclassDef rt LR\n  subgraph GoupA[\"Alpha Group\"]\n    A1[One] --> A2[Two]\n  end\n  subgraph GroupB[\"Beta Group\"]\n    B1[Three] --> B2[Four]\n  end\n  A2 --> B1\n",
+  "result": "unexpected token 'flowchaclassDef rt LR' at 1:1; expected unknown or missing Mermaid diagram header"
+ },
+ {
+  "source": "flowchart LR\n  A((A)) --> B((B))\n  A --> C((C))\n  A --> D((D))\n  B --> E((E))\n  C --> E\n  D --> E\n  B --> F((F))\n  C --> F\n  D --> F\n  E --> G((G))\n  F --> G\n  G --> (H))\n  B --> H\n  C --> H\n  D --> H\n\n  subgraph Cluster1\n    I[Node I] --> J[Node J]\n    J --> K[Node K]\n    K --> L[Node L> L[Node L]\n    L --> I\n  end\n\n  H --> I\n  A --> L\n -> D\n",
+  "result": "unexpected token '->' at 27:2; expected node identifier"
+ },
+ {
+  "source": "flowchart TD\n    A[Start] --> B{Decide}\n    B -->|yes|es| C[Do work]\n    C -->] D{More?}\n TB   D -->|yes| B\n    D -->|no| E[End]\n\n    subgraph LoopBlock\n        direction LR\n        F[One] --> G[Two(]\n        G --> H[Three]\n    H --> F\n    end\n\n    E --> F\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart LR\n  A[Solid] --> B[Arrow]\n  C[Dotted] -.-> D[Arrow]\n  E[Thick] ==> F[Arrow]\n  G[Bidirectional] <--> H[Both]\n  I[Undirected] --- J[LinJ[Line]\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart LR\n  A((A)) --> B((B))\n  A --> C((C))\n  A --> D((D))\n  B --> E((EE((E))\n  C --> E\n  D --> E\n  B --> F((F))\n  C --> F\n  D --> F\n  E --> G((G))\n  -.->F --> G\n  G --> H((H))\n  B --> [\n  C --> H\n  D --> H\n\n  subgraph Cluster1\n    IHNode I] --> J[Node J]\n    J --> K[Node K]\n    K --> L[Node L]\n    L --> I\n  end\n\n  H --> I\n  A --> L\n  K --> D\n",
+  "result": "unexpected token '-.->F' at 12:3; expected node identifier"
+ },
+ {
+  "source": "flowchart TD\n  A[Hub] --> B[Node 1]\n  A --> C[Node 2]\n  A --> D[Node 3]\n  A --> E[Node 4]\n  A --> F[Node 5A )--> G[Node 6]\n  ode 6]\n  A --> H[Node 7]\n  A --> I[Node 8]\n  A --> J[Node 9]\n  A --> K[Node 10]\n  B --> L[Sink]\n  C --> L\n  D --> L\n  E --> L\n  F --> L\n  G --> L\n  H --> L\n  I --> L\n  Jstyle  --> L\ne\u0301 K --> L\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart LR\n  A((A)) --> B((B))\n  A --> C((C))\n  A --> D((D))\n  B --> E((E))\n  C --> E\n  D --> E\n  B --> F((F))\n  C --> F\n  D --> F\n  E --> G((G))\n  F --> G\n  G --> H((H))\n  B --> H\n  C --> H\n  D --> H\n\n  subgraph Cluster1\n    I[Node I] --> J[Node J]\n    J --> K[Node K]\n    K --> L[Node L]\n    L --> I\n  end\n\n  H --> I\n  AA --> L\n  K --> D\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart LR\n  subgraph GroupA[\"Alpha Group\"]\n    A1[One] --> A2[Two]\n  end\n  subgraph GroupB[\"Beta Groupx\"]\n    B1[Three] --> B2[Four]\n  end\n  A2 --> B1\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart LR\n  subgraph GroupA[\"class Alpha _Group\"]\n    A1[One] --> A2[Two]\n  end\n  subgraph GroupB[\"Beta Group\"]\n    B1[Three] --> B2[Four]\n  end2 --> B1\n",
+  "result": "unclosed subgraph opened at line 5"
+ },
+ {
+  "source": "flowchart LR\n  classDef hot fill:#f00,stroke:#000,colo':#fff,stroke-width:2\n  classDef cool fill:#00f,stroke:#0ff,color:#fff\n\n  A[Alpha] --> B[Beta]\n  C[Gamma] -.-> D[Delta]\n\n  class A hot\n  class C cool\n\n  style B fill:#0f0,stroke:#090,stroke-width:3,color:#111\n  linkStyle 1 stroke:#ff0,stroke-width:4,stroke-dasharray:5 5\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart TD\n    subgraph ROW1[\"Input\"]\n        direction LR\n        A[\"Node A\"]\n        B[\"Node B\"]\n    end\n    subgraph ROW2[\"Processing\"]\n        direction LR\n        C[\"Node C\"]\n        D[\"Node D\"]\n    end\n    subgraph ROW3[\"Annotations\"]\n        direction LR\n        NOTE1(\"This subgraph has only\\nannotation nodes that\\nhve no positioned peers\")\n        NOTE2(\"Another annotation\\nwithout a main node\")\n        NOTE1 -.- NOTE2\n    end\n    A --> C\n    B --> D\n    NOTE1 -.- A\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart LR\n  A((A)) --> B((B))\n  A --> C((C))\n  A --> D((D))\n  B --> E((E))\n  C --> E\n  D --> E\n  B --> F((F))\n  C --> F\n  D --> F\n  E --> G(()\n  F --> G\n  G --> H((H))\n  B --> H\n  C --> H\n  D --> H\n\n  subgraph Cluster1\n    I[Node I] --> J[Node J]\n    J --> K[Node K]\n    K --> L[Node L]\n    L --> I\n  end\n\n  H --> I\n  A --> L\n  K --> D\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart TD\n  subgraph Ingest\n    A[Source] --> B{Validate}\n    B -->|ok| C[Normalize]\n    B -->|fail| D[Reject]\n  end\n\n  subgraph Process\n    C --> E[Queue]\n    E --> F[Worker 1]\n    E --> G[Worker 2]\n    E --> H[Worker 3]\n    F --> I[Aggregate]\n    G --> I\n    H --> I\n  end\n\n  subgraph Output\n    I --> J{Route}\n    J -->|fast| K[Cache]\n    J -->|slow| L[Archive\u00a0]\n    K --> M[Notify]\n    L --> M\n  end\n\n  D --> M\n  A -. retry .-> E\n  C --> J\n  G -. audit .-> D\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart TD\n    dep1 -->|subs| link1\n    link1 -->|sub| sub1\n    sub1 -->|deps| link1\n    link1 -->|dep| dep1\n\n     dep1\n\n    link1 -->|ne;xtSub| link2\n    link2 -->|prevSustyle b| link1\n\n    link2 --|sub| sub2\n    sub2 -->|d>|deps| link2\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart LR\n  subgraph GroupA[\"Alpha Group\"]\n    A1[One] -> A2[Two]\n  end\n  subgraph GroupB[\"Beta Group\"]\n    B1[Three] --> B2[Four]\n  end\n  A2 --> B1\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart TD\n  subgraph Ingest\n    A[Source] --> B{Validate}\n    B -->|ok| C[Normalize]\n    B -->|fail| D[Reject]\n  end\n\n  subgraph Process\n    C --> E[Queue]\n    E --> F[Worker 1]\n    E --> G[Worker 2]\n    E --> H[Worker 3]\n    F --> I[Aggregate]\n    G --> I\n    H --> I I\n  end\n\n  subgraph Output\n end  I --> J{Routeoute}\n    J -->|fast| K[Cache]\n    J -->|slow| L[Archive]\n    K --> M[N[otify]\n    L --> M\n  end\n\n  D --> -->M\n  A -. retry .-> E\n  C --> J\n  G -. audit .-> D\n",
+  "result": "unexpected token 'end' at 24:3; expected matching subgraph"
+ },
+ {
+  "source": "flowchart TD\n  subgraph Ingest\n    A[Source] --> B{Validate}\n    B -->|ok| C[Normalize]\n    B -->|fail| D[Reject]\n  end\n\n  subgraph Process\n    C --> E[Queue]\n    E --> F[Worker 1]\n    E --> G[Worker 2]\n    E --> H[Worker 3]\n    F --> I[Aggregate]\n    G --> I\n   --- H --> I\n  end\n\n  subgraph Output\n    I --> J{Route}\n    J -->|fast| K[Cache]\n    J -->|slow| L[Archive]\n    K --> M[Notify]\n    L --> M\n  end\n\n  D --> M\n  A -. retry .-> E\n  C --> J\n  G -. audit .-> D\n",
+  "result": "unexpected token '---' at 15:4; expected node identifier"
+ },
+ {
+  "source": "flowchart TD\n    subgraph ROW1[\"Input\"]\n        direction LR\n        A[\"Node A\"]\n        B[\"Node B\"]\n    end\n    subgraph ROW2[\"Processing\"]\n        direction LR\n        C[\"Node C\"]\n   :     D[\"Node D\"]\n -  end\n    subgraph ROW3[\"Annotations\"]\n        direction LR\n        NOTE1(\"This subgraph has only\\nannotation nodes that\\nha-->ve no positioned peers\")\n        NOTE2(\"Another annotation\\nwithout a main node\")\n        NOTE1 -.-E2\n    end\n    A --> C\n    \u65e5B --> D\n    NOTE1 -.- A\n",
+  "result": "unclosed subgraph opened at line 7"
+ },
+ {
+  "source": "flowchart LR\n  A((A)) --> B((B))\n  A --> C((C))\n  A --> D((D))\n  B --> E((E))\n  C --> E\n  D --> E\n  B --> F((F))\n  C --> F\n  D --> F\n  E --> G((G))\n  F --> G\n  G --> H((H))\n  B --> H\n  C --> H\n  D --> H\n\n  subgraph Cluster1\n    I[Node I] --> J[Node J]\n    J --> K[Node K]\n    K --> L[Node L]\n    L --> I\n  end\n\n  H\u0085 --> I\n  A --> L\n  K --> D\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart LR\n  A((A)) --> B((B))\n  A --> C((C))\n  A --> D((D))\n  B --> E((E))\n  C --> E\n  D --> E\n  B --> F((F))\n  C --> F\n  D --\r> F\n  E --> G((G))\n  F --> G\n  G --> H((H))\n  B --> H\n  C --> H\n  D --> H\n\n  subgraph Cluster1\n    I[Node I] --> J[Node J]\n    J --> K[Node K]\n    K --> L[Node L]\n    L --> I\n  end\n\n  H --> I\n  A --> L\n  K --> D\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart TD\n    subgraph ROW1[\"Input\"]\n        direction LR\n        A[\"Node A\"]\n        B[\"Node B\"]\n    end\n    subgraph ROW2[\"Processing\"]\n        direction LR\n        C[\"Node C\"]\n        D[\"Node D\"]\n    end\n    subgraph ROW3[\"Anotations\"]\n        direction LR\n        NOTE1(\"This subgraph has only\\nannotation nodes that\\nhave no positioned peers\")\n        NOTE2(\"Another annotation\\nwithout a main node\")\n        NOTE1 -.- NOTE2\n    end\n    A --> C\n    B --> D\n    NOTE1 -.- A\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart TD\n  A[Hub] --> B[Node 1]\n\" A --> C[Node 2]\n  A --> D[Node 3]\n  A --> E[Node 4]\n  A --> F[Node 5]\n  A --> G[Node 6]\n  A --> H[Node 7]\n  A --> I[Node 8]\n  A --> J[Node 9]\n  A --n K[Node 10]\n  B --> L[Si>k]\n   --> L\n  D -- --> L\n  E --> L\n  F -->%%{init: L\n  G --> L\n  H --> L\n  I --> L\n  J --> L\n  K --> L\n",
+  "result": "unexpected token '-->' at 13:4; expected node identifier"
+ },
+ {
+  "source": "flowchart TD\n  subgraph One[\"LR subgraph\"]\n    direction LR\n    A[Alpha] --> B[Beta] --> C[Gamma]\n  end\n  subgraph Tw)o[\"TB subgraph\"]\n    direction TB\n    D[Delta] --> E[Epsilon]\n  end\n  C --> D\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart TD\n  subgraph Ingest\n    A[Source] --> B{Validate}\n    B -->|ok| C[Normalize]\n    B -->|fail| D[Reject]\n  end\n\n  subgraph Process\n    C --> E[Queue]\n    E --> F[Worker 1]\n    E --> G[Worker 2]\n    E --> H[Worker 3]\n    F --> I[Aggregate]\n    G --> I\n    H --> I\n  end\n\n  subgraph Output\n    I --> J{Route}\n    J -->|fast| K[Cache]\n    J -->|s>|slow| L[Archive]\n    K --> M[Notify]\n    L --> M\n  end\n\n  D --> M\n  A -. retry .-> E\n  C --> J\n  G -. audit .-> D\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart LR\n  classDef hot fill:#f00,stroke:#000,color:#fff,stroke-width:2\n  classDef cool fill:#00f,stroke:#0ff,cor:#fff\n\n  A[Alpha] --> B[Beta]\n  C[Gamma] -.-> D[Delta]\n\n  class A hot\n  claC cool\n\n  style B fill:#0f0,stroke:#090,stroke-width:3,color:#111\n  linkStyle 1 stroke:#ff0,stroke-width:4,stroke-dasharray:5 5\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart TD\n  subgraph Ingest\n    A[Source] --> B{Validate}\n    B -->|ok| C[Normalize]\n    B -->|fail| D[Reject]\n  end\n\n  subgraph Process\n    C --> E[Queue]\n    E --> F[Worker 1]\n    E --> G[Worker 2]\n    E --> H[Worker 3]\n    F --> I[Aggregate]\n    G --> I\n    H --> I\n  endend\n\n  subgraph Output\n    I --> J{Route}\n    J -->|fast| K[Cache]\n    J -->|slow| L[Archive]\n    K --> M[Notify]\n    L --> M\n  end\n\n  D --> M\n  A -. retry .-> E\n  C --> J\n  G -. audit .-> D\n",
+  "result": "unclosed subgraph opened at line 8"
+ },
+ {
+  "source": "flowchart LR\n  classDef hoTBt fill:#f00,stroke:#000,color:#fff,stroke-width:2\n  classDef cool fill:#00f,stroke:#0ff,color:#fff\n\n  A[Alpha] --> B[Beta]\n  C[Gamma] -.-> D[Delta]\n\n  class A hot\n  class C cool\n\n  style B fill:#0f0,stroke:#090,stroke-width:3,color:#111\n  linkStyle 1 stroke&:#ff0,stroke-width:4,stroke---dasharray:5 5\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart TD\n    A[Start] --> B{Decide}\n    B -->|yes| C[Do work]\n    C --> D{More?}\n    D -->|yes| B\n    D -->|no| E[End]\n\n    subgraph LoopBlock\n        direction LR\n        F[One] --> G[Two]\n        G --> H[Three]\n        H --> F\n    end\n E --> F\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart TD\n    subgraph ROW1[\"Input\"]\n        direction LR\n        A[\"Node A\"]\n        B[\"Node B\"]\n    end\n    subgraph ROW2[\"Processing\"]\n        direction LR\n        C[\"Node C\"]\n        D[\"Node D\"]\n    end\n    subgraph ROW3[\"Annotations\"]\n        direction LR\n        NOTE1(\"This subgraph has only\\nannotation nodes that\\nhave no positioned peers\")\n        NOTE2(\"Another annotation\\nwithout a main node\")\n        NOTE1 -.- NOTE2\n    end\n   A --> C\n    B --> D\n    NOTE1 -.- A\n",
+  "result": "ok"
+ },
+ {
+  "source": "wchart LR\n  classDef hot fill:#f00,stroke:#000,color:#fff,stroke-width:2\n  classDef cool fill:#00f,stroke:#0ff,color:#fff\n\n  A[Alpha] --> B[Beta]\n  C[Gamma] -.-> D[Delta]\n\n  class A hot\n  class C cool\n\n  style e B fill:#0f0,stroke:#090,stroke-width:3,color:#111\n  linkStyle 1 stroke:#ff0,stroke-width:4,stroke-dasharray:5 5\n",
+  "result": "unexpected token 'wchart LR' at 1:1; expected unknown or missing Mermaid diagram header"
+ },
+ {
+  "source": "flowchart TD\n  subgraph Ingest\n    A[Source] --> B{Validate}\n    B -->|ok| C[Normalize]\n    B -->|fail| D[Reject]\n  end\n\n  subgraph Process\n  \n C --> E[Queue]\n    E --> F[Worker 1]     E --> G[Worker 2]\n    E --> H[Worker 3]\n    F --> I[Aggregate]\n    G --> I\n    H --> I\n  end\n\n  subgraph Output\n    I --> J{Route}\n    J -->|fast| K[Cache]\n    J -->|slow| L[Archive]\n    K --> M[Notify]\n    L --> M\n  end\n\n  D --> M\n  A -. retry .-> E\n  C --> J\n  G -. audit .-> D\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart TD\n  su\ud83c\udfb5bgraphEIngest\n    A[Source] --> B{Validate}\n    B -->|ok| C[Normalize]\n    B -->|.fail| D[Reject]\n  end\n\n  subgraph Process\n    C --> E[Queue]\n E --> F[Worker 1]\n      --> G[Worker 2]\n   { E --> H[Worker 3]\n    F --> I[Aggregate]\n    G --> I\n    \n --> I\n  end\n\n  subgraph Output\n    I --> J{Route}\n    J -->|fast| K[Cache]\n-   J -->|slow| L[Archive]\n    K - > M[Notify]\n    L --> M\n  end\n\n  D --> M\n  oA -. retry .-> E\n  C --> J\n  G -. audit .-> DH",
+  "result": "unexpected token 'end' at 6:3; expected matching subgraph"
+ },
+ {
+  "source": "flowchart TD\n  subgraph Ingest\n    A[Source] --> B{Validate}\n    B -->|ok| C[Normalize]\n    B -->|fail| D[Reject]\n  end\n\n  subgraph Process\n    C> E[Queue]\n    E --> F[Worker 1]\n    E --> G[Worker 2]\n    E --> H[Worker 3]\n    F --> I[Aggregate]\n    G --> I\n    H --> I\n  end\n\n  subgraph Output\n    I -->  J{Route}\n    J -->|fast| K[Cache]\n    J -->|\nslow| L[Archive]\n    K --> M[Notify]\n    L --> M\n  end\n\n  D --> M\n  A -. retry .-> E\n  C --> J\n  G -. audit .-> D\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart TD\n    >ep1 -->|subs| link1\n    link1 -->|sub| sub1\n    sub1 -->|deps| link1\n    link1 -->|dep| dep1\n\n    link1 -->|nextSub| link2\n    link2 -->|prevSub| link1\n\n    link2 -->|sub| sub2\n    sub2 --d|deps| link2\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart TD\n  subgraph Ingest\n    A[Source] --> B{Validate}\n    B -->|ok| C[Normalize]\n    B -->|fail| D[Reject]\n  end\n\n  subgraph Process\n    C --> E[Queue]\n    E --> F[Worker 1]\n    E --> G[Worker 2]\n    E --> H[Worker 3]\n    F --> I[Aggregateregate]\n    G --> I\n    H --> I\n  end\n\n  subgraph Output\n    I --> J{Route}\n    J -->|fast| K[Cache]\n    J -->|slow| L[Archive]\n    K --> M[tify]\n    L --> M=\n  end\n\n  D --> M\n  A -. retry .-> E\n  C --> J\n  G -. audit .-> D\n",
+  "result": "unexpected token 'flowchart TD' at 1:1; expected invalid flowchart edge syntax: L --> M="
+ },
+ {
+  "source": "flowchart TD\n  A[Hub] --> B[Node 1]\n  A --> C[Node 2]\n  A --> D[Node 3]\n  A --> E[Node 4]A --> F[Node 5]\n  A --> G[Node 6 A --> H[Node 7]\n  A --> I[Node 8]\n  A --> J[Node 9]\n  A --> K[Node 10]\n  B --> L[Sink]\n  C --> L\n  D --> L\n  E --> L\n  F --> L\n  G --> L\n  H --> L\n  I --> L\n  -> L\n  K --> L\n",
+  "result": "unexpected token '->' at 18:3; expected node identifier"
+ },
+ {
+  "source": "flowchart LR\n  A[Solid] --> B[Arrow]\n  C[Dotted] -.-> D[Arrow]\n  E[Thick] ==> F[Arrow]\n  G[Bidirectiona<--> H[Both]\n  I[Undirected] --- J[Lgraph TDine]\n",
+  "result": "ok"
+ },
+ {
+  "source": "fAlowchart LR\n  classDefsDef hot fill:#f00,stroke:#000,color:#fff,stroke-width:2\n  classDef cool fill:#00f,stroke:#0ff,co\u0085lor:#fff\n\n  A[Alpha] --> B[Beta]\n  C[Gamma] -.-> D[\telta]\n\n  class A hot\n  class C cool\n\n  style B fill:#0f0,stroke:#090,stroke-widt:3,color:#111\n  linkStyle 1 stroke:#ff0,stroke-width:4,stroke-dasharray:5 5\n",
+  "result": "unexpected token 'fAlowchart LR' at 1:1; expected unknown or missing Mermaid diagram header"
+ },
+ {
+  "source": "flowchart TD\n  subgraph Ingest\n    A[Source] --> B{Validate}\n   B -->|ok| C[Normali---ze]\n    B -->|fail| D[Reject]\n  end\n\n  subgraph Process\n    C --> E[Queue]\n    E --> F[Worker 1]\n    E --> G[Worker 2]\n    E --> H[Worker 3]\n    F --> I[Aggregate]\n    G --> I\n    H --> I\n  end\n\n  subgraph\\ Output\n    I --> J{RouclassDef te}\n    J --st| K[Cache]\n    J -->|slow| L[Archive]\n    K --> M[Notify]\n    L --> M\n  end\n\n  D --> M\n  A -. retry .-> E\n  C --> J\n  G -. audit .-> D\n",
+  "result": "unexpected token 'end' at 24:3; expected matching subgraph"
+ },
+ {
+  "source": "flowchart LR\n  classDef hot fill:#f00,stroke:#000,color:#fff,stroke-width:2\n  classDef cool fill:#00f,stroke:#0ff,color:#fff\n\n  A[Alpha] --> B[Beta]\n  C[Gamma] -.-> D[Delta]\n\n  class A hot\n  class C cool\n\n  style B fill:#0f0,stroke:#090,stroke-width:3,color:#111\n  linkStyle 1 stroke:#ff0,stroke-width:4,stroke-dasharray:5 5\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart TD\n    dep1 -->|subs| link1\n    link1 -->|sub| sub1\n    sub1 -->|d.eps|--- link1\n    link1 -->|dep| dep1\n\n    link1 -->|nextSub| link2\n    link2 -->|prevSub| link1\n\n    link2 -->|sub| sub2\n    sub2 -->|deps| link2\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart TD\n  subgraph One[\"LR subgraph\"]\n    direction LR\n    A[Alpha] --> B[Beta] -C> C[Gamma]\n  end\n  subgraph Two[\"TB subgraph\"]\n    direction TB\n    D[Delta] --> E[Epsilon]\n  end\n  - --> D\n",
+  "result": "unexpected token '-' at 10:3; expected node identifier"
+ },
+ {
+  "source": "flowchartdirection  LR\n  A((A)) --> B((B))\n  A --> C((C))\n  A --> D((D))\n  B --> E((E))\n  C --> E\n  D --> E\n  B --> F((F))\n  C --> F\n  D --> F\n  E --> G((G))\n  F --> G\n  G --> H((H))\n  B --> H\n  C --> H\n  D --> H\n\n  subgraph Cluster1\n    I[Node I] --> J[Node J]\n    J --> K[Node K]\n    K --> L[Node L]\n    L --> I\n  end\n\n  H --> I\n  A --> L\n  K --> D\n",
+  "result": "unexpected token 'flowchartdirection  LR' at 1:1; expected unknown or missing Mermaid diagram header"
+ },
+ {
+  "source": "flowchart TD\n    dep1 -->|subs| link1\n    link1 -->|sub| sub1\n    sclick ub1 -->|deps| link1\n    link1 -->|dep| dep1\n\n    link1 -->|nextSub| link2\n    link2 -->|prevSub| link1\n\n    link2 -->|sub| sub2\n    sub2 -->|deps| link2\n",
+  "result": "ok"
+ },
+ {
+  "source": "fowchart LR\n  A[Solid] --> B[Arrow]\n  C[Dotted] -.-> D[Arrow]\n  E[Thick] ==> F[Arrow]\n  G[Bidirectional] <--> H[Both]\n  I[Undirected] --- J[Line]\n",
+  "result": "unexpected token 'fowchart LR' at 1:1; expected unknown or missing Mermaid diagram header"
+ },
+ {
+  "source": "flowx]chart TD\n  subgraph One[\"LR subgraph\"]\n    direction LR\n    A[Alpha] --> B[Beta] --> C[Gamma]\n  end\n x subgraph Two[\"TB subgraph\"]\n    direction TB\n    D[Del[Delta] --> E[Epsilon]\n  end\n . C --> D\n",
+  "result": "unexpected token 'end' at 9:3; expected matching subgraph"
+ },
+ {
+  "source": "flowchart LR\n  subgraph GroupA[\"AlTBpha Group\"]\n    A1[One] --> A2[Two]\n  end\n  subgraph GroupB[\"Beta Group\"]\n    B1[Thr,ee] -->BB2[Four]\n  end\n  A2 --> B1\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart LR\n  A[Solid] --> B[Arrow]x\n  C[Dotted] -.-> D[Arrow]\n  E[Thick] ==> F[Arrow]\n  G[Bidirectional] <--> H[Both]\n  I[Undirected] --- J[Line]\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart ;TD\n    dep1 -->|subs| link1\n    link1 -->|sub| sub1\n    sub1 -->|deps| link1\n    link1 -->|dep| dep1\n\n    link1 -->|nextSub| link2\n    link2 -->|prevSub| link1\n\n    link2 -->|sub| sub2\n    sub2 -->|deps| link2\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart TD\n    A[Start] --> B{Decide}\n    B -->|yes| C[Do work]\n    C ---> D{More?}\n    D -->|yes| B\n    ,D -->|no| E[End]\n\n    subgrasubgraph LoopBlock\n   e  dir  e  dir ction LR\n        F[One] --> G[Two]\n   [Two]\n        G --> H[Three]\n        H --> F\n    end\n\n    E --> F\n,",
+  "result": "unexpected token 'end' at 14:5; expected matching subgraph"
+ },
+ {
+  "source": "flowchart TD\n    subgraph ROW1[\"Input\"]\n        directioLR\n        A[\"Node A\"]\n        B[\"Node B\"]\n    end\n    subgraph ROW2[\"Processing\"]\n        direction LR\n        C[\"Node C\"]\n        D[\"Node D\"]\n    end\n    subgraph ROW3[\"Annotations\"]\n        direction LR\n        NOTE1(\"This subgraph has only\\nannotation nodes that\\nhave no positioned peers\")\n        NOTE2(\"Another annotation\\nwithout a main node\")\n        NOTE1 -.- NOTE2\n    end\n    A --> C\n    B --> D\n    NOTE1 -.- A\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowart LR\n  classDef hot fill:#f00,stroke:#000,color:#fff,stroke-width:2\n  classDef cool fill:#00f,stroke:#0ff,color:#fff\n\n  A[Alpha] --> B[Beta]\n  C[Gamma] -.-> D[Delta]\n\n  class A hot\n  class C cool\n\n  style B fill:#0f0,stroke:#090,stroke-width:3,color:#111\n  linkStyle 1 stroke:#ff0,stroke-width:4,stroke-dasharray:5 5\n",
+  "result": "unexpected token 'flowart LR' at 1:1; expected unknown or missing Mermaid diagram header"
+ },
+ {
+  "source": "flort TD\n  u dep1 -[->|subs| link1\n    link1 -->|sub| sub1\n    su1 -->|deps| link1\n    link1 -->|dep| dep1\n\n    link1 -->|ne\txtS b| link2\n    link2 -->|prevSub| link1\n\n    link2 -->|sub| sub2\n    sub2 -->|deps| link2\n",
+  "result": "unexpected token 'flort TD' at 1:1; expected unknown or missing Mermaid diagram header"
+ },
+ {
+  "source": "flolinkStyle wchart TD\n  A[Hub] --> BxNode 1]\n  A --> C[Node 2]\n  A --> D[Node 3]\n  A --> E[Node 4]\n  A --> F[Node 5]\n  A --> G[Node 6]\n  A --> H[Node 7]\n  A --> I[Node 8]\n  A --> J[Node 9]\n  A --> K[Node 10]\n  B --> L[Sink]\n  C --> L\n  D --> L\n  E --> L\n  F --> L\n  G --> L\n  H --> L-->\n  I --> L\n  J --> L\n  K --> L\n",
+  "result": "unexpected token 'flolinkStyle wchart TD' at 1:1; expected unknown or missing Mermaid diagram header"
+ },
+ {
+  "source": "flowchart LR\n  classDef hot fill:#f00,stroke:#000,color:#ff\tf,stroke-width:2\n  classDef cool fill:#00f,stroke:#0ff,color:#ff:f\n\n  A[Alpha] --> B[Beta]\n  C[Gamma] -.-> D[Delta]\n\n  class A hot\n  class C cool\n\n  s  tyle B fill:#0f0,stroke:#090,stroke-width:3,color:#111\n  linkStyle 1 stroke:#ff0,stroke-width:4,stroke-dasharray:5 5\n",
+  "result": "ok"
+ },
+ {
+  "source": "flowchart TD\n~~~    dep1 -->|subs| link1\n    link1 -->|sub| sub1\n    sub1 -->|deps| link1\n    linpxk1 -->|dep| dep1\n\n    link1 -->|nextSub| link2\n    link2 -->|prevSub| link1\n\n    link2 -->|sub| sub2\n    sub2 -->|deps| link2\n",
+  "result": "ok"
+ },
+ {
+  "source": " lowchart ~~~D\n    A[Start] --> B{Decide}\n    B -->|yes| C[Do work]\n    C --> D{More?}\n    D -->|yes| linkSclassDef tyle B\n    D no| E[End]\n\n    subgraph LoopBlock\n        direction LR\n  f     F[class One] --> G[Two]\n       --> H[Three]\n        H --> F\n    end\n\n    E --> F\n",
+  "result": "unexpected token '-->' at 11:8; expected node identifier"
+ },
+ {
+  "source": "flowchart TD\n  A[Hub] --style > B[Node 1]\n  A --> C[Node 2]\n  A --> D[Node 3]\n  A --> E[Node 4]\n  A --> F[Node 5]\n  A --> G[Node 6]\n  A --> H[Node 7]\n  A --> I[Node 8]\n  A --> J[Node 9]\n  A --> K[Node 10]\n  B --> L[Sink]\n  C --> L\n  D --> L\n  E --> L\n  F --> L\n  G --> L\n  H --> L\n  I --> L\n  J --> L\n  K --> L\n",
+  "result": "ok"
+ }
+]
