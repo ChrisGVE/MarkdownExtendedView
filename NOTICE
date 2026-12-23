@@ -32,8 +32,10 @@ notices above and the text of the licenses itself.
 The optional product MarkdownExtendedViewMermaidNative also includes software from
 mermaid-rs-renderer (https://github.com/1jehuang/mermaid-rs-renderer): its engine in
 Swift, in Sources/MarkdownExtendedViewMermaidNative/Engine, is a translation of that
-renderer, and the prebuilt library MermaidFFI contains the renderer itself. That
-software is distributed under the following license:
+renderer, and the prebuilt library MermaidFFI contains the renderer itself. The
+Mermaid diagrams used by the tests, in
+Tests/MarkdownExtendedViewMermaidNativeTests/Fixtures, come from its repository as
+well. That software is distributed under the following license:
 
     MIT License
 
