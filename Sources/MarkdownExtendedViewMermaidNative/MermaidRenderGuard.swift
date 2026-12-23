@@ -20,21 +20,20 @@ import Foundation
 /// DoS bounds for the native render path (PRD §4.3 / §5.6 / T7).
 ///
 /// Three layers:
-///   1. **Source-size cap (Swift, pre-FFI):** sources over 256 KB are rejected
-///      immediately, before any FFI call or byte copy.
-///   2. **Node cap (FFI):** the wrapper enforces a 5000-node bound pre-layout
+///   1. **Source-size cap:** sources over 256 KB are rejected immediately, before
+///      any renderer runs.
+///   2. **Node cap:** the renderers enforce a 5000-node bound before the layout
 ///      (`MermaidRenderOptions.maxNodes` default) — the TRUE compute bound; an oversized
-///      diagram returns `ErrTooLarge` → `.renderError`.
-///   3. **Perceived-latency timeout (Swift):** a slow render is ABANDONED after
-///      the deadline and mapped to `.renderError("render timed out")` WITHOUT
-///      relying on any Rust status (Rust has no MVP deadline — §13-D10). The
-///      pinned worker keeps running until Rust returns (honest scope), but the
-///      UI is freed at the deadline.
+///      diagram gives `.renderError`.
+///   3. **Perceived-latency timeout:** a slow render is ABANDONED after the deadline
+///      and mapped to `.renderError("Render timed out.")`, so that the UI is freed. The
+///      Swift engine stops soon after. The prebuilt renderer cannot be interrupted; it
+///      runs to its end in the background, and its result is dropped.
 public enum MermaidRenderGuard {
 
     /// Source-size cap in bytes (256 KB), matching the FFI default
-    /// (`DEFAULT_MAX_SOURCE_BYTES`). The Swift check avoids even copying an
-    /// oversized source across the FFI.
+    /// (`DEFAULT_MAX_SOURCE_BYTES`). Checking here avoids even copying an oversized
+    /// source for the prebuilt renderer.
     public static let maxSourceBytes = 262_144
 
     /// Default perceived-latency deadline. Simulators are slower, so they get a
@@ -47,44 +46,64 @@ public enum MermaidRenderGuard {
         #endif
     }
 
-    /// Render `code` with all three DoS layers applied. Runs the FFI off the
-    /// calling actor and races it against the deadline.
+    /// Render `code` with all three DoS layers applied. Runs the renderer off the
+    /// calling actor and races it against the deadline. Cancelling the calling task
+    /// stops the render like the deadline does.
     public static func render(
         code: String,
         format: MermaidDisplayFormat,
         options: MermaidRenderOptions? = nil,
         timeoutSeconds: Double = defaultTimeoutSeconds
     ) async -> MermaidRenderResult {
-        // Layer 1: source-size cap (no FFI call when exceeded).
+        // Layer 1: source-size cap (nothing runs when exceeded).
         guard code.utf8.count <= maxSourceBytes else {
             return .renderError(message: "Diagram source too large (max 256 KB).")
         }
 
-        // Cache hit avoids re-running Rust entirely (PR7 / MF-5).
+        // Cache hit avoids running a renderer entirely (PR7 / MF-5).
         let key = MermaidCacheKey(source: code, options: options, format: format)
         if let cached = MermaidRenderCache.shared.get(key) {
             return cached
         }
 
-        // Layers 2 + 3: off-actor FFI render (node cap inside) raced against
-        // the perceived-latency deadline. A nil outcome means the deadline
-        // elapsed first (detected structurally — no string match).
+        // Layers 2 + 3: off-actor render (node cap inside) raced against the
+        // perceived-latency deadline. A nil outcome means the deadline elapsed or
+        // the task was cancelled first (detected structurally — no string match).
         let outcome = await withDeadline(seconds: timeoutSeconds) {
-            await Task.detached(priority: .userInitiated) {
+            await detachedValue {
                 MermaidNativeRenderer.render(code: code, format: format, options: options)
-            }.value
+            }
         }
 
-        guard let result = outcome else {
-            // Transient timeout: surface it but NEVER cache it, so a one-off
-            // slow render cannot make a diagram permanently fail for the session.
+        guard case let result?? = outcome else {
+            // Transient: surface it but NEVER cache it, so a one-off slow or
+            // abandoned render cannot make a diagram permanently fail for the session.
             return .renderError(message: "Render timed out.")
         }
         MermaidRenderCache.shared.set(key, result)
         return result
     }
 
-    /// Synchronous cache lookup (no FFI). The view uses this to seed its state
+    /// The value of `work`, which blocks its thread and so runs away from the calling
+    /// actor.
+    ///
+    /// When the calling task is cancelled, this gives `nil` at once, without waiting for
+    /// `work`, and cancels the task that `work` runs in. A value that `work` returns
+    /// after that is dropped, because it can tell of nothing but the cancellation.
+    static func detachedValue<T: Sendable>(_ work: @escaping @Sendable () -> T) async -> T? {
+        let values = AsyncStream<T> { continuation in
+            let task = Task.detached(priority: .userInitiated) {
+                let value = work()
+                if !Task.isCancelled { continuation.yield(value) }
+                continuation.finish()
+            }
+            continuation.onTermination = { _ in task.cancel() }
+        }
+        for await value in values { return value }
+        return nil
+    }
+
+    /// Synchronous cache lookup (nothing is rendered). The view uses this to seed its state
     /// so a repeat of the same source+inputs displays with NO placeholder
     /// transition (T12 sync cache-hit).
     public static func cachedResult(
@@ -96,10 +115,10 @@ public enum MermaidRenderGuard {
     }
 
     /// Run `operation`, returning its value if it finishes within `seconds`,
-    /// else `nil` (the deadline elapsed first). The losing child is cancelled
-    /// (the synchronous FFI render cannot be interrupted and runs to completion
-    /// in the background — honest scope, §4.3). A non-finite or non-positive
-    /// `seconds` is treated as "no deadline" (operation always wins).
+    /// else `nil` (the deadline elapsed first). The losing child is cancelled and
+    /// awaited, so `operation` has to return soon after it is cancelled; see
+    /// `detachedValue`. A non-finite or non-positive `seconds` is treated as "no
+    /// deadline" (operation always wins).
     static func withDeadline<T: Sendable>(
         seconds: Double,
         operation: @escaping @Sendable () async -> T
