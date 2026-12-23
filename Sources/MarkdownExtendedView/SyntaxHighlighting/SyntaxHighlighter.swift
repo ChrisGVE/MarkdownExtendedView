@@ -236,8 +236,7 @@ public struct SyntaxHighlighter: SyntaxHighlighting {
         var hasExponent = false
 
         // Handle hex/octal/binary prefixes
-        if firstChar == "0" && input.count > 1 {
-            let second = input[input.index(after: input.startIndex)]
+        if firstChar == "0", let second = input.dropFirst().first {
             if second == "x" || second == "X" || second == "o" || second == "O" || second == "b" || second == "B" {
                 index = input.index(input.startIndex, offsetBy: 2)
                 while index < input.endIndex {
