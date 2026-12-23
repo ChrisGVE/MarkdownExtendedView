@@ -20,8 +20,22 @@
 /// subgraphs, or of whole components in a diagram without subgraphs.
 enum SubgraphSpacing {
 
-    /// Run all passes, in their order. Other kinds than flowcharts are left alone.
+    /// Run all passes as `applyCleanupPasses` does, and check the result of a diagram with
+    /// subgraphs in a debug build.
+    ///
+    /// The layout of a diagram does without the check, which fails for sources that are
+    /// drawn nevertheless.
     static func applyFlowchartNodeLayoutCleanup(
+        _ graph: Graph, nodes: inout SortedMap<String, NodeLayout>, theme: Theme,
+        config: LayoutConfig
+    ) throws {
+        try applyCleanupPasses(graph, nodes: &nodes, theme: theme, config: config)
+        guard !graph.subgraphs.isEmpty else { return }
+        try debugAssertFlowchartNodeLayoutInvariants(graph, nodes: nodes)
+    }
+
+    /// Run all passes, in their order. Other kinds than flowcharts are left alone.
+    static func applyCleanupPasses(
         _ graph: Graph, nodes: inout SortedMap<String, NodeLayout>, theme: Theme,
         config: LayoutConfig
     ) throws {
@@ -35,7 +49,6 @@ enum SubgraphSpacing {
         try separateSiblingSubgraphs(graph, nodes: &nodes, theme: theme, config: config)
         try alignSingleEntryTopLevelSubgraphs(graph, nodes: &nodes, config: config)
         try alignDisconnectedTopLevelSubgraphs(graph, nodes: &nodes)
-        try debugAssertFlowchartNodeLayoutInvariants(graph, nodes: nodes)
     }
 
     // MARK: Chains

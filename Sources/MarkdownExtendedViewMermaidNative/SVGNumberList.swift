@@ -142,13 +142,13 @@ enum SVGNumberList {
     }
 
     /// Whether two lists of transforms differ in nothing but the zeros at the end of a
-    /// number and the separators.
+    /// number, the sign of a zero and the separators.
     private static func isSame(_ written: String, as value: String) -> Bool {
         func words(_ text: String) -> [String] {
             text.split { isSeparator($0) || $0 == "(" || $0 == ")" }.map { word in
                 guard word.contains("."), !word.contains("e") else { return String(word) }
                 let digits = word.reversed().drop { $0 == "0" }.drop { $0 == "." }
-                return String(digits.reversed())
+                return digits.elementsEqual("0-") ? "0" : String(digits.reversed())
             }
         }
         let isTight = !value.contains("( ") && !value.contains(" (")

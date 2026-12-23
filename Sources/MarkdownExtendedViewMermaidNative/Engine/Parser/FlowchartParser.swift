@@ -40,11 +40,13 @@ struct FlowchartParser {
     ///
     /// - Throws: `MermaidSyntaxError` for a broken arrow or directive;
     ///   `MermaidError.tooLarge` above `maxExpansion`;
-    ///   `MermaidError.internalFailure` where the Rust renderer fails as well.
+    ///   `MermaidError.internalFailure` where the Rust renderer fails as well;
+    ///   `CancellationError` when the task is cancelled.
     static func parse(_ source: ScalarText) throws -> ParsedDiagram {
         let preprocessed = try Preprocessor.trimmedLines(of: source)
         var parser = FlowchartParser()
         for line in preprocessed.lines {
+            try Task.checkCancellation()
             for statement in Preprocessor.statements(in: line) {
                 try parser.read(statement)
             }
