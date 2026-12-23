@@ -29,13 +29,7 @@ enum PathCleanup {
     static func pathHitsNonEndpointNodes(
         _ path: [LayoutPoint], fromId: String, toId: String, nodes: SortedMap<String, NodeLayout>
     ) -> Bool {
-        hitsAny(path, NodeBoxes(nodes).others(fromId: fromId, toId: toId))
-    }
-
-    static func hitsAny(_ path: [LayoutPoint], _ boxes: [LayoutRect]) -> Bool {
-        Routing.PathSegments(path).contains { segment in
-            boxes.contains { Routing.segmentIntersectsRect(from: segment.start, to: segment.end, $0) }
-        }
+        NodeBoxes(nodes).others(fromId: fromId, toId: toId).areHit(by: path)
     }
 
     /// The four ways around a rectangle from `start` to `end`, each along three of
@@ -65,7 +59,9 @@ enum PathCleanup {
         guard index + 1 < points.count else { return nil }
         let a = points[index]
         let b = points[index + 1]
-        var bumped = Array(points[...index])
+        var bumped: [LayoutPoint] = []
+        bumped.reserveCapacity(points.count + 2)
+        bumped += points[...index]
         if abs(a.y - b.y) < 1e-3 {
             bumped += [LayoutPoint(x: a.x, y: a.y + delta), LayoutPoint(x: b.x, y: a.y + delta)]
         } else if abs(a.x - b.x) < 1e-3 {
@@ -73,7 +69,8 @@ enum PathCleanup {
         } else {
             return nil
         }
-        return Routing.compressPath(bumped + points[(index + 1)...])
+        bumped += points[(index + 1)...]
+        return Routing.compressPath(bumped)
     }
 
     /// The sides of a rectangle.
@@ -82,54 +79,5 @@ enum PathCleanup {
         var right: Float
         var top: Float
         var bottom: Float
-    }
-
-    /// The boxes of the visible nodes, read once from the layout for a whole pass.
-    struct NodeBoxes: Sendable {
-        private let boxes: [(id: String, box: LayoutRect)]
-
-        init(_ nodes: SortedMap<String, NodeLayout>) {
-            boxes = nodes.compactMap { _, node in
-                node.hidden || node.anchorSubgraph != nil ? nil : (node.id, Routing.box(of: node))
-            }
-        }
-
-        /// The boxes of all nodes but the two given, in node order.
-        func others(fromId: String, toId: String) -> [LayoutRect] {
-            boxes.compactMap { $0.id == fromId || $0.id == toId ? nil : $0.box }
-        }
-
-        /// The smallest rectangle around all nodes, moved outwards by `pad`.
-        func perimeter(pad: Float) -> Perimeter {
-            var result = Perimeter(
-                left: .greatestFiniteMagnitude, right: -.greatestFiniteMagnitude,
-                top: .greatestFiniteMagnitude, bottom: -.greatestFiniteMagnitude
-            )
-            for (_, box) in boxes {
-                result.left = Float.minimum(result.left, box.x)
-                result.right = Float.maximum(result.right, box.x + box.width)
-                result.top = Float.minimum(result.top, box.y)
-                result.bottom = Float.maximum(result.bottom, box.y + box.height)
-            }
-            result.left -= pad
-            result.right += pad
-            result.top -= pad
-            result.bottom += pad
-            return result
-        }
-    }
-
-    /// A path with its conflicts with other paths.
-    struct MeasuredPath {
-        var points: [LayoutPoint]
-        var crossings: Int
-        var overlap: Float
-        var length: Float
-
-        init(_ points: [LayoutPoint], among others: [Routing.Segment]) {
-            self.points = points
-            (crossings, overlap) = Routing.edgeCrossings(of: points, withExisting: others)
-            length = Routing.pathLength(points)
-        }
     }
 }

@@ -25,12 +25,12 @@ extension LabelPlacement {
         }
         for index in labels.boxes.indices {
             guard let (box, center) = labels.placed(index), let rect = rects[index],
-                pathIntersectsRect(labels.paths[index], rect)
+                pathIntersectsRect(labels.paths[index].points, rect)
             else { continue }
             try Task.checkCancellation()
             let textBox = box.withoutPadding
             guard let nudged = nudgedCenter(
-                of: textBox, from: center, path: labels.paths[index], bounds: bounds,
+                of: textBox, from: center, path: labels.paths[index].points, bounds: bounds,
                 overlap: { rect in
                     var overlap: Float = 0
                     for (other, otherRect) in rects.enumerated() where other != index {

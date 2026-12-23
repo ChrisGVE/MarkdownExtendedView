@@ -52,16 +52,14 @@ extension LabelPlacement {
     private static func refineConflictedLabels(
         _ entries: inout [FlowchartCenterLabelEntry], around obstacles: CenterLabelObstacles
     ) throws -> Bool {
-        var rects = entries.map(\.currentObstacleRect)
+        var rects = RectIndex(entries.map(\.currentObstacleRect))
         var moved = false
         for index in conflictOrder(of: rects, nodes: obstacles.nodes) {
             try Task.checkCancellation()
-            var others = rects
-            others.remove(at: index)
-            let center = refinedCenter(of: entries[index], others: others, around: obstacles)
+            let center = refinedCenter(of: entries[index], at: index, among: rects, around: obstacles)
             if !isAlmostSamePlace(center, entries[index].currentCenter) {
                 entries[index].currentCenter = center
-                rects[index] = entries[index].currentObstacleRect
+                rects.replace(at: index, with: entries[index].currentObstacleRect)
                 moved = true
             }
         }
@@ -69,16 +67,16 @@ extension LabelPlacement {
     }
 
     /// The labels that overlap another label or a node, the worst ones first.
-    private static func conflictOrder(of rects: [LayoutRect], nodes: [LayoutRect]) -> [Int] {
+    private static func conflictOrder(of rects: RectIndex, nodes: RectIndex) -> [Int] {
         var conflicts: [(index: Int, score: Float)] = []
-        for (index, rect) in rects.enumerated() {
+        for (index, rect) in rects.rects.enumerated() {
             var score: Float = 0
-            for (other, otherRect) in rects.enumerated() where other != index {
-                let overlap = overlapArea(rect, otherRect)
+            rects.forEach(near: rect) { other in
+                let overlap = other == index ? 0 : overlapArea(rect, rects.rects[other])
                 if overlap > 0 { score += overlap + 1 }
             }
-            for node in nodes {
-                let overlap = overlapArea(rect, node)
+            nodes.forEach(near: rect) { node in
+                let overlap = overlapArea(rect, nodes.rects[node])
                 if overlap > 0 { score += overlap * 1.6 + 1 }
             }
             if score > 0 { conflicts.append((index, score)) }
@@ -96,19 +94,20 @@ extension LabelPlacement {
         var noOverlap = false
     }
 
-    /// The cheapest place for the label of `entry`. Limits are given up one after the
-    /// other when no candidate respects them.
+    /// The cheapest place for the label of `entry`, the one at `index` in `rects`. Limits
+    /// are given up one after the other when no candidate respects them.
     private static func refinedCenter(
-        of entry: FlowchartCenterLabelEntry, others: [LayoutRect],
+        of entry: FlowchartCenterLabelEntry, at index: Int, among rects: RectIndex,
         around obstacles: CenterLabelObstacles
     ) -> LayoutPoint {
-        func cost(at center: LayoutPoint) -> LabelCost {
+        func cost(at center: LayoutPoint, limit: CostLimit) -> LabelCost {
             flowchartCenterLabelRefineCost(
-                entry, at: center, others: others, nodes: obstacles.nodes, edges: obstacles.edges
+                entry, at: center, others: rects, ignoring: index, nodes: obstacles.nodes,
+                edges: obstacles.edges, limit: limit
             )
         }
         var best = entry.currentCenter
-        var bestCost = cost(at: best)
+        var bestCost = cost(at: best, limit: .none)
         let ladder = [
             PlaceLimits(gap: true, centerBand: true),
             PlaceLimits(gap: true, centerBand: false),
@@ -121,7 +120,7 @@ extension LabelPlacement {
                 if limits.centerBand && !isInCenterBand(candidate, entry) { continue }
                 if limits.gap && !isAtAllowedGap(candidate, entry) { continue }
                 considered = true
-                let candidateCost = cost(at: candidate)
+                let candidateCost = cost(at: candidate, limit: CostLimit(best: bestCost.primary))
                 if candidateCost.isBetter(than: bestCost) {
                     bestCost = candidateCost
                     best = candidate
@@ -133,14 +132,14 @@ extension LabelPlacement {
     }
 
     static func isInCenterBand(_ center: LayoutPoint, _ entry: FlowchartCenterLabelEntry) -> Bool {
-        let distance = pointPolylineDistance(center, entry.path)
+        let distance = entry.path.distance(to: center)
         let band = flowchartPoseCenterBand(entry.path, center, entry.box)
         return !(distance.isFinite && distance > band.hardMax)
     }
 
     static func isAtAllowedGap(_ center: LayoutPoint, _ entry: FlowchartCenterLabelEntry) -> Bool {
         flowchartOwnGapAllowed(
-            polylineRectDistance(entry.path, entry.box.rect(at: center)),
+            entry.path.distance(to: entry.box.rect(at: center)),
             maxGap: OwnEdgeGap.hardMaxFlowchart
         )
     }

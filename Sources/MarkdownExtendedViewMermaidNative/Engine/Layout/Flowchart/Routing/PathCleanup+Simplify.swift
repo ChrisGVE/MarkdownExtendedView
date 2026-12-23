@@ -90,39 +90,46 @@ extension PathCleanup {
     ) throws {
         guard graph.edges.count >= 2 else { return }
         let boxes = NodeBoxes(nodes)
+        var others = SegmentIndex()
+        var ranges: [Range<Int>] = []
+        for path in routedPoints {
+            let start = others.endIndex
+            others.append(path)
+            ranges.append(start..<others.endIndex)
+        }
         for (index, edge) in zip(routedPoints.indices, graph.edges) {
             try Task.checkCancellation()
             let points = routedPoints[index]
             guard Routing.pathBendCount(points) >= 4, let from = nodes[edge.from], let to = nodes[edge.to]
             else { continue }
-            var others: [Routing.Segment] = []
-            for (otherIndex, path) in routedPoints.enumerated() where otherIndex != index {
-                others.append(contentsOf: Routing.PathSegments(path))
-            }
             let candidates = detourRectangleCandidates(points)
                 + shoulderCandidates(points)
                 + spineCandidates(points, from: from, to: to)
+            others.remove(ranges[index])
             let simplified = simplestPath(
                 candidates, insteadOf: points, among: others,
                 obstacles: boxes.others(fromId: edge.from, toId: edge.to)
             )
             if let simplified { routedPoints[index] = simplified }
+            // A simpler path has fewer segments, so it needs no more than the old numbers.
+            others.insert(routedPoints[index], at: ranges[index].lowerBound)
         }
     }
 
     /// The candidate with the fewest bends that crosses and overlaps `others` no more
     /// than `points` does, or `nil` when none is simpler.
     private static func simplestPath(
-        _ candidates: [[LayoutPoint]], insteadOf points: [LayoutPoint], among others: [Routing.Segment],
-        obstacles: [LayoutRect]
+        _ candidates: [[LayoutPoint]], insteadOf points: [LayoutPoint], among others: SegmentIndex,
+        obstacles: Obstacles
     ) -> [LayoutPoint]? {
-        let baseline = MeasuredPath(points, among: others)
-        var best = baseline
+        let meter = ConflictMeter(for: points, among: others)
+        guard var best = meter.measure(points, among: others) else { return nil }
         var bestBends = Routing.pathBendCount(points)
         for candidate in candidates where candidate.count < points.count {
             let bends = Routing.pathBendCount(candidate)
-            if bends >= bestBends || hitsAny(candidate, obstacles) { continue }
-            let measured = MeasuredPath(candidate, among: others)
+            guard bends < bestBends, !obstacles.areHit(by: candidate),
+                  let measured = meter.measure(candidate, among: others, maxCrossings: best.crossings)
+            else { continue }
             if measured.crossings < best.crossings
                 || (measured.crossings == best.crossings && measured.overlap <= best.overlap + 0.05) {
                 best = measured

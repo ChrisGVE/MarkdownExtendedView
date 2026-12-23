@@ -32,6 +32,26 @@ extension LabelPlacement {
         }
     }
 
+    /// Tells while a cost is summed up whether it is already too high.
+    ///
+    /// All parts of a cost are positive or 0, so a sum never decreases, not even through
+    /// rounding: what holds for a first part of it, or with some parts left out, holds
+    /// for the whole.
+    struct CostLimit {
+        /// The primary cost that has to be beaten.
+        let best: Float
+        /// What will be added to the primary cost at the end.
+        var surcharge: Float = 0
+
+        static let none = CostLimit(best: .infinity)
+
+        /// Whether no primary cost from `partial` upwards can be better than `best`, whatever
+        /// the secondary cost.
+        func isExceeded(by partial: Float) -> Bool {
+            partial + surcharge - best > 1e-6
+        }
+    }
+
     /// How much the labels of a diagram cover each other.
     struct CenterLabelOverlapScore: Equatable {
         /// Number of overlapping pairs.

@@ -37,7 +37,7 @@ extension LabelPlacement {
     /// The band for a label at `center`. It lies farther out where the label sticks out
     /// more across the nearest segment, as a wide label does beside a vertical one.
     static func flowchartPoseCenterBand(
-        _ path: [LayoutPoint], _ center: LayoutPoint, _ box: LabelBox
+        _ path: PathOutline, _ center: LayoutPoint, _ box: LabelBox
     ) -> CenterBand {
         let base = flowchartCenterDistanceLimits(box)
         let softDelta = Float.maximum(base.softMax - base.target, 0)
@@ -48,9 +48,9 @@ extension LabelPlacement {
     }
 
     private static func flowchartPoseCenterTarget(
-        _ path: [LayoutPoint], _ center: LayoutPoint, _ box: LabelBox
+        _ path: PathOutline, _ center: LayoutPoint, _ box: LabelBox
     ) -> Float? {
-        guard let tangent = edgeNearestSegmentTangent(path, center) else { return nil }
+        guard let tangent = path.nearestTangent(to: center) else { return nil }
         let extent = box.extent(alongX: -tangent.y, y: tangent.x)
         let bonus = Float.maximum(extent - box.halfHeight, 0) * 0.45
         return edgeTargetDistance(kind: .flowchart, box: box) + bonus

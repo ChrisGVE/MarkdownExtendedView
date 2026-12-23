@@ -54,7 +54,7 @@ extension LabelPlacement {
     static func edgeEndpointLabelPositionWithAvoid(
         of box: LabelBox, atStart: Bool, offset: Float, in context: LabelPenaltyContext
     ) -> LayoutPoint? {
-        guard let end = PathEnd(context.ownPath, atStart: atStart) else { return nil }
+        guard let end = PathEnd(context.ownPath.points, atStart: atStart) else { return nil }
         let steps = EndpointLabelSteps.steps(for: context.kind)
         let anchorX = end.point.x + end.directionX * offset * steps.anchorDistance
         let anchorY = end.point.y + end.directionY * offset * steps.anchorDistance

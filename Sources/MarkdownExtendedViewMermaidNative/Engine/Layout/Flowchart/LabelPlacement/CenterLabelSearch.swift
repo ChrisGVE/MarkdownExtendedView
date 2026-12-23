@@ -21,7 +21,7 @@ extension LabelPlacement {
         _ labels: inout CenterLabels, locked: [Bool], around obstacles: CenterLabelObstacles,
         fontSize: Float, bundleFractions: [Float?]
     ) throws {
-        var occupied = ObstacleGrid(obstacles.nodes)
+        var occupied = ObstacleGrid(obstacles.nodes.rects)
         for index in labels.boxes.indices where locked[index] {
             guard let (box, center) = labels.placed(index) else { continue }
             occupied.append(box.obstacleRect(at: center, kind: obstacles.kind))
@@ -52,7 +52,7 @@ extension LabelPlacement {
             guard let box = labels.boxes[index], !locked[index] else { return nil }
             return Item(
                 index: index, isSeeded: labels.centers[index] != nil,
-                area: box.width * box.height, length: polylinePathLength(labels.paths[index])
+                area: box.width * box.height, length: labels.paths[index].length
             )
         }
         return items.sorted { a, b in
@@ -69,7 +69,7 @@ extension LabelPlacement {
         seededAt seed: LayoutPoint?, bundleFraction: Float?
     ) -> LayoutPoint {
         let anchors = searchAnchors(
-            on: context.ownPath, near: seed, bundleFraction: bundleFraction,
+            on: context.ownPath.points, near: seed, bundleFraction: bundleFraction,
             terminalSegments: context.kind == .flowchart
         )
         let steps = CenterLabelSteps.steps(for: context.kind)
@@ -172,18 +172,22 @@ extension LabelPlacement {
         ) -> Bool {
             let center = box.clamped(position, to: context.bounds)
             let rect = box.rect(at: center)
+            let gap = context.ownPath.distance(to: rect)
             if limitGap {
-                let gap = polylineRectDistance(context.ownPath, rect)
                 if context.kind == .flowchart {
                     if !flowchartOwnGapAllowed(gap, maxGap: maxOwnGap) { return false }
                 } else if gap.isFinite && gap > maxOwnGap {
                     return false
                 }
             }
-            var cost = labelPenalties(
-                rect, anchorX: anchor.x, anchorY: anchor.y, box: box, in: context
+            let limit = CostLimit(best: bestCost.primary, surcharge: bias)
+            let penalty = labelPenalty(rect, gap: gap, box: box, in: context, limit: limit)
+            if limit.isExceeded(by: penalty) { return true }
+            var cost = LabelCost(
+                primary: penalty,
+                secondary: anchorDistance(of: rect, anchorX: anchor.x, anchorY: anchor.y, box: box)
             )
-            let distance = pointPolylineDistance(center, context.ownPath)
+            let distance = context.ownPath.distance(to: center)
             let weight = edgeDistanceWeight(kind: context.kind, overlapPressure: cost.primary)
             let distancePenalty =
                 (Float.maximum(distance - edgeTarget, 0) / edgeTarget) * weight

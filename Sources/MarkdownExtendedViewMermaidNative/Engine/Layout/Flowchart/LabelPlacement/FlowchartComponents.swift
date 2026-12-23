@@ -39,13 +39,15 @@ extension LabelPlacement {
     static func applyFlowchartComponentAssignment(
         _ entries: inout [FlowchartCenterLabelEntry], around obstacles: CenterLabelObstacles
     ) throws {
-        let table = try entries.map { entry in
+        let components = flowchartEntryComponents(entries)
+            .filter { $0.count <= LabelBeamSearch.maxComponentSize }
+        var table = [[FlowchartCenterCandidate]](repeating: [], count: entries.count)
+        for index in components.joined() {
             try Task.checkCancellation()
-            return buildFlowchartCandidateSet(for: entry, around: obstacles)
+            table[index] = buildFlowchartCandidateSet(for: entries[index], around: obstacles)
         }
         var search = LabelBeamSearch()
-        for component in flowchartEntryComponents(entries)
-        where component.count <= LabelBeamSearch.maxComponentSize {
+        for component in components {
             let assignment = try search.solve(
                 component, candidates: table, entries: entries, enforceCenterBand: true
             ) ?? search.solve(
@@ -61,10 +63,10 @@ extension LabelPlacement {
     private static func buildFlowchartCandidateSet(
         for entry: FlowchartCenterLabelEntry, around obstacles: CenterLabelObstacles
     ) -> [FlowchartCenterCandidate] {
-        var centers = CandidateCenters(box: entry.box, bounds: nil, centers: entry.candidates)
-        centers.add(entry.currentCenter)
-        centers.add(entry.initialCenter)
-        let scored = centers.centers.compactMap { center in
+        let centers = CandidateCenters.extend(
+            entry.candidates, by: [entry.currentCenter, entry.initialCenter]
+        )
+        let scored = centers.compactMap { center in
             flowchartCandidate(for: entry, at: center, around: obstacles)
         }
         // No two centres are the same, so the order is fully determined.
@@ -85,13 +87,13 @@ extension LabelPlacement {
         for entry: FlowchartCenterLabelEntry, at center: LayoutPoint,
         around obstacles: CenterLabelObstacles
     ) -> FlowchartCenterCandidate? {
-        let ownGap = polylineRectDistance(entry.path, entry.box.rect(at: center))
+        let ownGap = entry.path.distance(to: entry.box.rect(at: center))
         if ownGap.isFinite && ownGap > OwnEdgeGap.hardMaxFlowchart + 4 { return nil }
-        let distance = pointPolylineDistance(center, entry.path)
+        let distance = entry.path.distance(to: center)
         let band = flowchartPoseCenterBand(entry.path, center, entry.box)
         let rect = entry.box.obstacleRect(at: center, kind: .flowchart)
         let nodeOverlap = overlapStats(rect, obstacles.nodes, threshold: labelOverlapWideThreshold)
-        let pose = edgeRelativePose(entry.path, center) ?? PathPose(along: 0.5, signedDistance: 0)
+        let pose = entry.path.pose(of: center) ?? PathPose(along: 0.5, signedDistance: 0)
 
         var cost = flowchartCenterLabelRefineCost(
             entry, at: center, others: [], nodes: obstacles.nodes, edges: obstacles.edges
@@ -123,10 +125,12 @@ extension LabelPlacement {
     private static func flowchartEntryComponents(
         _ entries: [FlowchartCenterLabelEntry]
     ) -> [[Int]] {
-        let rects = entries.map(\.currentObstacleRect)
+        let index = RectIndex(entries.map(\.currentObstacleRect))
+        let rects = index.rects
         var neighbors = [[Int]](repeating: [], count: rects.count)
         for first in rects.indices {
-            for second in rects.indices.dropFirst(first + 1) {
+            index.forEach(near: rects[first], within: 24) { second in
+                guard second > first else { return }
                 let overlaps =
                     overlapArea(rects[first], rects[second]) > labelOverlapWideThreshold
                 if overlaps || rectGap(rects[first], rects[second]) <= 24 {
