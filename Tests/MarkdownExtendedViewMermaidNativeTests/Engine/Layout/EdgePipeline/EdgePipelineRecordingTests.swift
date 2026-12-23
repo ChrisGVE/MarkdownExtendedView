@@ -87,7 +87,6 @@ private struct PipelineComparison {
         apply(scene.final, to: &expected)
         XCTAssertEqual(routing.paths, expected, "\(scene.name), final")
         XCTAssertEqual(routing.labels.anchors, anchors(scene.final), "\(scene.name), final")
-        comparePlan(FlowchartLayoutPlan.fromCurrentPipeline(routing, lanes: lanes), ports: ports)
         try compareEdges(PostRoute.buildEdgeLayouts(
             input, routedPoints: routing.paths, labelAnchors: routing.labels.anchors
         ))
@@ -132,28 +131,6 @@ private struct PipelineComparison {
                 )
             }
         }
-    }
-
-    private func comparePlan(_ plan: FlowchartLayoutPlan, ports: [EdgePortInfo]) {
-        guard let expected = scene.plan else { return }
-        XCTAssertEqual(plan.isConsistent, expected.isConsistent, scene.name)
-        XCTAssertEqual(plan.ports, expected.ports.map { port in
-            FlowchartLayoutPlan.Port(
-                edgeIndex: port.edge, from: port.from, to: port.to, info: ports[port.edge],
-                startPoint: EdgePipelineRecordings.point(port.start),
-                endPoint: EdgePipelineRecordings.point(port.end), stubLength: port.stub
-            )
-        }, scene.name)
-        XCTAssertEqual(plan.bundles.map { [$0.key.first, $0.key.second] }, expected.bundles.map(\.key), scene.name)
-        XCTAssertEqual(plan.bundles.map { bundle in
-            bundle.lanes.map { lane in
-                [Float(lane.edgeIndex), Float(lane.laneIndex), Float(lane.laneCount), lane.baseOffset,
-                 lane.crossEdgeOffset, lane.effectiveOffset]
-            }
-        }, expected.bundles.map(\.lanes), scene.name)
-        XCTAssertEqual(
-            plan.routes.map { ["\($0.approachStart)", "\($0.approachEnd)"] }, expected.approaches, scene.name
-        )
     }
 
     /// Compare the edges of the finished layout.

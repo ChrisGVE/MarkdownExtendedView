@@ -157,28 +157,6 @@ struct RecordedPipeline: Decodable {
         var anchors: [[Float]?]?
     }
 
-    struct Plan: Decodable {
-        struct Port: Decodable {
-            var edge: Int
-            var from: String
-            var to: String
-            var start: [Float]
-            var end: [Float]
-            var stub: Float
-        }
-
-        struct Bundle: Decodable {
-            var key: [String]
-            /// Edge, lane, number of lanes, offset of the lane, cross offset, sum.
-            var lanes: [[Float]]
-        }
-
-        var isConsistent: Bool
-        var ports: [Port]
-        var bundles: [Bundle]
-        var approaches: [[String]]
-    }
-
     var name: String
     var kind: String
     var direction: String
@@ -208,8 +186,6 @@ struct RecordedPipeline: Decodable {
     var routed: Paths
     var cleaned: Paths
     var final: Paths
-    /// Recorded for flowcharts only.
-    var plan: Plan?
     var edgeStylesResolved: [Style]
 }
 

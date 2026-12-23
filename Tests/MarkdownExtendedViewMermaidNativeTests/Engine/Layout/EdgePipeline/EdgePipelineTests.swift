@@ -99,21 +99,18 @@ final class EdgePipelineTests: XCTestCase {
         XCTAssertEqual(lanes.crossEdgeOffsets, [0, 0, 0])
     }
 
-    func testPlanGroupsParallelEdgesIntoBundleLanes() throws {
+    func testParallelEdgesGetLanesOfTheirOwn() throws {
         let input = input([edge("A", "B"), edge("A", "B")], nodes: [node("A"), node("B", x: 160)])
         let ends = try EdgeEnds.resolve(input)
         let lanes = try EdgeLaneAssignments.planEdgeLanes(graph: input.graph, ends: ends, config: input.config)
         let ports = [-8, 8].map { (offset: Float) in
             EdgePortInfo(startSide: .right, endSide: .left, startOffset: offset, endOffset: offset)
         }
-        let routing = try EdgeRouting(input, ends: ends, ports: ports, lanes: lanes)
-        let plan = FlowchartLayoutPlan.fromCurrentPipeline(routing, lanes: lanes)
+        let offsets = lanes.effectiveOffsets(ports: ports, kind: input.graph.kind, config: input.config)
 
-        XCTAssertTrue(plan.isConsistent)
-        XCTAssertEqual(plan.bundles.count, 1)
-        let bundle = try XCTUnwrap(plan.bundles.first)
-        XCTAssertEqual(bundle.lanes.count, 2)
-        XCTAssertLessThan(bundle.lanes[0].effectiveOffset, bundle.lanes[1].effectiveOffset)
+        XCTAssertEqual(lanes.pairIndex, [0, 1])
+        XCTAssertEqual(lanes.pairTotal, [2, 2])
+        XCTAssertLessThan(offsets[0], offsets[1])
     }
 
     // MARK: Labels
