@@ -294,7 +294,7 @@ public struct FootnotePreprocessor: Sendable {
         // Second pass (reverse): rewrite the string from end to start so that
         // each replacement does not invalidate the ranges of earlier matches.
         for match in matches.reversed() {
-            let number = refToNumber[match.id]!
+            guard let number = refToNumber[match.id] else { continue }
             result.replaceSubrange(match.range, with: toSuperscript(number))
         }
 
