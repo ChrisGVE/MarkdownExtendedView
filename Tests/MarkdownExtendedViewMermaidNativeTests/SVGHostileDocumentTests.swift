@@ -223,7 +223,7 @@ final class SVGHostileDocumentTests: XCTestCase {
     // MARK: - Size
 
     func testLongValuesAreCleanedCompletelyAndInLinearTime() throws {
-        let start = Date()
+        let start = clock_gettime_nsec_np(CLOCK_THREAD_CPUTIME_ID)
         let link = String(repeating: "a", count: 1_100_000)
         let long = document("<a href=\"#\(link)\"><rect/></a><rect fill=\"rgb\"/>")
         XCTAssertFalse(SVGSanitizer.sanitize(long).contains("\"rgb\""))
@@ -234,7 +234,7 @@ final class SVGHostileDocumentTests: XCTestCase {
 
         let points = String(repeating: "1,2 ", count: 20_000)
         XCTAssertEqual(try attributes("<polygon points=\"\(points)\"/>")["points"]?.count, points.count)
-        XCTAssertLessThan(Date().timeIntervalSince(start), 20)
+        XCTAssertLessThan(Double(clock_gettime_nsec_np(CLOCK_THREAD_CPUTIME_ID) - start) / 1e9, 20)
     }
 
     // MARK: - Holding documents

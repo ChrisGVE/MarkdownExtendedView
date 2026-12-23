@@ -165,9 +165,9 @@ final class SVGPaintGuardTests: XCTestCase {
 
     func testManyTagsAreCleanedInLinearTime() {
         let svg = document(String(repeating: "<rect fill=\"rgb\" x=\"é\"/>", count: 20_000))
-        let start = Date()
+        let start = clock_gettime_nsec_np(CLOCK_THREAD_CPUTIME_ID)
         let out = SVGSanitizer.sanitize(svg)
-        XCTAssertLessThan(Date().timeIntervalSince(start), 10)
+        XCTAssertLessThan(Double(clock_gettime_nsec_np(CLOCK_THREAD_CPUTIME_ID) - start) / 1e9, 10)
         XCTAssertFalse(out.contains("\"rgb\""))
     }
 }
