@@ -24,12 +24,14 @@ struct EdgeOccupancy: Sendable {
     /// Weight by cell. Column and row are packed into one key, which hashes faster
     /// than a pair.
     private var weights: [UInt64: UInt16] = [:]
+    /// Points of all paths added so far.
+    private var stepCount = 0
 
     private static let minCell: Float = 8
     /// Points taken from a long segment when a path is scored.
     private static let maxScoreSamples = 32
-    /// Points added between two checks for a cancelled task.
-    private static let samplesPerCancellationCheck = 4096
+    /// Points of a path between two checks for a cancelled task.
+    private static let stepsPerCancellationCheck = 4096
 
     init(cell: Float) {
         self.cell = Float.maximum(cell, Self.minCell)
@@ -55,13 +57,15 @@ struct EdgeOccupancy: Sendable {
         return score
     }
 
-    /// Number of points along a path that lie in a used cell.
-    func overlapCount(_ points: [LayoutPoint]) -> Int {
+    /// Number of points along a path that lie in a used cell. Throws
+    /// `CancellationError` when the task is cancelled.
+    func overlapCount(_ points: [LayoutPoint]) throws -> Int {
         var count = 0
         for segment in Routing.PathSegments(points) {
             let steps = stepCount(of: segment)
-            for step in 0...steps where weight(at: Self.point(on: segment, step: step, of: steps)) > 0 {
-                count += 1
+            for step in 0...steps {
+                if step % Self.stepsPerCancellationCheck == 0 { try Task.checkCancellation() }
+                if weight(at: Self.point(on: segment, step: step, of: steps)) > 0 { count += 1 }
             }
         }
         return count
@@ -70,14 +74,17 @@ struct EdgeOccupancy: Sendable {
     /// Add the weight of a routed path: 3 on each cell it passes, 2 on the cells
     /// beside it and 1 on those at the corners.
     ///
-    /// Nothing limits the length of a path, because the spacing settings of a
-    /// diagram have no upper limit. This can therefore take long, and throws
-    /// `CancellationError` when the task is cancelled.
+    /// A path can be millions of units long, because large spacing settings and nested
+    /// subgraphs move the nodes far apart. Throws `MermaidError.tooLarge` when the paths
+    /// added so far take more than `Limits.maxRouteSteps`, and `CancellationError` when
+    /// the task is cancelled.
     mutating func addPath(_ points: [LayoutPoint]) throws {
         for segment in Routing.PathSegments(points) {
             let steps = stepCount(of: segment)
             for step in 0...steps {
-                if step % Self.samplesPerCancellationCheck == 0 { try Task.checkCancellation() }
+                if step % Self.stepsPerCancellationCheck == 0 { try Task.checkCancellation() }
+                stepCount += 1
+                guard stepCount <= Limits.maxRouteSteps else { throw MermaidError.tooLarge }
                 let (column, row) = cellIndex(of: Self.point(on: segment, step: step, of: steps))
                 for columnOffset in -1...1 {
                     for rowOffset in -1...1 {

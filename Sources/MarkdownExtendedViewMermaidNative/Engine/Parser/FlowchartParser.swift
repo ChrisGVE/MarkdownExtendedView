@@ -21,12 +21,13 @@
 /// Statements that make no sense are ignored, except those with a broken arrow.
 struct FlowchartParser {
     /// Most edges, subgraph members and class assignments a flowchart may have,
-    /// taken together.
+    /// taken together, with the characters of copied edge labels.
     ///
-    /// A few statements multiply: `A & B --> C & D` stands for four edges, and a
-    /// node is a member of every subgraph around it. Without these a source cannot
-    /// name more elements than it has bytes, so the size limit of a source serves
-    /// here as well. It stops a small text from filling the memory.
+    /// A few statements multiply: `A & B -->|text| C & D` stands for four edges with
+    /// the same label, and a node is a member of every subgraph around it. Without
+    /// these a source cannot hold more than it has bytes, so the size limit of a source
+    /// serves here as well. It stops a small text from filling the memory, and from
+    /// taking minutes: every edge is worked on with its label.
     static let maxExpansion = MermaidRenderGuard.maxSourceBytes
 
     var graph = Graph()
@@ -175,7 +176,9 @@ struct FlowchartParser {
         let sources = try addNodes(edge.left)
         let targets = try addNodes(edge.right)
         let label = edge.label?.string
-        try expand(by: sources.count * targets.count)
+        let edgeCount = sources.count * targets.count
+        // The first edge has the label that stands in the source, the others a copy.
+        try expand(by: edgeCount + max(edgeCount - 1, 0) * (edge.label?.count ?? 0))
         for source in sources {
             for target in targets {
                 graph.edges.append(Edge(

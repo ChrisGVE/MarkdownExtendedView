@@ -18,21 +18,20 @@
 import SwiftUI
 import os
 
-/// The core↔native injection seam for native Mermaid rendering (PRD §4.6, F-01).
+/// The core↔native injection seam for native Mermaid rendering.
 ///
 /// Core declares ONLY this protocol, the registry, and the environment override.
 /// It never names or imports the native renderer, the prebuilt binary, or
 /// SVGView — that keeps the core `MarkdownExtendedView` product dependency- and
-/// binary-free (the architectural invariant, PRD line 80; gated by T9).
+/// binary-free.
 ///
-/// **Why this vends a View rather than a data result.** §4.6 sketched a
-/// `-> MermaidRenderResult` surface, but the DEFAULT display format is vector
-/// SVG, which only the native product can display (via SVGView). Returning SVG
-/// *data* to core would force core to render it — i.e. to import an SVG
-/// renderer — breaking the dependency-free-core invariant. So the seam vends a
-/// fully-built, displayed view: the native side owns the render → sanitize →
-/// SVGView/PNG display → F2 fallback → a11y pipeline, and core simply embeds the
-/// result. Core stays agnostic of svg/png entirely.
+/// **Why this vends a View rather than a data result.** The DEFAULT display
+/// format is vector SVG, which only the native product can display (via
+/// SVGView). Returning SVG *data* to core would force core to render it — i.e.
+/// to import an SVG renderer — and core would not be free of dependencies any
+/// more. So the seam vends a fully-built, displayed view: the native side owns
+/// the render → sanitize → SVGView/PNG display → source-text fallback → a11y
+/// pipeline, and core simply embeds the result. Core stays agnostic of svg/png entirely.
 public protocol MermaidRendering: Sendable {
     /// Build the displayed diagram view for `code`, resolved for the given
     /// theme and color scheme. `availableWidth` is the container width when
@@ -46,9 +45,9 @@ public protocol MermaidRendering: Sendable {
     ) -> AnyView
 }
 
-/// Process-wide registry holding the optional native renderer (PRD §4.6).
+/// Process-wide registry holding the optional native renderer.
 ///
-/// Swift-6 strict-concurrency clean (arch NF-01): the renderer slot is guarded
+/// Swift-6 strict-concurrency clean: the renderer slot is guarded
 /// by an `OSAllocatedUnfairLock` (iOS16/macOS13-available), so an off-main
 /// `register(_:)` and the `MainActor` read in `MermaidView` never race. An
 /// `actor` is rejected because it would force the SwiftUI read path to be
@@ -67,7 +66,7 @@ public final class MermaidRendererRegistry: Sendable {
 
     /// Register (or replace) the native renderer. Idempotent; safe from any
     /// thread. The canonical opt-in is the native product's
-    /// `enableNativeMermaidRendering()` (NF-05).
+    /// `enableNativeMermaidRendering()`.
     public func register(_ renderer: any MermaidRendering) {
         slot.withLock { $0 = renderer }
     }
@@ -90,7 +89,7 @@ private struct MermaidRendererKey: EnvironmentKey {
 }
 
 public extension EnvironmentValues {
-    /// A per-subtree renderer override. Documented precedence (PRD §4.6): an
+    /// A per-subtree renderer override. Documented precedence: an
     /// injected renderer takes precedence over the process-wide registry for
     /// that subtree; absent both, the source-text safe default applies.
     var mermaidRenderer: (any MermaidRendering)? {
@@ -101,7 +100,7 @@ public extension EnvironmentValues {
 
 public extension View {
     /// Inject a native Mermaid renderer for this view subtree, overriding the
-    /// process-wide registry (PRD §4.6 env override).
+    /// process-wide registry.
     ///
     /// Passing a renderer takes precedence over `MermaidRendererRegistry.shared`
     /// for the subtree. Passing `nil` means "no per-subtree opinion" — the view

@@ -62,6 +62,24 @@ enum PreflightValidator {
         }
     }
 
+    /// Check the directives above the line that is read as the header of the diagram.
+    ///
+    /// A directive that goes on in the next line hides the real header: that next line
+    /// is taken for it, and the kind of the diagram is not recognised.
+    static func checkDirectivesAboveHeader(of source: ScalarText) throws {
+        let lines = source.lines()
+        var isInFrontMatter = false
+        let header = lines.firstIndex { raw in
+            let line = raw.trimmed()
+            if line.equals("---") {
+                isInFrontMatter.toggle()
+                return false
+            }
+            return !isInFrontMatter && !line.isEmpty && !line.hasPrefix("%%")
+        }
+        try checkDirectives(Array(lines[..<(header ?? lines.endIndex)]))
+    }
+
     // MARK: Subgraphs
 
     /// Check that every `subgraph` has an `end` and every `end` a `subgraph`.

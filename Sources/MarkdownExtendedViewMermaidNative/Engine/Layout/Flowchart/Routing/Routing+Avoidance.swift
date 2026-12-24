@@ -54,7 +54,7 @@ extension Routing {
         router.addLabelCenterCandidates(ends)
         router.addOrthogonalCandidates(ends, isBackward: isBackward)
 
-        let needsDetour = router.needsDetour()
+        let needsDetour = try router.needsDetour()
         if needsDetour || !router.hasUnobstructedCandidate { router.addWideCandidates(ends) }
         if let grid, needsDetour || !router.hasUnobstructedCandidate {
             router.addGridCandidates(ends, grid: grid)
@@ -88,7 +88,7 @@ extension Routing {
         let centerY = node.y + node.height / 2
         let right = node.x + node.width
         let bottom = node.y + node.height
-        if isHorizontal(direction) {
+        if direction.isHorizontal {
             return [
                 LayoutPoint(x: right, y: centerY),
                 LayoutPoint(x: right + pad, y: centerY),

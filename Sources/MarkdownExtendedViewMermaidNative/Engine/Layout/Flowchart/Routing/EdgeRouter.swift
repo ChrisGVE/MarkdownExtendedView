@@ -106,7 +106,7 @@ struct EdgeRouter {
     }
 
     /// Whether every candidate so far has a flaw that a path further out may avoid.
-    func needsDetour() -> Bool {
+    func needsDetour() throws -> Bool {
         guard !candidates.isEmpty else { return false }
         if candidates.allSatisfy({ $0.crossings > 0 })
             || candidates.allSatisfy({ $0.ownLabelScore > 0 })
@@ -120,7 +120,7 @@ struct EdgeRouter {
         let trigger = Float.maximum(
             (freest.length / occupancy.cell) * Self.overlapTriggerRatio, Self.overlapTriggerMin
         )
-        return occupancy.overlapCount(freest.points) >= Routing.wholeNumber(trigger.rounded(.up))
+        return try occupancy.overlapCount(freest.points) >= Routing.wholeNumber(trigger.rounded(.up))
     }
 
     /// Whether some candidate stays clear of all obstacles. Without candidates there

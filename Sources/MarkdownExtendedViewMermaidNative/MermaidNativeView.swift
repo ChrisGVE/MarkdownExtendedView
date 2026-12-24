@@ -27,18 +27,15 @@ import AppKit
 #endif
 
 /// Native, WebView-free SwiftUI display of a Mermaid diagram, in either the
-/// vector (SVGView, default) or raster (PNG) format (PRD §4.7, D1).
+/// vector (SVGView, default) or raster (PNG) format.
 ///
-/// The render runs off the main actor; the result is held in `@State` and
-/// displayed once ready. The vector path cleans the SVG and reads it off the main
-/// actor as well, see `SVGDisplayDocument` (egress guard, PRD §4.7a). The raster path's
-/// egress is locked structurally in Rust (PRD §4.7b). Sizing comes from the
-/// SVG `viewBox` with an 80-pt minimum-height floor (F6).
+/// The render runs off the main actor, through `MermaidRenderGuard`; the result is held
+/// in `@State` and displayed once ready. The vector path cleans the SVG and reads it off
+/// the main actor as well, see `SVGDisplayDocument`, so that nothing in it can load
+/// anything from elsewhere. A PNG holds only pixels. Sizing comes from the SVG `viewBox`,
+/// and the height is never below 80 points.
 ///
-/// This view is the display layer only. The registered-renderer seam + the F2
-/// tri-state fallback + accessibility + caching wire in at Phase 8 (Task 11);
-/// theme→options mapping at Task 13. Until then a non-success status shows a
-/// minimal source-text fallback.
+/// A diagram that cannot be drawn shows its source, under a note that says why.
 public struct MermaidNativeView: View {
 
     private let code: String
@@ -67,9 +64,16 @@ public struct MermaidNativeView: View {
             .cornerRadius(8)
             .accessibilityElement(children: .ignore)
             .accessibilityLabel(accessibilityLabel)
-            .task(id: TaskKey(code: code, format: format, colorScheme: colorScheme)) {
-                await renderOffMain()
+            .task(id: renderKey) { [renderKey] in
+                await renderOffMain(renderKey)
             }
+    }
+
+    /// Everything the picture depends on. The render runs again when it changes, which it
+    /// does with the source, the format, the colour scheme and the colours of the theme.
+    private var renderKey: MermaidCacheKey {
+        let options = ThemeMapper.options(for: theme, colorScheme: colorScheme)
+        return MermaidCacheKey(source: code, options: options, format: format)
     }
 
     // MARK: - Content
@@ -83,13 +87,11 @@ public struct MermaidNativeView: View {
             // Render in flight — reserve the floor height to avoid a jump.
             Color.clear.frame(height: SVGSizing.minimumHeight)
         case .unsupported:
-            // F2-AC2: diagram type outside the MVP allowlist.
             fallback(note: "This diagram type isn't supported yet.")
         case let .parseError(message, line, col):
-            // F2-AC1: parse error, with location when reported.
             fallback(note: parseErrorNote(message, line: line, col: col))
         case .renderError:
-            // F2-AC4: render/internal error (redacted) — show the source.
+            // The message is for developers, and not shown.
             fallback(note: "Couldn't render diagram.")
         }
     }
@@ -108,7 +110,7 @@ public struct MermaidNativeView: View {
         switch payload {
         case .svg:
             // SVGView's default SVGLinker.none returns nil from load(src:) —
-            // a runtime backstop in addition to the sanitizer (PRD §4.7a).
+            // a runtime backstop in addition to the sanitizer.
             if let document {
                 sized(SVGView(svg: document.node), aspect: document.aspectRatio)
             } else {
@@ -124,8 +126,8 @@ public struct MermaidNativeView: View {
         }
     }
 
-    /// Fit `view` to the container width with an 80-pt minimum-height floor
-    /// (F6-AC5). When the intrinsic `aspect` (width/height) is known, the
+    /// Fit `view` to the container width with an 80-pt minimum-height floor.
+    /// When the intrinsic `aspect` (width/height) is known, the
     /// height follows it; otherwise the view sizes itself above the floor.
     @ViewBuilder
     private func sized(_ view: some View, aspect: CGFloat?) -> some View {
@@ -140,7 +142,7 @@ public struct MermaidNativeView: View {
         }
     }
 
-    /// F2 source-text fallback: a contextual note above the diagram source, in
+    /// Source-text fallback: a contextual note above the diagram source, in
     /// the same chrome as a successful render. Never a crash or a blank box.
     private func fallback(note: String) -> some View {
         VStack(alignment: .leading, spacing: 8) {
@@ -161,7 +163,7 @@ public struct MermaidNativeView: View {
         .frame(maxWidth: .infinity, alignment: .leading)
     }
 
-    /// Accessibility label for the diagram (F7-AC1/AC4). On success it announces
+    /// Accessibility label for the diagram. On success it announces
     /// the diagram type and its title (or trimmed source); other states announce
     /// the failure with the source for context.
     private var accessibilityLabel: String {
@@ -179,11 +181,9 @@ public struct MermaidNativeView: View {
 
     // MARK: - Rendering
 
-    private func renderOffMain() async {
-        let options = ThemeMapper.options(for: theme, colorScheme: colorScheme)
-        // Sync cache hit: display immediately with NO placeholder transition
-        // (T12). This assignment runs on the MainActor before any suspension.
-        let key = MermaidCacheKey(source: code, options: options, format: format)
+    private func renderOffMain(_ key: MermaidCacheKey) async {
+        // Sync cache hit: display immediately with NO placeholder transition.
+        // This assignment runs on the MainActor before any suspension.
         if let cached = MermaidRenderCache.shared.get(key) {
             if case .success(.svg, _) = cached {
                 // A document that is no longer held is read again below.
@@ -196,15 +196,17 @@ public struct MermaidNativeView: View {
                 return
             }
         }
-        // The guard applies the source-size cap, the FFI node cap (off-actor),
-        // the perceived-latency timeout (Task 15), and result caching (Task 18).
-        let rendered = await MermaidRenderGuard.render(code: code, format: format, options: options)
+        // The guard applies the source-size cap, the node cap, the perceived-latency
+        // timeout, and result caching.
+        let rendered = await MermaidRenderGuard.render(
+            code: key.source, format: key.format, options: key.options
+        )
         guard case let .success(.svg(svg), _) = rendered else {
             if !Task.isCancelled { show(rendered, nil) }
             return
         }
         let document = await SVGDisplayCache.shared.load(svg, for: key)
-        // A newer source or colour scheme has its own task by now.
+        // A newer source or theme has its own task by now.
         guard !Task.isCancelled else { return }
         show(document == nil ? .renderError(message: "Couldn't display the diagram.") : rendered, document)
     }
@@ -225,13 +227,5 @@ public struct MermaidNativeView: View {
         #else
         return nil
         #endif
-    }
-
-    /// Re-runs the render when the source, format, or color scheme changes
-    /// (the scheme flips the resolved theme RGBA — Task 13).
-    private struct TaskKey: Equatable {
-        let code: String
-        let format: MermaidDisplayFormat
-        let colorScheme: ColorScheme
     }
 }

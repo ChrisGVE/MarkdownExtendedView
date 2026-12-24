@@ -36,7 +36,7 @@ extension LabelPlacement {
         let addsSeparationCandidates = needsSeparationCandidates(entries)
         for _ in 0..<6 {
             try Task.checkCancellation()
-            let separated = separateOnePair(
+            let separated = try separateOnePair(
                 of: &entries, around: obstacles,
                 addsSeparationCandidates: addsSeparationCandidates
             )

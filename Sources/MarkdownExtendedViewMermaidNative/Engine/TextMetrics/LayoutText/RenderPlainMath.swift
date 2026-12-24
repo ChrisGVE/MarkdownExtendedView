@@ -20,8 +20,11 @@
 ///
 /// The Rust renderer calls itself for each group in braces. Here the enclosing text
 /// waits in `enclosing` instead, so that a label with deeply nested groups cannot
-/// exhaust the stack of the thread. Each level is copied into the one around it, so
-/// the depth is limited as well, which keeps the time in proportion to the length.
+/// exhaust the stack of the thread.
+///
+/// Each level is copied into the one around it, and a script is rendered twice, so the
+/// time grows with the length of the text times the depth of its groups. The depth is
+/// limited, and rendering stops when the task is cancelled.
 struct PlainMathRenderer {
 
     /// A stretch of the input being rendered, and what it has given so far.
@@ -61,6 +64,10 @@ struct PlainMathRenderer {
         level = Level(index: input.startIndex, end: input.endIndex)
     }
 
+    /// The plain text for `input`.
+    ///
+    /// Stops early when the task is cancelled. The text is incomplete then, and the
+    /// caller has to give up.
     static func render(_ input: ScalarText) -> ScalarText {
         var renderer = PlainMathRenderer(input)
         return renderer.run()
@@ -72,6 +79,7 @@ struct PlainMathRenderer {
                 renderNext()
                 continue
             }
+            if Task.isCancelled { return level.output }
             let rendered = Self.joiningWords(of: level.output)
             guard let outer = enclosing.popLast() else { return rendered }
             level = outer
@@ -283,7 +291,8 @@ extension PlainMathRenderer {
             return
         }
         // Renders a group a second time, as the Rust renderer does. That cannot nest
-        // further: the first pass left no braces, and other scripts are one scalar.
+        // further: the first pass left no braces, and other scripts are one scalar. It
+        // changes the text, because the first pass writes `^(`, which reads as a script.
         level.output += [superscript ? "^" : "_", "("]
         level.output += Self.render(value)
         level.output.append(")")

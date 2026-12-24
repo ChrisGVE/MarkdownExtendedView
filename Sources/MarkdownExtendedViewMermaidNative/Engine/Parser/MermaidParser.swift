@@ -37,6 +37,11 @@ enum MermaidParser {
     static func parse(_ source: String) throws -> ParsedDiagram {
         let text = ScalarText(source)
         guard let kind = DiagramKindDetector.kind(of: text) else {
+            do {
+                try PreflightValidator.checkDirectivesAboveHeader(of: text)
+            } catch let error as MermaidParseError {
+                throw MermaidError.parse(error)
+            }
             throw MermaidError.unsupported(nil)
         }
         if isNeverDrawn(kind) { throw MermaidError.unsupported(kind) }

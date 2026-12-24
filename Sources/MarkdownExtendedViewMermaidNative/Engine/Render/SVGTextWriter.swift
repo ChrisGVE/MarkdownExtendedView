@@ -57,6 +57,8 @@ enum SVGFontWeight: Sendable {
 /// Every line is a `<text>` element of its own with its final position. The view that
 /// shows the diagrams does not draw `<tspan>` elements and does not know the
 /// attributes `dy` and `dominant-baseline`.
+///
+/// The functions that write many lines stop early when the task is cancelled.
 struct SVGTextWriter {
     /// Colour of text that is given none.
     let defaultColor: String
@@ -100,6 +102,7 @@ struct SVGTextWriter {
 
         var markup = SVGMarkup()
         for (index, text) in label.lines.enumerated() where !Self.isDivider(text) {
+            if Task.isCancelled { break }
             let start = LayoutPoint(x: position.x, y: baseline + Float(index) * lineHeight)
             markup.append(
                 line(text, at: start, anchor: anchor, size: size, color: color ?? defaultColor, weight: weight)
@@ -202,6 +205,7 @@ extension SVGTextWriter {
     ) -> SVGMarkup {
         var markup = SVGMarkup()
         for (position, line) in lines.enumerated() {
+            if Task.isCancelled { break }
             markup.append(
                 self.line(
                     line.text, at: LayoutPoint(x: x, y: firstBaseline + Float(line.index) * lineHeight),
@@ -244,6 +248,7 @@ extension SVGTextWriter {
         let firstBaseline = firstBaseline(of: node, lineHeight: lineHeight)
         var markup = SVGMarkup()
         for (index, line) in node.label.lines.enumerated() where Self.isDivider(line) {
+            if Task.isCancelled { break }
             let y = firstBaseline + Float(index) * lineHeight - fontSize * 0.35
             let start = LayoutPoint(x: node.x + 6.0, y: y)
             let end = LayoutPoint(x: node.x + node.width - 6.0, y: y)

@@ -95,6 +95,7 @@ extension LabelPlacement {
             }
         }
     }
+
     /// Finds the centers close to a point.
     ///
     /// The plane is divided into square cells. Each cell belongs to one of the chains, in

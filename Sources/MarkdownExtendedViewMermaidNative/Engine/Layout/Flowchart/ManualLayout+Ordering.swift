@@ -55,7 +55,7 @@ extension ManualLayout {
                 var previous = edge.from
                 // An edge to the next rank, or to one that is not lower, stays whole.
                 for rank in stride(from: ranks[edge.from] + 1, to: ranks[edge.to], by: 1) {
-                    let placeholder = addPlaceholder(rank: rank)
+                    let placeholder = try addPlaceholder(rank: rank)
                     links.append(NumberedEdge(from: previous, to: placeholder))
                     previous = placeholder
                 }
@@ -78,7 +78,10 @@ extension ManualLayout {
         ///
         /// A node of the source can have the id of a placeholder. The two are then
         /// one entry, which takes the order of the placeholder.
-        private mutating func addPlaceholder(rank: Int) -> Int {
+        ///
+        /// Throws `MermaidError.tooLarge` above `Limits.maxPlaceholders`.
+        private mutating func addPlaceholder(rank: Int) throws -> Int {
+            guard placeholderCount < Limits.maxPlaceholders else { throw MermaidError.tooLarge }
             let id = "__dummy_\(placeholderCount)__"
             placeholderCount += 1
             let number = numbering.number(for: id)

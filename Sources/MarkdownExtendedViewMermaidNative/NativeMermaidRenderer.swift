@@ -19,12 +19,12 @@ import MarkdownExtendedView
 import SwiftUI
 
 /// The native renderer that the optional product registers into core's
-/// `MermaidRendererRegistry` seam (PRD §4.6). It vends a `MermaidNativeView`,
+/// `MermaidRendererRegistry` seam. It vends a `MermaidNativeView`,
 /// keeping SVGView + the prebuilt binary entirely inside this product.
 public struct NativeMermaidRenderer: MermaidRendering {
 
     /// The display format the registered renderer produces; default = vector
-    /// SVG for crispness (D1).
+    /// SVG for crispness.
     public let format: MermaidDisplayFormat
 
     public init(format: MermaidDisplayFormat = .vectorSVG) {
@@ -38,14 +38,13 @@ public struct NativeMermaidRenderer: MermaidRendering {
         colorScheme: ColorScheme,
         availableWidth: CGFloat?
     ) -> AnyView {
-        // colorScheme/availableWidth are consumed by theme mapping (Task 13)
-        // and sizing refinement (Task 16); the view reads the environment for
-        // both today, so the registered render is correct regardless.
+        // The view takes the color scheme from its environment and the width from
+        // its container, so neither is passed on.
         AnyView(MermaidNativeView(code: code, theme: theme, format: format))
     }
 }
 
-/// The single canonical opt-in (PRD §4.6 / NF-05): call once at app launch to
+/// The single canonical opt-in: call once at app launch to
 /// route every `MermaidView` through the native, WebView-free renderer.
 /// Idempotent and thread-safe. Until this is called (or a renderer is injected
 /// via `.mermaidRenderer(_:)`), `MermaidView` uses its safe default.

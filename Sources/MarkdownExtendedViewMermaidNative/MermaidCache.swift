@@ -150,12 +150,11 @@ struct LeastRecentlyUsedStore<Key: Hashable, Value> {
     }
 }
 
-/// A bounded LRU cache of native render results (PRD §4.7 / PR7).
+/// A bounded LRU cache of native render results.
 ///
 /// Caches the `MermaidRenderResult` so a repeat of the same source+inputs avoids
-/// re-running the Rust renderer (the FFI-level cache — MF-5). A manual LRU is
-/// used, NOT `NSCache`, for deterministic, testable eviction. Thread-safe behind
-/// an `OSAllocatedUnfairLock`.
+/// running a renderer again. A manual LRU is used, NOT `NSCache`, for deterministic,
+/// testable eviction. Thread-safe behind an `OSAllocatedUnfairLock`.
 public final class MermaidRenderCache: @unchecked Sendable {
 
     /// Process-wide cache consulted by the render guard.
@@ -180,7 +179,11 @@ public final class MermaidRenderCache: @unchecked Sendable {
     }
 
     /// Store `value` for `key`, evicting the least-recently-used entry when full.
+    ///
+    /// A failure that may not happen again is not stored, so that the diagram gets
+    /// another try.
     public func set(_ key: MermaidCacheKey, _ value: MermaidRenderResult) {
+        guard !value.isTransient else { return }
         state.withLock { $0.store(value, for: key) }
     }
 
