@@ -33,6 +33,24 @@ enum Limits {
     /// slices.
     static let maxWorkUnits = 5000
 
+    /// Most points along the routes of one diagram, all routes together, at which the
+    /// router marks cells of the drawing as used.
+    ///
+    /// Nested subgraphs can double the size of a drawing at every level, so that a source
+    /// of a few hundred bytes gets routes millions of units long. At this number the marks
+    /// take up to 80 MB, at twice as many up to 160 MB. A flowchart with 400 connections
+    /// between random nodes needs 23,000 points, and one with 1,000 needs 65,000.
+    static let maxRouteSteps = 500_000
+
+    /// Most placeholders in the ranks of one diagram. An edge gets one in every rank that
+    /// it passes over.
+    ///
+    /// A source of 15 KB can lead edges over so many ranks that it would need gigabytes.
+    /// At this number the layout has taken 54 MB when it stops. A flowchart with 400
+    /// connections between random nodes needs 800 placeholders, and one with 1,000 needs
+    /// 3,000.
+    static let maxPlaceholders = 262_144
+
     /// Longest side of a PNG, in pixels.
     static let maxPNGDimension = 8192
 

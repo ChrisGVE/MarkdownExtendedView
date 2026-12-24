@@ -24,6 +24,8 @@ struct EdgeOccupancy: Sendable {
     /// Weight by cell. Column and row are packed into one key, which hashes faster
     /// than a pair.
     private var weights: [UInt64: UInt16] = [:]
+    /// Points of all paths added so far.
+    private var stepCount = 0
 
     private static let minCell: Float = 8
     /// Points taken from a long segment when a path is scored.
@@ -73,13 +75,16 @@ struct EdgeOccupancy: Sendable {
     /// beside it and 1 on those at the corners.
     ///
     /// A path can be millions of units long, because large spacing settings and nested
-    /// subgraphs move the nodes far apart. This can therefore take long, and throws
-    /// `CancellationError` when the task is cancelled.
+    /// subgraphs move the nodes far apart. Throws `MermaidError.tooLarge` when the paths
+    /// added so far take more than `Limits.maxRouteSteps`, and `CancellationError` when
+    /// the task is cancelled.
     mutating func addPath(_ points: [LayoutPoint]) throws {
         for segment in Routing.PathSegments(points) {
             let steps = stepCount(of: segment)
             for step in 0...steps {
                 if step % Self.stepsPerCancellationCheck == 0 { try Task.checkCancellation() }
+                stepCount += 1
+                guard stepCount <= Limits.maxRouteSteps else { throw MermaidError.tooLarge }
                 let (column, row) = cellIndex(of: Self.point(on: segment, step: step, of: steps))
                 for columnOffset in -1...1 {
                     for rowOffset in -1...1 {
