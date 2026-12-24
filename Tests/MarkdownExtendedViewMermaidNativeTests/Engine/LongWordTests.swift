@@ -68,6 +68,17 @@ final class LongWordTests: XCTestCase {
         }
     }
 
+    /// A diamond grows with the square of its text, so it is the largest shape of all.
+    func testWordInDiamondIsDrawnInTime() throws {
+        let start = clock_gettime_nsec_np(CLOCK_THREAD_CPUTIME_ID)
+        let svg = try MermaidEngine.renderSVG(
+            "flowchart LR\nA{\(Self.word)} --> B", config: MermaidConfig(theme: .modern)
+        )
+        let time = clock_gettime_nsec_np(CLOCK_THREAD_CPUTIME_ID) - start
+        XCTAssertTrue(svg.contains(Self.word))
+        XCTAssertLessThan(Double(time) / 1e9, Self.limit)
+    }
+
     /// Each task is cancelled in the middle of its render, after the source is read and
     /// before anything is laid out: the engine asks for the font at that point.
     func testRenderStopsWhenItsTaskIsCancelled() async {
