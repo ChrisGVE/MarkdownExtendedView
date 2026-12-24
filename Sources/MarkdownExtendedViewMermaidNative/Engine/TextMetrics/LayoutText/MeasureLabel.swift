@@ -51,6 +51,9 @@ extension LayoutText {
     ///
     /// The block is never narrower than its longest line would be in average
     /// characters, so a line of narrow letters still gets room.
+    ///
+    /// In a cancelled task the block can lack a part of the text. It must not be drawn;
+    /// `GraphSVG` looks for a cancellation before every element.
     static func measureLabel(
         _ text: String,
         fontSize: Float,
