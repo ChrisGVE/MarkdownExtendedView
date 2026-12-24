@@ -31,8 +31,6 @@ enum LayoutConstants {
 
     // MARK: State diagrams
 
-    static let stateMarkerFontScale: Float = 0.75
-    static let stateMarkerMinSize: Float = 10
     static let stateDefaultHeightScale: Float = 2.4
     static let stateMarkerDiv: Float = 3
     static let stateMarkerMinScale: Float = 0.5
