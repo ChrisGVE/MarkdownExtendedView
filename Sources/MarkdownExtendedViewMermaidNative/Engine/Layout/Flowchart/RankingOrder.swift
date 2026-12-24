@@ -30,6 +30,12 @@ extension Ranking {
         let adjacency = NodeAdjacency(nodeCount: nodeOrder.count, links: links)
         var positions = RankPositionTable(nodeCount: nodeOrder.count)
         positions.update(from: rankNodes)
+        // A node whose id is that of a placeholder can be in several ranks. It counts
+        // where it stands last, so ordering another rank does not move it.
+        var lastRanks = Array(repeating: 0, count: nodeOrder.count)
+        for (rank, bucket) in rankNodes.enumerated() {
+            for node in bucket { lastRanks[node] = rank }
+        }
 
         func reorder(rank: Int, neighbors: [[Int]]) throws {
             guard rankNodes[rank].count > 1 else { return }
@@ -38,7 +44,7 @@ extension Ranking {
             try transposeBucket(
                 &rankNodes[rank], neighbors: neighbors, positions: positions, nodeOrder: nodeOrder
             )
-            positions.update(from: rankNodes)
+            positions.update(from: rankNodes[rank]) { lastRanks[$0] == rank }
         }
 
         for _ in 0..<max(passes, 1) {
@@ -139,6 +145,11 @@ struct RankPositionTable {
         for bucket in rankNodes {
             for (index, node) in bucket.enumerated() { positions[node] = index }
         }
+    }
+
+    /// Take the positions of one rank anew, for those of its nodes that count there.
+    mutating func update(from bucket: [Int], where counts: (Int) -> Bool) {
+        for (index, node) in bucket.enumerated() where counts(node) { positions[node] = index }
     }
 
     /// The positions of those of `nodes` that have one, in increasing order.
