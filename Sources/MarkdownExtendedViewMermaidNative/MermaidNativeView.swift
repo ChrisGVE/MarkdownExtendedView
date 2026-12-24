@@ -67,9 +67,16 @@ public struct MermaidNativeView: View {
             .cornerRadius(8)
             .accessibilityElement(children: .ignore)
             .accessibilityLabel(accessibilityLabel)
-            .task(id: TaskKey(code: code, format: format, colorScheme: colorScheme)) {
-                await renderOffMain()
+            .task(id: renderKey) { [renderKey] in
+                await renderOffMain(renderKey)
             }
+    }
+
+    /// Everything the picture depends on. The render runs again when it changes, which it
+    /// does with the source, the format, the colour scheme and the colours of the theme.
+    private var renderKey: MermaidCacheKey {
+        let options = ThemeMapper.options(for: theme, colorScheme: colorScheme)
+        return MermaidCacheKey(source: code, options: options, format: format)
     }
 
     // MARK: - Content
@@ -179,11 +186,9 @@ public struct MermaidNativeView: View {
 
     // MARK: - Rendering
 
-    private func renderOffMain() async {
-        let options = ThemeMapper.options(for: theme, colorScheme: colorScheme)
+    private func renderOffMain(_ key: MermaidCacheKey) async {
         // Sync cache hit: display immediately with NO placeholder transition
         // (T12). This assignment runs on the MainActor before any suspension.
-        let key = MermaidCacheKey(source: code, options: options, format: format)
         if let cached = MermaidRenderCache.shared.get(key) {
             if case .success(.svg, _) = cached {
                 // A document that is no longer held is read again below.
@@ -198,13 +203,15 @@ public struct MermaidNativeView: View {
         }
         // The guard applies the source-size cap, the FFI node cap (off-actor),
         // the perceived-latency timeout (Task 15), and result caching (Task 18).
-        let rendered = await MermaidRenderGuard.render(code: code, format: format, options: options)
+        let rendered = await MermaidRenderGuard.render(
+            code: key.source, format: key.format, options: key.options
+        )
         guard case let .success(.svg(svg), _) = rendered else {
             if !Task.isCancelled { show(rendered, nil) }
             return
         }
         let document = await SVGDisplayCache.shared.load(svg, for: key)
-        // A newer source or colour scheme has its own task by now.
+        // A newer source or theme has its own task by now.
         guard !Task.isCancelled else { return }
         show(document == nil ? .renderError(message: "Couldn't display the diagram.") : rendered, document)
     }
@@ -225,13 +232,5 @@ public struct MermaidNativeView: View {
         #else
         return nil
         #endif
-    }
-
-    /// Re-runs the render when the source, format, or color scheme changes
-    /// (the scheme flips the resolved theme RGBA — Task 13).
-    private struct TaskKey: Equatable {
-        let code: String
-        let format: MermaidDisplayFormat
-        let colorScheme: ColorScheme
     }
 }
