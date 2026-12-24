@@ -92,6 +92,7 @@ struct SVGEntityBox {
         let height = Float.maximum(node.height - headerHeight, lineHeight)
         let rowHeight = rowCount * lineHeight > height ? height / rowCount : lineHeight
         for (index, attribute) in entity.attributes.enumerated() {
+            if Task.isCancelled { break }
             let rowTop = top + Float(index) * rowHeight
             if index > 0 {
                 markup.append(gridRow(at: rowTop, opacity: 0.35))
@@ -122,6 +123,7 @@ struct SVGEntityBox {
     private func typeColumnX() -> Float? {
         var (typeWidth, nameWidth, keysWidth): (Float, Float, Float) = (0.0, 0.0, 0.0)
         for attribute in entity.attributes {
+            if Task.isCancelled { return nil }
             typeWidth = Float.maximum(typeWidth, width(of: attribute.dataType) ?? 0.0)
             nameWidth = Float.maximum(nameWidth, width(of: attribute.name) ?? 0.0)
             var badges: Float = 0.0

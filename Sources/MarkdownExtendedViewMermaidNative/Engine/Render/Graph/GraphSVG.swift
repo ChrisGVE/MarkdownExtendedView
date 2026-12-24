@@ -61,11 +61,16 @@ enum GraphSVG {
             try Task.checkCancellation()
             markup.append(writer.node(node))
         }
+        // The last element is incomplete when the task was cancelled during it.
+        try Task.checkCancellation()
         return markup
     }
 }
 
 /// Writes the elements of one diagram.
+///
+/// An element with many lines ends early when the task is cancelled. Whoever puts the
+/// elements together has to check for that at the end.
 struct GraphSVGWriter {
     let kind: DiagramKind
     let theme: Theme

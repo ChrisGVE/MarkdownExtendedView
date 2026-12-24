@@ -37,11 +37,12 @@ struct EntityLabel: Equatable {
     /// Read a label whose first divider parts the name from the attributes.
     ///
     /// Of a name with several lines, the last one that is not blank counts. The Rust
-    /// renderer does the same.
+    /// renderer does the same. Stops early when the task is cancelled.
     init(lines: [String]) {
         title = String(FloatText.trimmed((lines.first ?? "")[...]))
         var isInBody = false
         for line in lines.dropFirst() {
+            if Task.isCancelled { break }
             if SVGTextWriter.isDivider(line) {
                 isInBody = true
             } else if isInBody {
