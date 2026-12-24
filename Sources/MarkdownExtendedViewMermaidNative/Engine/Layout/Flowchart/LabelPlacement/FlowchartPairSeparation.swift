@@ -32,7 +32,7 @@ extension LabelPlacement {
     static func separateOnePair(
         of entries: inout [FlowchartCenterLabelEntry], around obstacles: CenterLabelObstacles,
         addsSeparationCandidates: Bool
-    ) -> Bool {
+    ) throws -> Bool {
         let rects = RectIndex(entries.map(\.currentObstacleRect))
         for (first, rect) in rects.rects.enumerated() {
             var overlapping: [Int] = []
@@ -42,6 +42,7 @@ extension LabelPlacement {
                 }
             }
             for second in overlapping {
+                try Task.checkCancellation()
                 for (index, blocking) in [(first, second), (second, first)] {
                     let search = SeparationSearch(
                         entry: entries[index], rects: rects, index: index, blocking: blocking,
