@@ -18,7 +18,7 @@
 import CoreGraphics
 import Foundation
 
-/// Intrinsic dimensions of a rendered diagram (PRD F6).
+/// Intrinsic dimensions of a rendered diagram.
 public struct SVGIntrinsicSize: Equatable, Sendable {
     public let width: CGFloat
     public let height: CGFloat
@@ -34,11 +34,11 @@ public struct SVGIntrinsicSize: Equatable, Sendable {
     }
 }
 
-/// Geometry helpers for sizing a native diagram from its SVG (PRD F6).
+/// Geometry helpers for sizing a native diagram from its SVG.
 public enum SVGSizing {
 
-    /// The minimum displayed height in points, regardless of intrinsic size
-    /// (F6-AC5) — keeps tiny diagrams legible and tappable.
+    /// The minimum displayed height in points, regardless of intrinsic size;
+    /// keeps tiny diagrams legible and tappable.
     public static let minimumHeight: CGFloat = 80
 
     /// Extract the intrinsic size from an SVG string: the `viewBox`'s
@@ -65,7 +65,7 @@ public enum SVGSizing {
     }
 
     /// Height for a diagram scaled to fill `availableWidth`, never below the
-    /// `minimumHeight` floor (F6-AC5). Falls back to the floor when the size is
+    /// `minimumHeight` floor. Falls back to the floor when the size is
     /// unknown or degenerate.
     public static func displayHeight(
         for size: SVGIntrinsicSize?,

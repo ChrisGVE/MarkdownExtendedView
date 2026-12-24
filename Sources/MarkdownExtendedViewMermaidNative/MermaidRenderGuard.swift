@@ -17,7 +17,7 @@
 
 import Foundation
 
-/// DoS bounds for the native render path (PRD §4.3 / §5.6 / T7).
+/// DoS bounds for the native render path.
 ///
 /// Three layers:
 ///   1. **Source-size cap:** sources over 256 KB are rejected immediately, before
@@ -60,7 +60,7 @@ public enum MermaidRenderGuard {
             return .renderError(message: "Diagram source too large (max 256 KB).")
         }
 
-        // Cache hit avoids running a renderer entirely (PR7 / MF-5).
+        // Cache hit avoids running a renderer entirely.
         let key = MermaidCacheKey(source: code, options: options, format: format)
         if let cached = MermaidRenderCache.shared.get(key) {
             return cached
@@ -105,7 +105,7 @@ public enum MermaidRenderGuard {
 
     /// Synchronous cache lookup (nothing is rendered). The view uses this to seed its state
     /// so a repeat of the same source+inputs displays with NO placeholder
-    /// transition (T12 sync cache-hit).
+    /// transition.
     public static func cachedResult(
         code: String,
         format: MermaidDisplayFormat,

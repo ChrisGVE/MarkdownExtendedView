@@ -18,7 +18,7 @@
 import CoreGraphics
 import Foundation
 
-/// Which output format the native renderer produces (PRD §4.6, D1).
+/// Which output format the native renderer produces.
 ///
 /// The prebuilt binary carries BOTH paths; this selects which FFI entry point
 /// the adapter calls. Default is `.vectorSVG` for crispness at any zoom.
@@ -29,7 +29,7 @@ public enum MermaidDisplayFormat: Sendable, Hashable {
     case rasterPNG
 }
 
-/// The decoded payload of a successful native render (PRD §4.6).
+/// The decoded payload of a successful native render.
 ///
 /// `.svg` carries UTF-8 SVG text; `.png` carries raw binary PNG bytes (NEVER
 /// decode PNG as UTF-8 — wrap in `Data`).
@@ -38,22 +38,24 @@ public enum MermaidRenderPayload: Sendable, Hashable {
     case png(Data)
 }
 
-/// The result of a native Mermaid render, mapped from the FFI `MmdrStatus`
-/// (PRD §4.6). The status→case mapping is identical for both render functions.
+/// The result of a native Mermaid render.
+///
+/// The Swift engine has the same cases as the prebuilt renderer, whose `MmdrStatus` is
+/// named at each. The status→case mapping is identical for both render functions.
 public enum MermaidRenderResult: Sendable {
     /// `MmdrStatus_Ok` (0). For `.svg`, `intrinsicSize` is the SVG's
-    /// `viewBox`/`width`-`height` (F6); for `.png` it is `.zero` (no viewBox —
+    /// `viewBox`/`width`-`height`; for `.png` it is `.zero` (no viewBox —
     /// size a PNG from the image's own pixel aspect).
     case success(payload: MermaidRenderPayload, intrinsicSize: CGSize)
-    /// `MmdrStatus_ErrUnsupported` (5) — diagram type outside the MVP allowlist.
+    /// `MmdrStatus_ErrUnsupported` (5) — a diagram type that is not drawn.
     case unsupported(type: String?)
     /// `MmdrStatus` 1–4 (parser errors). `line`/`col` are `nil` when the FFI
     /// reports `loc_valid == 0`.
     case parseError(message: String, line: Int?, col: Int?)
     /// `MmdrStatus` 99 (panic, redacted payload) plus the defensive map-only
     /// 6/7 (UTF-8/null guards) and 8/9 (version/size, too-large). Status 10
-    /// (`ErrTimeout`) is never emitted by Rust in MVP — its branch is a
-    /// defensive no-op here (the MVP timeout is Swift-side; Task 15).
+    /// (`ErrTimeout`) is never emitted by the prebuilt renderer, and mapped only to
+    /// be safe: the deadline is kept by `MermaidRenderGuard`.
     case renderError(message: String)
 }
 

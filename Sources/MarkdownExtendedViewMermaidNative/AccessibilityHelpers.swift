@@ -17,7 +17,7 @@
 
 import Foundation
 
-/// The MVP diagram types, for accessibility labelling (PRD F7 / T10).
+/// The diagram types with a name of their own in accessibility labels.
 public enum MermaidDiagramType: Equatable, Sendable {
     case flowchart
     case sequence
@@ -26,7 +26,7 @@ public enum MermaidDiagramType: Equatable, Sendable {
     case erDiagram
     case pie
     case gantt
-    /// Detected but outside the MVP allowlist, or undetectable.
+    /// Any other type, or none that can be detected.
     case unknown
 
     /// Human-readable name used in the VoiceOver label.
@@ -44,7 +44,7 @@ public enum MermaidDiagramType: Equatable, Sendable {
     }
 }
 
-/// Pure accessibility helpers for the native diagram view (PRD F7 / T10).
+/// Pure accessibility helpers for the native diagram view.
 public enum MermaidAccessibility {
 
     /// Maximum source characters included in a label when no title is found.
@@ -90,7 +90,7 @@ public enum MermaidAccessibility {
         }
     }
 
-    /// Compose the VoiceOver label (F7-AC1): "<Type> diagram: <title-or-source>".
+    /// Compose the VoiceOver label: "<Type> diagram: <title-or-source>".
     public static func label(for source: String, type: MermaidDiagramType? = nil) -> String {
         let resolved = type ?? detectType(from: source)
         let name = resolved.displayName

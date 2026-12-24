@@ -18,12 +18,11 @@
 import SwiftUI
 
 /// A view that renders Mermaid diagrams through the native, WebView-free
-/// renderer when one is registered (PRD §4.6 seam), and otherwise shows the
+/// renderer when one is registered, and otherwise shows the
 /// diagram source.
 ///
-/// Phase 9 removed the WebKit path entirely (F4): the package no longer fetches
-/// remote JavaScript, runs no WebView, and makes zero network requests for
-/// diagrams. When a native renderer is registered — via
+/// The package fetches no remote JavaScript, runs no WebView, and makes zero
+/// network requests for diagrams. When a native renderer is registered — via
 /// `enableNativeMermaidRendering()` from the optional
 /// `MarkdownExtendedViewMermaidNative` product, or per-subtree via
 /// `.mermaidRenderer(_:)` — diagrams render natively. Absent both, the safe
@@ -38,7 +37,7 @@ struct MermaidView: View {
     @Environment(\.mermaidRenderer) private var injectedRenderer
 
     var body: some View {
-        // Registered-renderer seam (PRD §4.6): an env-injected renderer takes
+        // An env-injected renderer takes
         // precedence over the process-wide registry; absent both, the safe
         // default is the source-text view.
         if let renderer = injectedRenderer ?? MermaidRendererRegistry.shared.current {
@@ -56,7 +55,7 @@ struct MermaidView: View {
 
 /// The source-text view shown when Mermaid rendering is unavailable: either the
 /// `.mermaid` feature is disabled, or no native renderer is registered (the
-/// safe default — PRD §4.6). Displays the diagram source so content is never
+/// safe default). Displays the diagram source so content is never
 /// lost.
 struct MermaidPlaceholderView: View {
 
