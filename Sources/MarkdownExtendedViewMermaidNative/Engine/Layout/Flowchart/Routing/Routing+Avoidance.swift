@@ -54,7 +54,7 @@ extension Routing {
         router.addLabelCenterCandidates(ends)
         router.addOrthogonalCandidates(ends, isBackward: isBackward)
 
-        let needsDetour = router.needsDetour()
+        let needsDetour = try router.needsDetour()
         if needsDetour || !router.hasUnobstructedCandidate { router.addWideCandidates(ends) }
         if let grid, needsDetour || !router.hasUnobstructedCandidate {
             router.addGridCandidates(ends, grid: grid)
