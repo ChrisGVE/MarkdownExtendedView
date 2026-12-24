@@ -65,9 +65,4 @@ enum Routing {
         if value < low { return low }
         return value > high ? high : value
     }
-
-    /// Whether ranks advance along the x axis.
-    static func isHorizontal(_ direction: Direction) -> Bool {
-        direction == .leftRight || direction == .rightLeft
-    }
 }

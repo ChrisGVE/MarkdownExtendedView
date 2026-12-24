@@ -94,7 +94,7 @@ extension EdgeRouter {
         guard let zone = context.preferredLabelZone else { return }
         let start = ends.routeStart
         let end = ends.routeEnd
-        if Routing.isHorizontal(context.direction) {
+        if context.direction.isHorizontal {
             let isForward = end.x >= start.x
             let near = isForward ? zone.x : zone.x + zone.width
             let far = isForward ? zone.x + zone.width : zone.x
@@ -136,7 +136,7 @@ extension EdgeRouter {
     mutating func addOrthogonalCandidates(_ ends: RouteEndpoints, isBackward: Bool) {
         let start = ends.routeStart
         let end = ends.routeEnd
-        let runsAlongX = Routing.isHorizontal(context.direction)
+        let runsAlongX = context.direction.isHorizontal
         let sideways = runsAlongX ? abs(end.y - start.y) : abs(end.x - start.x)
         let useChannels = (sideways > step * Self.channelCandidateRatio && context.obstacles.count > 10)
             || isBackward
@@ -166,7 +166,7 @@ extension EdgeRouter {
     /// Add paths that cross further from the middle than the first ones.
     mutating func addWideCandidates(_ ends: RouteEndpoints) {
         for offset in offsets(7...9) {
-            if Routing.isHorizontal(context.direction) {
+            if context.direction.isHorizontal {
                 addCandidate(ends.path(crossingAtX: (ends.routeStart.x + ends.routeEnd.x) / 2 + offset))
             } else {
                 addCandidate(ends.path(crossingAtY: (ends.routeStart.y + ends.routeEnd.y) / 2 + offset))

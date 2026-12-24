@@ -88,7 +88,7 @@ extension Routing {
         let centerY = node.y + node.height / 2
         let right = node.x + node.width
         let bottom = node.y + node.height
-        if isHorizontal(direction) {
+        if direction.isHorizontal {
             return [
                 LayoutPoint(x: right, y: centerY),
                 LayoutPoint(x: right + pad, y: centerY),

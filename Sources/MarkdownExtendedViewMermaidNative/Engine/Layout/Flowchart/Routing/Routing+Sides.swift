@@ -40,7 +40,7 @@ extension Routing {
         let ratio = abs(dx) / Float.maximum(abs(dy), 1e-3)
         let prefersHorizontal = ratio > directionPrefRatio || (yOverlap && ratio > 0.9)
         let prefersVertical = ratio < (1 / directionPrefRatio) || (xOverlap && ratio < 1.1)
-        let useHorizontal = prefersHorizontal == prefersVertical ? isHorizontal(direction) : prefersHorizontal
+        let useHorizontal = prefersHorizontal == prefersVertical ? direction.isHorizontal : prefersHorizontal
         return useHorizontal
             ? horizontalSides(from: from, to: to, dx: dx)
             : verticalSides(from: from, to: to, dy: dy)
@@ -78,7 +78,7 @@ extension Routing {
         // Spreading the many edges of a hub to its leaves over all sides makes them
         // cross, so these keep to the main axis of the diagram.
         if (fromDegree >= 10 && toDegree <= 4) || (toDegree >= 10 && fromDegree <= 4) {
-            let runsAlongX = isHorizontal(direction)
+            let runsAlongX = direction.isHorizontal
             let forced = runsAlongX
                 ? horizontalSides(from: from, to: to, dx: dx)
                 : verticalSides(from: from, to: to, dy: dy)
@@ -116,7 +116,7 @@ extension Routing {
     }
 
     private static func outerSide(from: NodeLayout, to: NodeLayout, direction: Direction) -> EdgeSide {
-        if isHorizontal(direction) {
+        if direction.isHorizontal {
             return (to.y + to.height / 2) >= (from.y + from.height / 2) ? .bottom : .top
         }
         return (to.x + to.width / 2) >= (from.x + from.width / 2) ? .right : .left
