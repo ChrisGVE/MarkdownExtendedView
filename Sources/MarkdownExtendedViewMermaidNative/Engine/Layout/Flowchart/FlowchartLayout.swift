@@ -31,6 +31,7 @@ enum FlowchartLayout {
         FlowchartPolicy.applyMeasuredSpacingHeuristics(
             graph, theme: theme, config: &config, nodes: nodes
         )
+        try Task.checkCancellation()
 
         let plan = try RankedNodes(graph, nodes: &nodes, theme: theme, config: config)
         try placeNodes(graph, plan: plan, nodes: &nodes, theme: theme, config: config)

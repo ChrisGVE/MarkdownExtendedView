@@ -56,6 +56,8 @@ enum FlowchartPolicy {
     }
 
     /// Tighten or widen the spacing to suit the measured `nodes`.
+    ///
+    /// In a cancelled task the spacing is of no use, and the caller has to give up.
     static func applyMeasuredSpacingHeuristics(
         _ graph: Graph, theme: Theme, config: inout LayoutConfig,
         nodes: SortedMap<String, NodeLayout>

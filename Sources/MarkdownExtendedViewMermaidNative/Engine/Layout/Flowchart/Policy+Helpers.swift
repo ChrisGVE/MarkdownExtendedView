@@ -67,11 +67,14 @@ extension FlowchartPolicy {
 
     /// The least spacing that leaves room for the edge labels, when there are any
     /// long labels or labels at the ends of edges.
+    ///
+    /// Stops early when the task is cancelled; the result is of no use then.
     static func labelSpacingFloor(_ graph: Graph, theme: Theme, config: LayoutConfig) -> Float? {
         var characterCount = 0
         var labelCount = 0
         var endpointLabeledEdges = 0
         for edge in graph.edges {
+            if Task.isCancelled { return nil }
             for label in [edge.label, edge.startLabel, edge.endLabel].compactMap({ $0 }) {
                 characterCount += label.unicodeScalars.count
                 labelCount += 1
