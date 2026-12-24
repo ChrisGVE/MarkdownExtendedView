@@ -56,3 +56,15 @@ public enum MermaidRenderResult: Sendable {
     /// defensive no-op here (the MVP timeout is Swift-side; Task 15).
     case renderError(message: String)
 }
+
+extension MermaidRenderResult {
+    /// The prebuilt renderer gives no result at all when it cannot allocate one.
+    static let failedAllocation = MermaidRenderResult.renderError(message: failedAllocationMessage)
+    private static let failedAllocationMessage = "renderer returned a null result"
+
+    /// Whether the same render can have another result when it is tried again.
+    var isTransient: Bool {
+        guard case let .renderError(message) = self else { return false }
+        return message == Self.failedAllocationMessage
+    }
+}

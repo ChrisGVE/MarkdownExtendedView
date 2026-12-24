@@ -180,7 +180,11 @@ public final class MermaidRenderCache: @unchecked Sendable {
     }
 
     /// Store `value` for `key`, evicting the least-recently-used entry when full.
+    ///
+    /// A failure that may not happen again is not stored, so that the diagram gets
+    /// another try.
     public func set(_ key: MermaidCacheKey, _ value: MermaidRenderResult) {
+        guard !value.isTransient else { return }
         state.withLock { $0.store(value, for: key) }
     }
 

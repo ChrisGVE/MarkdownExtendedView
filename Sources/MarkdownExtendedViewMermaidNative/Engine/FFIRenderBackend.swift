@@ -56,7 +56,7 @@ struct FFIRenderBackend: MermaidRenderBackend {
 
         // Null only on allocation failure.
         guard let result = raw else {
-            return .renderError(message: "renderer returned a null result")
+            return .failedAllocation
         }
         // The handle is freed exactly once, via the only correct deallocator.
         defer { mmdr_result_free(result) }
