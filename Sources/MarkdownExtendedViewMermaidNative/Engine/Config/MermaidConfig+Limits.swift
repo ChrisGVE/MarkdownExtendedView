@@ -34,6 +34,12 @@ extension MermaidConfig {
     /// the precision of the coordinates.
     static let distanceRange: ClosedRange<Float> = -1_000_000...1_000_000
 
+    /// Width divided by height of the picture. The other side of the picture is computed
+    /// with it, and has no finite size any more around 1e-36 and 1e36. Everything in this
+    /// range draws. Its lower end is the smallest ratio that the document, which states it
+    /// with six decimals, can still tell from 0.
+    static let aspectRatioRange: ClosedRange<Float> = 1e-6...1e6
+
     /// Bring the numbers that a diagram can set into their ranges.
     mutating func clampToLimits() {
         theme.fontSize = theme.fontSize.clamped(to: Self.fontSizeRange)
@@ -41,6 +47,10 @@ extension MermaidConfig {
             max(layout.flowchart.orderPasses, Self.orderPassesRange.lowerBound),
             Self.orderPassesRange.upperBound
         )
+        // A ratio of 0 and an infinite one stand for no ratio at all.
+        if let ratio = layout.preferredAspectRatio, ratio.isFinite, ratio > 0 {
+            layout.preferredAspectRatio = ratio.clamped(to: Self.aspectRatioRange)
+        }
         let distances: [WritableKeyPath<LayoutConfig, Float>] = [
             \.nodeSpacing, \.rankSpacing,
             \.flowchart.portPadRatio, \.flowchart.portPadMin, \.flowchart.portPadMax,
