@@ -61,16 +61,21 @@ final class SVGDisplayCache: Sendable {
     }
 
     /// Read `svg` off the calling actor and hold the document under `key`. Nil when
-    /// nothing in it can be shown or it takes longer than `timeoutSeconds`.
+    /// nothing in it can be shown, when it takes longer than `timeoutSeconds`, and when
+    /// the calling task is cancelled.
+    ///
+    /// Reading cannot be interrupted. When nobody waits for it any more, it goes on to
+    /// its end in the background, and the document is dropped. `read` is there for tests.
     func load(
         _ svg: String,
         for key: MermaidCacheKey,
-        timeoutSeconds: Double = MermaidRenderGuard.defaultTimeoutSeconds
+        timeoutSeconds: Double = MermaidRenderGuard.defaultTimeoutSeconds,
+        read: @escaping @Sendable (String) -> SVGDisplayDocument? = { SVGDisplayDocument(svg: $0) }
     ) async -> SVGDisplayDocument? {
         let loaded = await MermaidRenderGuard.withDeadline(seconds: timeoutSeconds) {
-            await Task.detached(priority: .userInitiated) { SVGDisplayDocument(svg: svg) }.value
+            await MermaidRenderGuard.detachedValue { read(svg) }
         }
-        guard let document = loaded ?? nil else { return nil }
+        guard case let document??? = loaded else { return nil }
         documents.withLock { $0.store(document, for: key) }
         return document
     }
