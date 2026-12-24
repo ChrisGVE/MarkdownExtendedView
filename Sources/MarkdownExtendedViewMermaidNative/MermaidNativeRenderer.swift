@@ -41,6 +41,10 @@ public enum MermaidNativeRenderer {
     /// result. When `options` is nil the renderer applies its own defaults (256 KB
     /// source cap, 5000-node cap, modern theme); pass a `ThemeMapper`-built
     /// value to override theme/spacing/caps.
+    ///
+    /// There is no deadline: the call blocks its thread until the picture is ready, which
+    /// can take many seconds for a large diagram. Use `MermaidRenderGuard.render` for
+    /// sources that you do not know.
     public static func render(
         code: String,
         format: MermaidDisplayFormat,
