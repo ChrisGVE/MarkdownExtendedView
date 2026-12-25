@@ -27,6 +27,38 @@ import XCTest
 /// the Rust renderer.
 final class SequenceRecordingTests: XCTestCase {
 
+    private struct Validation: Decodable {
+        var name: String
+        var source: String
+        /// The result of the Rust validator.
+        var validate: String
+        /// The result without its check for subgraphs, which refuses every `end`.
+        var validateWithoutBalance: String
+    }
+
+    /// Where the Rust validator refuses the `end` of a block, this one either finds an
+    /// `end` too many as well or goes on with the checks after it.
+    func testRecordedValidations() throws {
+        var acceptedCount = 0
+        for recording in try ParserFixtures.decode([Validation].self, "sequence-graphs") {
+            let result = ParserOutcome.validation(recording.source)
+            let refusal = "expected matching subgraph"
+            if !recording.validate.hasSuffix(refusal) {
+                XCTAssertEqual(result, recording.validate, recording.name)
+            } else if !result.hasSuffix(refusal) {
+                XCTAssertEqual(result, recording.validateWithoutBalance, recording.name)
+                acceptedCount += 1
+            }
+        }
+        XCTAssertGreaterThan(acceptedCount, 40)
+    }
+
+    func testFixturesPassTheValidator() throws {
+        for (name, source) in try ParserFixtures.sources() where name.hasPrefix("sequence/") {
+            XCTAssertEqual(ParserOutcome.validation(source), "ok", name)
+        }
+    }
+
     func testRecordedGraphs() throws {
         let recordings = try ParserFixtures.recordings("sequence-graphs")
         XCTAssertGreaterThan(recordings.count, 240)

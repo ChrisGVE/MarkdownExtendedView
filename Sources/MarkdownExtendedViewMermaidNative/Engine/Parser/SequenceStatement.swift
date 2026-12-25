@@ -130,6 +130,12 @@ enum SequenceStatement {
         return nil
     }
 
+    /// Whether `line`, which may have a comment, opens a frame or a box.
+    static func opensBlock(_ line: ScalarText) -> Bool {
+        let statement = Preprocessor.removingComment(from: line).trimmed()
+        return frame(statement) != nil || box(statement) != nil
+    }
+
     static func section(_ line: ScalarText) -> Section? {
         let keywords: [(keyword: String, frameKind: SequenceFrameKind?)] = [
             ("else", nil), ("and", .par), ("option", .critical),

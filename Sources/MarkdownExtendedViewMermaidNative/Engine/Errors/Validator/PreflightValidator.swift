@@ -28,7 +28,8 @@ enum PreflightValidator {
     static func validate(_ source: ScalarText) throws {
         let lines = source.lines()
         try checkDirectives(lines)
-        try checkSubgraphBalance(lines)
+        let isSequence = DiagramKindDetector.kind(of: source) == .sequence
+        try checkSubgraphBalance(lines, isSequence: isSequence)
         try checkLeadingArrows(lines)
         try checkClickQuotes(lines)
         try checkSequenceParticipants(lines)
@@ -83,20 +84,32 @@ enum PreflightValidator {
     // MARK: Subgraphs
 
     /// Check that every `subgraph` has an `end` and every `end` a `subgraph`.
-    private static func checkSubgraphBalance(_ lines: [ScalarText]) throws {
-        var openedAt: [Int] = []
+    ///
+    /// In a sequence diagram, `end` closes the innermost block such as `loop`, `alt` or
+    /// `box` as well. The Rust renderer knows only subgraphs here and refuses such a
+    /// diagram, although its parser reads it. That is the one intended difference; a
+    /// block without an `end` passes in both, as the parser closes it at the end.
+    private static func checkSubgraphBalance(_ lines: [ScalarText], isSequence: Bool) throws {
+        /// The line of each open `subgraph`, and `nil` for each block of a sequence.
+        var openedAt: [Int?] = []
         for (index, raw) in lines.enumerated() {
             let line = raw.trimmed()
             if opensSubgraph(line) {
                 openedAt.append(index + 1)
-            } else if closesSubgraph(line), openedAt.popLast() == nil {
+            } else if isSequence && SequenceStatement.opensBlock(line) {
+                openedAt.append(nil)
+            } else if closesSubgraph(line) {
+                guard openedAt.isEmpty else {
+                    openedAt.removeLast()
+                    continue
+                }
                 throw MermaidParseError.unexpectedToken(
                     line: index + 1, col: firstColumn(of: raw),
                     found: "end", expected: "matching subgraph"
                 )
             }
         }
-        if let outermost = openedAt.first {
+        if let outermost = openedAt.lazy.compactMap({ $0 }).first {
             throw MermaidParseError.unclosedSubgraph(openedAt: outermost)
         }
     }
