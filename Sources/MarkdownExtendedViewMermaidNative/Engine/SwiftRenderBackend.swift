@@ -19,8 +19,8 @@ import CoreGraphics
 
 /// Renders with the engine written in Swift. Needs no prebuilt binary.
 ///
-/// It draws flowcharts and class, state and entity-relationship diagrams as SVG.
-/// Another kind is reported as `.unsupported`, and the view then shows the source. So is
+/// It draws flowcharts, class, state, entity-relationship and sequence diagrams, and pie
+/// and Gantt charts as SVG. Another kind is reported as `.unsupported`, and the view then shows the source. So is
 /// every request for a PNG, which the engine does not make yet.
 struct SwiftRenderBackend: MermaidRenderBackend {
 

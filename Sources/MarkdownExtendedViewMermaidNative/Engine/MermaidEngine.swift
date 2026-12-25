@@ -56,13 +56,14 @@ enum MermaidEngine {
         switch kind {
         case .flowchart, .class, .state, .er:
             return { try GraphSVG.render($0, theme: $1, config: $2) }
+        case .sequence:
+            return { try SequenceSVG.render($0, theme: $1, config: $2) }
         case .pie:
             return PieSVG.render
         case .gantt:
             return GanttSVG.render
-        case .sequence, .mindmap, .journey, .timeline, .requirement, .gitGraph, .c4, .sankey,
-             .quadrant, .zenUML, .block, .packet, .kanban, .architecture, .radar, .treemap,
-             .xyChart:
+        case .mindmap, .journey, .timeline, .requirement, .gitGraph, .c4, .sankey, .quadrant,
+             .zenUML, .block, .packet, .kanban, .architecture, .radar, .treemap, .xyChart:
             throw MermaidError.unsupported(kind)
         }
     }

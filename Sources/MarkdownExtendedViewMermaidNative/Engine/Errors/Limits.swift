@@ -28,9 +28,9 @@ enum Limits {
     /// Most work units any other diagram may have.
     ///
     /// A work unit is one element of the collections the diagram is made of: for
-    /// a sequence diagram, its participants, messages, frames, notes and
-    /// activations together; for a mindmap, its nodes; for a pie chart, its
-    /// slices.
+    /// a sequence diagram, its participants, messages, frames, sections of
+    /// frames, notes, activations and boxes together; for a mindmap, its nodes;
+    /// for a pie chart, its slices.
     static let maxWorkUnits = 5000
 
     /// Most points along the routes of one diagram, all routes together, at which the
