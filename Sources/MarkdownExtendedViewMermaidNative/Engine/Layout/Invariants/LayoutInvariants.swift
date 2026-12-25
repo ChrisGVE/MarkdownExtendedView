@@ -22,8 +22,8 @@ enum LayoutInvariants {
 
     /// Every rule that `layout` breaks, or none when it can be drawn.
     ///
-    /// Of the parts that only some diagram kinds have, the notes of state diagrams are
-    /// checked.
+    /// Of the parts that only some diagram kinds have, the notes of state diagrams and
+    /// those of sequence diagrams are checked.
     static func validateLayoutInvariants(_ layout: Layout) throws -> [LayoutInvariantError] {
         var report = InvariantReport()
         report.checkFinitePositive(layout.width, at: "layout.width")
@@ -34,7 +34,9 @@ enum LayoutInvariants {
         switch layout.diagram {
         case .graph(let notes):
             checkStateNotes(notes, &report)
-        case .sequence, .pie, .quadrant, .gantt, .gitGraph, .xyChart, .timeline, .journey, .error:
+        case .sequence(let data):
+            try checkSequence(data, of: layout, &report)
+        case .pie, .quadrant, .gantt, .gitGraph, .xyChart, .timeline, .journey, .error:
             break
         }
         if layout.kind == .flowchart {
