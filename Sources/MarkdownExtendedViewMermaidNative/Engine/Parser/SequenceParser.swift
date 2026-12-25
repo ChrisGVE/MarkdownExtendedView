@@ -121,16 +121,19 @@ struct SequenceParser {
               section.frameKind == nil || section.frameKind == openFrames[frame].kind
         else { return }
         let start = graph.edges.count
-        endSection(of: &openFrames[frame])
+        Self.endSection(of: &openFrames[frame], at: start)
         openFrames[frame].sections.append(
             SequenceFrameSection(label: section.label, startIdx: start, endIdx: start)
         )
     }
 
-    /// Let the last section of `frame` end at the current message.
-    private func endSection(of frame: inout SequenceFrame) {
+    /// Let the last section of `frame` end at the message with the number `index`.
+    ///
+    /// A method of the parser would be given a copy of it while `frame` is changed, and
+    /// that would copy all sections of the frame for each branch.
+    private static func endSection(of frame: inout SequenceFrame, at index: Int) {
         guard let last = frame.sections.indices.last else { return }
-        frame.sections[last].endIdx = graph.edges.count
+        frame.sections[last].endIdx = index
     }
 
     /// Close the innermost frame, or the innermost box when no frame is open.
@@ -140,7 +143,7 @@ struct SequenceParser {
 
     private mutating func closeFrame() {
         guard var frame = openFrames.popLast() else { return }
-        endSection(of: &frame)
+        Self.endSection(of: &frame, at: graph.edges.count)
         frame.endIdx = graph.edges.count
         graph.sequenceFrames.append(frame)
     }
