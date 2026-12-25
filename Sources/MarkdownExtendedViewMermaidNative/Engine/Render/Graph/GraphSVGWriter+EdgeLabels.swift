@@ -67,7 +67,7 @@ extension GraphSVGWriter {
     }
 }
 
-private extension SVGMarkup.StringInterpolation {
+extension SVGMarkup.StringInterpolation {
     /// The attributes that say which label of which edge an element belongs to.
     mutating func appendInterpolation(edgeLabel position: SVGLabelBackground.Position, ofEdgeAt index: Int) {
         let name: StaticString
