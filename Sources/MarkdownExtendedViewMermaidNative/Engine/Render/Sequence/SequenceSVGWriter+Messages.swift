@@ -63,7 +63,10 @@ extension SequenceSVGWriter {
             <circle \(circleAt: center, radius: Float.maximum(theme.fontSize * 0.45, 6.0)) \
             \(fill: theme.sequenceActivationFill) \(stroke: theme.sequenceActivationBorder) stroke-width="1"/>
             """
-        markup.append(text.line(String(number.value), at: baseline, anchor: .middle, color: theme.primaryTextColor))
+        // Counting past the largest `Int` goes on in the negative ones, which are the next
+        // larger numbers when read without a sign.
+        let digits = String(UInt(bitPattern: number.value))
+        markup.append(text.line(digits, at: baseline, anchor: .middle, color: theme.primaryTextColor))
         return markup
     }
 

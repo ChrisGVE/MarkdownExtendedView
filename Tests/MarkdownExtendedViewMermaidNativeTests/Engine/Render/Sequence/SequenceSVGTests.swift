@@ -98,6 +98,14 @@ final class SequenceSVGTests: XCTestCase {
         }
     }
 
+    /// The numbers that the Rust renderer shows after `autonumber 9223372036854775807`.
+    func testNumbersGoOnPastTheLargestInt() throws {
+        let numbers = [Int.max, .min].map { SequenceNumberLayout(x: 0, y: 0, value: $0) }
+        let svg = try render(layout { $0.numbers = numbers })
+        XCTAssertTrue(svg.contains(">9223372036854775807</text>"), svg)
+        XCTAssertTrue(svg.contains(">9223372036854775808</text>"), svg)
+    }
+
     // MARK: - Failures
 
     func testOtherKindsAreRefused() {
