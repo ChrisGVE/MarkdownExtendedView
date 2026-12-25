@@ -47,7 +47,7 @@ struct SequenceSVGRecording: Decodable {
         let values = try decoder.container(keyedBy: Key.self)
         name = try values.decode(String.self, forKey: .name)
         svg = try values.decode(String.self, forKey: .svg)
-        layout = try values.decode(RecordedSequence.self, forKey: .layout).layout()
+        layout = try values.decode(RecordedSequenceSVG.self, forKey: .layout).layout()
         var theme: Theme = try values.decode(String.self, forKey: .theme) == "modern" ? .modern : .mermaidDefault
         theme.fontSize = try values.decodeIfPresent(Float.self, forKey: .fontSize) ?? theme.fontSize
         theme.edgeLabelBackground = try values.decodeIfPresent(String.self, forKey: .edgeLabelBackground)
@@ -72,7 +72,7 @@ struct SequenceSVGRecording: Decodable {
 
 /// The recorded form of a layout. Numbers are the bit patterns of `Float` values, and
 /// what is not set is left out.
-private struct RecordedSequence: Decodable {
+private struct RecordedSequenceSVG: Decodable {
     struct Text: Decodable {
         let lines: [String]
         let size: [UInt32]
@@ -150,7 +150,7 @@ private struct RecordedSequence: Decodable {
     let numbers: [Number]
 }
 
-private extension RecordedSequence {
+private extension RecordedSequenceSVG {
     static let shapes: [NodeShape] = [.rectangle, .actorBox, .roundRect, .stadium, .cylinder, .circle]
     static let frameKinds: [SequenceFrameKind] = [.alt, .opt, .loop, .par, .rect, .critical, .break]
     static let decorations: [EdgeDecoration] = [

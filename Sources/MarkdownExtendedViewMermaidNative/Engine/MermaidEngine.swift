@@ -35,6 +35,7 @@ enum MermaidEngine {
         font: TextMeasurer = .shared
     ) throws -> String {
         let diagram = try MermaidParser.parse(source)
+        let write = try writer(for: diagram.graph.kind)
         // Placing the nodes is what takes time, so their number is checked before.
         guard WorkUnits.count(in: diagram.graph) <= maxNodes ?? WorkUnits.limit(for: diagram.graph.kind)
         else { throw MermaidError.tooLarge }
@@ -44,7 +45,27 @@ enum MermaidEngine {
         let layout = try LayoutEngine.computeLayout(
             graph: diagram.graph, theme: config.theme, config: config.layout
         )
-        return try GraphSVG.render(layout, theme: config.theme, config: config.layout)
+        return try write(layout, config.theme, config.layout)
+    }
+
+    /// Writes the document that shows a finished layout.
+    private typealias Writer = (Layout, Theme, LayoutConfig) throws -> String
+
+    /// - Throws: `MermaidError.unsupported` for a kind that cannot be drawn.
+    private static func writer(for kind: DiagramKind) throws -> Writer {
+        switch kind {
+        case .flowchart, .class, .state, .er:
+            return { try GraphSVG.render($0, theme: $1, config: $2) }
+        case .sequence:
+            return { try SequenceSVG.render($0, theme: $1, config: $2) }
+        case .pie:
+            return PieSVG.render
+        case .gantt:
+            return GanttSVG.render
+        case .mindmap, .journey, .timeline, .requirement, .gitGraph, .c4, .sankey, .quadrant,
+             .zenUML, .block, .packet, .kanban, .architecture, .radar, .treemap, .xyChart:
+            throw MermaidError.unsupported(kind)
+        }
     }
 
     /// The settings of a render: those of the caller, changed by the directive of the

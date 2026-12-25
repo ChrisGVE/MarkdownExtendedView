@@ -29,17 +29,34 @@ enum LayoutEngine {
     static func computeLayout(
         graph: Graph, theme: Theme, config: LayoutConfig
     ) throws -> Layout {
-        var layout: Layout
         switch graph.kind {
         case .flowchart, .class, .state, .er:
-            layout = try FlowchartLayout.computeFlowchartLayout(
-                GraphNormalization.normalizeGraphForLayout(graph), theme: theme, config: config
-            )
-        case .sequence, .pie, .mindmap, .journey, .timeline, .gantt, .requirement, .gitGraph,
-             .c4, .sankey, .quadrant, .zenUML, .block, .packet, .kanban, .architecture, .radar,
-             .treemap, .xyChart:
+            return try graphLayout(of: graph, theme: theme, config: config)
+        case .sequence:
+            return try SequenceLayoutEngine.layout(of: graph, theme: theme, config: config)
+        case .pie where config.pie.renderMode == .error:
+            return .pieError(for: graph, config: config)
+        case .pie:
+            return try PieLayoutEngine.computePieLayout(graph, theme: theme, config: config)
+        case .gantt:
+            return try GanttLayoutEngine.computeGanttLayout(graph, theme: theme, config: config)
+        case .mindmap, .journey, .timeline, .requirement, .gitGraph, .c4, .sankey, .quadrant,
+             .zenUML, .block, .packet, .kanban, .architecture, .radar, .treemap, .xyChart:
             throw MermaidError.unsupported(graph.kind)
         }
+    }
+
+    /// The finished layout of a node-and-edge diagram.
+    ///
+    /// Only these diagrams take the steps after the first. Charts have no edges to
+    /// label and keep their own proportions, and sequence diagrams place their labels
+    /// themselves.
+    private static func graphLayout(
+        of graph: Graph, theme: Theme, config: LayoutConfig
+    ) throws -> Layout {
+        var layout = try FlowchartLayout.computeFlowchartLayout(
+            GraphNormalization.normalizeGraphForLayout(graph), theme: theme, config: config
+        )
         PreferredAspectRatio.applyPreferredAspectRatioLayout(&layout, config: config)
         // Labels come last, because they have to avoid everything else.
         try LabelPlacement.resolveAllLabelPositions(in: &layout, theme: theme, config: config)

@@ -62,7 +62,8 @@ final class LayoutEngineTests: XCTestCase {
     }
 
     func testKindsWithoutALayoutAreUnsupported() throws {
-        for kind in DiagramKind.allCases where ![.flowchart, .class, .state, .er].contains(kind) {
+        let laidOut: [DiagramKind] = [.flowchart, .class, .state, .er, .sequence, .pie, .gantt]
+        for kind in DiagramKind.allCases where !laidOut.contains(kind) {
             var graph = Graph()
             graph.kind = kind
             XCTAssertThrowsError(try layout(of: graph)) {

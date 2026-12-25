@@ -37,9 +37,11 @@ enum WorkUnits {
     static func count(in graph: Graph) -> Int {
         switch graph.kind {
         case .sequence:
+            // One frame can have any number of branches.
             return graph.sequenceParticipants.count + graph.edges.count
-                + graph.sequenceFrames.count + graph.sequenceNotes.count
-                + graph.sequenceActivations.count
+                + graph.sequenceFrames.reduce(0) { $0 + 1 + $1.sections.count }
+                + graph.sequenceNotes.count + graph.sequenceActivations.count
+                + graph.sequenceBoxes.count
         case .mindmap:
             return graph.mindmap.nodes.count
         case .pie:
