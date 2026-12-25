@@ -121,8 +121,8 @@ final class MermaidEngineTests: XCTestCase {
         assertError(.unsupported(.sankey)) {
             try MermaidEngine.renderSVG("sankey-beta\nA,B,1", config: modern)
         }
-        assertError(.unsupported(.pie)) {
-            try MermaidEngine.renderSVG("pie\n\"A\" : 1", config: modern)
+        assertError(.unsupported(.timeline)) {
+            try MermaidEngine.renderSVG("timeline\n2025 : A", config: modern)
         }
         assertError(.unsupported(nil)) { try MermaidEngine.renderSVG("no diagram", config: modern) }
     }

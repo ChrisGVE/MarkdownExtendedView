@@ -105,7 +105,7 @@ final class SwiftRenderBackendTests: XCTestCase {
 
     func testWhatIsNotDrawnIsUnsupported() {
         for (source, format, name) in [
-            ("sankey-beta\nA,B,1", .vectorSVG, "sankey"), ("pie\n\"A\" : 1", .vectorSVG, "pie"),
+            ("sankey-beta\nA,B,1", .vectorSVG, "sankey"), ("timeline\n2025 : A", .vectorSVG, "timeline"),
             ("", .vectorSVG, nil), ("flowchart LR\nA", .rasterPNG, nil),
         ] as [(String, MermaidDisplayFormat, String?)] {
             guard case let .unsupported(type) = render(source, format: format) else {

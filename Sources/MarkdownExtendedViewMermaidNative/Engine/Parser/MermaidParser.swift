@@ -77,6 +77,12 @@ enum MermaidParser {
             return try StateParser.parse(text)
         case .er:
             return try ERParser.parse(text)
+        case .sequence:
+            return try SequenceParser.parse(text)
+        case .pie:
+            return try PieParser.parse(text)
+        case .gantt:
+            return try GanttParser.parse(text)
         default:
             // The kinds never drawn, and those whose parser is still to come.
             throw MermaidError.unsupported(kind)
