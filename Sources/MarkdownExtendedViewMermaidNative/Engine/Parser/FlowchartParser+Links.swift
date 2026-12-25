@@ -46,7 +46,7 @@ extension FlowchartParser {
 
     /// The words of `text`. Quotes keep whitespace inside a word and are dropped;
     /// a backslash keeps the scalar after it as it is and is dropped as well.
-    private static func quotedWords(in text: ScalarText) -> [String] {
+    static func quotedWords(in text: ScalarText) -> [String] {
         var words: [String] = []
         var word: [Unicode.Scalar] = []
         var quote: Unicode.Scalar?
